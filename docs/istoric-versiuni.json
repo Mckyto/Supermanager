@@ -1203,5 +1203,10 @@
     "version": "10.55.205",
     "description": "O ofertă nouă de transfer cu rol de titular este blocată fără consumarea răbdării când jucătorul are deja o promisiune activă sub identitatea sa de piață sau registrul promisiunilor este invalid; condiția este reverificată la aplicare și identitatea nou generată nu poate duplica un jucător sau o promisiune existentă. Alte roluri nu creează o promisiune de titularizare și registrul existent este păstrat. Nu sunt reconstruite sau modificate angajamentele vechi; verificarea nu rezolvă toate conflictele de identitate din mercato.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.206",
+    "description": "Juniorii promovați de acum înainte din academia U19 pot fi întâmpinați opțional de mentorul activ, o singură dată în etapa promovării sau în următoarele două, cu +3 moral plafonat la 100 și fără cost; promovarea nu acordă bonusul automat. Verificările existente de mentorat, identitate, club și sezon rămân obligatorii. Se păstrează datele deja existente ale juniorului, iar istoricul promovărilor vechi nu este reconstruit.",
+    "source": "Documentația versiunii"
   }
 ]

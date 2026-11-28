@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.205)
+# SuperManager 26/27 — Ediția Supremă (v10.55.206)
+
+**v10.55.206:** Juniorii promovați nou din academie pot fi întâmpinați opțional de un mentor activ.
 
 **v10.55.205:** Oferta de semnare cu rol de titular verifică registrul promisiunilor înainte de angajare.
 
