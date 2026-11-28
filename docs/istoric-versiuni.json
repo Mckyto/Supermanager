@@ -1218,5 +1218,10 @@
     "version": "10.55.208",
     "description": "Tabla lotului afișează informativ până la 20 de promisiuni active de titularizare sau minute, ordonate după termen, alături de poziția jucătorului în formula afișată. Identitățile și promisiunile ambigue sunt marcate, iar registrul invalid este semnalat. Formula se poate schimba și nu dovedește participarea; minutele și titularizarea sunt evaluate numai din rapoarte valide, iar rezervele pot primi minute. Contextul nu blochează schimbările și nu modifică promisiunile sau selecția.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.209",
+    "description": "La configurarea unei reguli tactice condiționale în meciul live, interfața semnalează suprapunerea intervalului propus cu cealaltă regulă aflată în așteptare și enumeră setările comune, dacă există. Nu presupune că ambele condiții de scor se vor îndeplini și amintește prioritatea primei reguli în caz de eligibilitate simultană. Avertizarea nu schimbă aplicarea, revenirea sau simularea rapidă.",
+    "source": "Documentația versiunii"
   }
 ]

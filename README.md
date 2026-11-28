@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.208)
+# SuperManager 26/27 — Ediția Supremă (v10.55.209)
+
+**v10.55.209:** Planurile condiționale live semnalează informativ suprapunerea intervalelor și a setărilor.
 
 **v10.55.208:** Formula afișată prezintă informativ promisiunile active și poziția jucătorilor în selecție.
 
