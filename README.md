@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.211)
+# SuperManager 26/27 — Ediția Supremă (v10.55.212)
+
+**v10.55.212:** Schema unui corner live rămâne aceeași între pregătirea și execuția fazei.
 
 **v10.55.211:** Portarul respectă setarea și condiția de scor la cornerele târzii în meciurile live.
 
