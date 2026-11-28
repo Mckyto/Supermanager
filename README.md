@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.212)
+# SuperManager 26/27 — Ediția Supremă (v10.55.213)
+
+**v10.55.213:** Executanții fazelor fixe din interfață corespund jucătorilor de câmp eligibili în live.
 
 **v10.55.212:** Schema unui corner live rămâne aceeași între pregătirea și execuția fazei.
 
