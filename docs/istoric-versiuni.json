@@ -1213,5 +1213,10 @@
     "version": "10.55.207",
     "description": "Juniorii cu promovare înregistrată în etapa curentă sau în ultimele două etape ale sezonului apar în contextul sosirilor din lot, cu participările de campionat înregistrate de acum înainte, minute și titularizare când rapoartele sunt valide. Simularea atribuie 90 de minute titularilor selectați, nu minute observate live; lipsa înregistrărilor nu dovedește absența. Sunt refuzate rapoartele duplicate sau datele invalide; nu sunt reconstruite meciurile anterioare ori promovările vechi și afișarea nu modifică selecția, moralul sau performanța.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.208",
+    "description": "Tabla lotului afișează informativ până la 20 de promisiuni active de titularizare sau minute, ordonate după termen, alături de poziția jucătorului în formula afișată. Identitățile și promisiunile ambigue sunt marcate, iar registrul invalid este semnalat. Formula se poate schimba și nu dovedește participarea; minutele și titularizarea sunt evaluate numai din rapoarte valide, iar rezervele pot primi minute. Contextul nu blochează schimbările și nu modifică promisiunile sau selecția.",
+    "source": "Documentația versiunii"
   }
 ]
