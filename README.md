@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.206)
+# SuperManager 26/27 — Ediția Supremă (v10.55.207)
+
+**v10.55.207:** Participările recente ale juniorilor promovați sunt afișate pe baza rapoartelor de campionat disponibile.
 
 **v10.55.206:** Juniorii promovați nou din academie pot fi întâmpinați opțional de un mentor activ.
 
