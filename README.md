@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.209)
+# SuperManager 26/27 — Ediția Supremă (v10.55.210)
+
+**v10.55.210:** Panoul de corner arată schema efectivă pentru fiecare margine a terenului în meciul live.
 
 **v10.55.209:** Planurile condiționale live semnalează informativ suprapunerea intervalelor și a setărilor.
 
