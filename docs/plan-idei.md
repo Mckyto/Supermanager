@@ -4,6 +4,8 @@ Acesta este un inventar de lucru, nu o listă de funcții deja livrate. „Parț
 
 ## Meci și tactică
 
+Executanții fazelor fixe sunt selectați dintre titularii de câmp, conform motorului live; alegerile vechi neeligibile sunt semnalate fără rescriere, iar motorul alege un jucător de câmp activ dacă executantul lipsește. Portarul poate fi căpitan.
+
 La cornerele live, portarul utilizatorului poate urca opțional din minutul 80 doar la egalitate sau când echipa este condusă; setarea premeci și comutarea live sunt păstrate pe echipe. Adversarul folosește în continuare propria regulă de la minutul 88 când este condus. Nu afectează simularea rapidă.
 
 - [ ] Indicii pentru tipul fazei și explicații discrete pe reluări; cameră de urmărire a unui jucător; accesibilitate 3D, contrast și mișcare redusă. Parțial: reluarea automată a golului arată sursa înregistrată (sau necunoscută), minutul și echipa în 2D/3D, fără a atribui cauzalitate; celelalte faze și camera dedicată rămân de făcut.

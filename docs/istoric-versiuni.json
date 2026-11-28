@@ -1238,5 +1238,10 @@
     "version": "10.55.212",
     "description": "În meciul live, schema de corner a utilizatorului este fixată când se pregătește faza, astfel încât așezarea jucătorilor și execuția să folosească aceeași alegere. Modificările tacticii după pregătire se aplică de la următorul corner; adversarul și simularea rapidă sunt neschimbate. Nicio schemă nu garantează posesia sau finalizarea.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.213",
+    "description": "Selecția executanților de penalty, lovitură liberă și corner oferă doar titulari de câmp, conform motorului live; portarul poate fi în continuare căpitan. Alegerile salvate care nu sunt în formula afișată sau indică un portar sunt semnalate și nu sunt rescrise automat. Dacă executantul lipsește sau este eliminat în meci, motorul alege un jucător activ de câmp după pasă și șut. Nu schimbă simularea rapidă.",
+    "source": "Documentația versiunii"
   }
 ]
