@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.213)
+# SuperManager 26/27 — Ediția Supremă (v10.55.214)
+
+**v10.55.214:** Executantul unei faze fixe live este înlocuit dacă devine indisponibil înaintea execuției.
 
 **v10.55.213:** Executanții fazelor fixe din interfață corespund jucătorilor de câmp eligibili în live.
 
