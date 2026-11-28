@@ -1208,5 +1208,10 @@
     "version": "10.55.206",
     "description": "Juniorii promovați de acum înainte din academia U19 pot fi întâmpinați opțional de mentorul activ, o singură dată în etapa promovării sau în următoarele două, cu +3 moral plafonat la 100 și fără cost; promovarea nu acordă bonusul automat. Verificările existente de mentorat, identitate, club și sezon rămân obligatorii. Se păstrează datele deja existente ale juniorului, iar istoricul promovărilor vechi nu este reconstruit.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.207",
+    "description": "Juniorii cu promovare înregistrată în etapa curentă sau în ultimele două etape ale sezonului apar în contextul sosirilor din lot, cu participările de campionat înregistrate de acum înainte, minute și titularizare când rapoartele sunt valide. Simularea atribuie 90 de minute titularilor selectați, nu minute observate live; lipsa înregistrărilor nu dovedește absența. Sunt refuzate rapoartele duplicate sau datele invalide; nu sunt reconstruite meciurile anterioare ori promovările vechi și afișarea nu modifică selecția, moralul sau performanța.",
+    "source": "Documentația versiunii"
   }
 ]
