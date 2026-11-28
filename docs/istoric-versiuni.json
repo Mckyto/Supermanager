@@ -1223,5 +1223,10 @@
     "version": "10.55.209",
     "description": "La configurarea unei reguli tactice condiționale în meciul live, interfața semnalează suprapunerea intervalului propus cu cealaltă regulă aflată în așteptare și enumeră setările comune, dacă există. Nu presupune că ambele condiții de scor se vor îndeplini și amintește prioritatea primei reguli în caz de eligibilitate simultană. Avertizarea nu schimbă aplicarea, revenirea sau simularea rapidă.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.210",
+    "description": "Panoul tactic afișează schema efectivă de corner pe fiecare margine conform regulii motorului live: alegerea pe margine, schema generală sau schema implicită. Alegerile invalide sunt semnalate fără rescrierea salvării; managerul poate selecta explicit o opțiune validă. Este o previzualizare informativă, nu garantează execuția sau posesia și nu schimbă simularea rapidă.",
+    "source": "Documentația versiunii"
   }
 ]
