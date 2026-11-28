@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.207)
+# SuperManager 26/27 — Ediția Supremă (v10.55.208)
+
+**v10.55.208:** Formula afișată prezintă informativ promisiunile active și poziția jucătorilor în selecție.
 
 **v10.55.207:** Participările recente ale juniorilor promovați sunt afișate pe baza rapoartelor de campionat disponibile.
 
