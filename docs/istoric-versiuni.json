@@ -1228,5 +1228,10 @@
     "version": "10.55.210",
     "description": "Panoul tactic afișează schema efectivă de corner pe fiecare margine conform regulii motorului live: alegerea pe margine, schema generală sau schema implicită. Alegerile invalide sunt semnalate fără rescrierea salvării; managerul poate selecta explicit o opțiune validă. Este o previzualizare informativă, nu garantează execuția sau posesia și nu schimbă simularea rapidă.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.211",
+    "description": "Corectează activarea portarului la cornerele live: tactica premeci și comutarea live sunt păstrate separat pe echipe. Portarul utilizatorului urcă doar când opțiunea este activă, din minutul 80 și la egalitate sau când echipa este condusă; dacă echipa conduce, rămâne în poartă. Eticheta live explică aceste condiții. Adversarul păstrează regula sa separată de la minutul 88 când este condus. Simularea rapidă și contractele existente nu sunt schimbate.",
+    "source": "Documentația versiunii"
   }
 ]

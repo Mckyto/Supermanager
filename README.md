@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.210)
+# SuperManager 26/27 — Ediția Supremă (v10.55.211)
+
+**v10.55.211:** Portarul respectă setarea și condiția de scor la cornerele târzii în meciurile live.
 
 **v10.55.210:** Panoul de corner arată schema efectivă pentru fiecare margine a terenului în meciul live.
 
