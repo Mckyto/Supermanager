@@ -1313,5 +1313,10 @@
     "version": "10.55.227",
     "description": "Planurile condiționale ale meciului live pot alege construcție scurtă (pase scurte și lățime redusă) sau pase directe cu joc larg. Folosesc setările existente, regulile de prioritate și revenirea opțională; nu adaugă bonusuri, nu garantează rezultate și nu afectează simularea rapidă sau formulele salvate.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.228",
+    "description": "Din lista promisiunilor active de pe tabla lotului se poate selecta pentru rocadă un jucător identificat unic aflat în formula afișată. Managerul alege separat celălalt jucător; selecția singură nu schimbă formula sau promisiunea și nu garantează participarea. Identitățile ambigue nu pot fi selectate din listă.",
+    "source": "Documentația versiunii"
   }
 ]
