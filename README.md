@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.225)
+# SuperManager 26/27 — Ediția Supremă (v10.55.226)
+
+**v10.55.226:** Proiectele sportive pot urmări punctele acasă sau în deplasare.
 
 **v10.55.225:** O ofertă refuzată poate fi reîncărcată opțional în negociere, fără trimitere automată.
 
