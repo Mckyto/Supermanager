@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.236)
+# SuperManager 26/27 — Ediția Supremă (v10.55.237)
+
+**v10.55.237:** Planificarea deplasărilor explică opțiunile indisponibile și verifică aceleași condiții ca rezervarea.
 
 **v10.55.236:** Probele și misiunile de scouting protejează identitățile și registrul rapoartelor.
 
