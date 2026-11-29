@@ -1358,5 +1358,10 @@
     "version": "10.55.236",
     "description": "Probele pentru jucători liberi și misiunile de scouting verifică identificatorii echivalenți număr/text din cluburi, loturi și piață; coliziunile blochează începerea și colectarea. Un registru invalid sau o identitate de raport ambiguă este păstrată fără rescriere. Scoutingul instantaneu și rapoartele vechi nu sunt modificate.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.237",
+    "description": "Opțiunile de deplasare neeligibile sunt dezactivate folosind aceeași verificare ca rezervarea; sunt afișate explicații pentru buget insuficient sau date indisponibile. Verificarea afișajului nu deduce bani și nu înregistrează rezervări.",
+    "source": "Documentația versiunii"
   }
 ]
