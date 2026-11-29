@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.232)
+# SuperManager 26/27 — Ediția Supremă (v10.55.233)
+
+**v10.55.233:** Atelierul juniorilor cu suporterii poate crește moralul participanților și sprijinul.
 
 **v10.55.232:** Planul loviturii libere live rămâne fixat din momentul pregătirii fazei.
 
