@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.233)
+# SuperManager 26/27 — Ediția Supremă (v10.55.234)
+
+**v10.55.234:** Modurile meciului și scorul au etichete accesibile pentru cititoarele de ecran.
 
 **v10.55.233:** Atelierul juniorilor cu suporterii poate crește moralul participanților și sprijinul.
 
