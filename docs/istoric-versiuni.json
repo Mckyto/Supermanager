@@ -1253,5 +1253,10 @@
     "version": "10.55.215",
     "description": "La schimbarea sezonului, revenirea din împrumut verifică aceleași date ca proiecția: identitatea, vârsta, OVR-ul și contorul anual de creștere, precum și disponibilitatea registrului. O înregistrare invalidă rămâne în împrumut fără mutare, creștere sau arhivare și este semnalată; celelalte înregistrări eligibile pot fi procesate separat. Durata inițială necunoscută își păstrează regula existentă. Datele vechi nu sunt rescrise automat.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.216",
+    "description": "Verificarea împrumuturilor tratează ca potențială coliziune identitățile echivalente ca număr și text în registru, loturi, piață, U21 și formula salvată. Clubul de origine trebuie identificat unic și exact; datele ambigue rămân nemodificate și nu sunt urmărite sau mutate la tranziție. Identitățile numerice unice rămân acceptate. Nu sunt reparate automat salvările vechi.",
+    "source": "Documentația versiunii"
   }
 ]

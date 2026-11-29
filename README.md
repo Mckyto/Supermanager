@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.215)
+# SuperManager 26/27 — Ediția Supremă (v10.55.216)
+
+**v10.55.216:** Împrumuturile detectează identitățile ambigue reprezentate ca număr și text.
 
 **v10.55.215:** Revenirea din împrumut verifică datele jucătorului înainte de tranziția sezonului.
 
