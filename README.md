@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.221)
+# SuperManager 26/27 — Ediția Supremă (v10.55.222)
+
+**v10.55.222:** Arhiva compară OVR-ul jucătorilor identificați în ultimele două loturi.
 
 **v10.55.221:** Urmărirea împrumuturilor afișează ultimele rezultate eligibile ale clubului urmărit.
 
