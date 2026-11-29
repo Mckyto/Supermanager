@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.243)
+# SuperManager 26/27 — Ediția Supremă (v10.55.244)
+
+**v10.55.244:** Pregătirea plătită pentru un meci apropiat verifică identitățile cluburilor înaintea debitării.
 
 **v10.55.243:** Comparațiile seriilor și bilanțurilor pe teren semnalează sezoanele sau cluburile ambigue.
 
