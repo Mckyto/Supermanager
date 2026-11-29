@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.214)
+# SuperManager 26/27 — Ediția Supremă (v10.55.215)
+
+**v10.55.215:** Revenirea din împrumut verifică datele jucătorului înainte de tranziția sezonului.
 
 **v10.55.214:** Executantul unei faze fixe live este înlocuit dacă devine indisponibil înaintea execuției.
 
