@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.220)
+# SuperManager 26/27 — Ediția Supremă (v10.55.221)
+
+**v10.55.221:** Urmărirea împrumuturilor afișează ultimele rezultate eligibile ale clubului urmărit.
 
 **v10.55.220:** Clauzele la cumpărare verifică identitățile numerice și text ale vânzătorului și jucătorului.
 
