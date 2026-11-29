@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.227)
+# SuperManager 26/27 — Ediția Supremă (v10.55.228)
+
+**v10.55.228:** Jucătorii cu promisiuni pot fi selectați pentru rocadă direct din tabla lotului.
 
 **v10.55.227:** Planurile condiționale live includ construcție scurtă și pase directe pe flancuri.
 
