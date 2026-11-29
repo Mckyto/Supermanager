@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.238)
+# SuperManager 26/27 — Ediția Supremă (v10.55.239)
+
+**v10.55.239:** Ziua atacului este o activitate comunitară opțională după trei etape consecutive cu gol marcat.
 
 **v10.55.238:** Istoricul rezervărilor de deplasare poate fi consultat câte cinci înregistrări pe pagină.
 
