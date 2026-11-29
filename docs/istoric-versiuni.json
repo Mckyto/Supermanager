@@ -1328,5 +1328,10 @@
     "version": "10.55.230",
     "description": "Pregătirea și promovarea juniorilor academiei verifică identificatorii echivalenți număr/text în cluburi, academie, loturi, piață, împrumuturi și formulă. Coliziunile și registrele relevante invalide blochează acțiunea fără cost, mutare sau rescriere a datelor; juniorii identificați unic rămân eligibili conform regulilor existente.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.231",
+    "description": "Pornirea monitorizării revenirii verifică identitățile echivalente număr/text ale clubului și jucătorului în loturi, piață, împrumuturi și registru; datele ambigue sau registrele invalide sunt păstrate fără plată. Eliminarea nu alege automat dintre înregistrări ambigue, iar oprirea unui program plătit cere confirmare și nu rambursează costul.",
+    "source": "Documentația versiunii"
   }
 ]
