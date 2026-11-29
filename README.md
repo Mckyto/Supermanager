@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.216)
+# SuperManager 26/27 — Ediția Supremă (v10.55.217)
+
+**v10.55.217:** Decontarea clauzelor de transfer detectează identitățile ambigue reprezentate ca număr și text.
 
 **v10.55.216:** Împrumuturile detectează identitățile ambigue reprezentate ca număr și text.
 
