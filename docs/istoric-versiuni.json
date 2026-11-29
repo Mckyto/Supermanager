@@ -1248,5 +1248,10 @@
     "version": "10.55.214",
     "description": "Dacă executantul unui corner, penalty sau unei lovituri libere este schimbat ori eliminat după pregătirea fazei live, motorul alege și poziționează un executant activ, cu eveniment informativ; la corner scurt este repoziționat și un coechipier. Regula se aplică ambelor echipe și nu modifică automat rolurile salvate sau simularea rapidă. Dacă nu există jucători de câmp activi, motorul poate folosi portarul activ.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.215",
+    "description": "La schimbarea sezonului, revenirea din împrumut verifică aceleași date ca proiecția: identitatea, vârsta, OVR-ul și contorul anual de creștere, precum și disponibilitatea registrului. O înregistrare invalidă rămâne în împrumut fără mutare, creștere sau arhivare și este semnalată; celelalte înregistrări eligibile pot fi procesate separat. Durata inițială necunoscută își păstrează regula existentă. Datele vechi nu sunt rescrise automat.",
+    "source": "Documentația versiunii"
   }
 ]
