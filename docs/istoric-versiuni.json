@@ -1383,5 +1383,10 @@
     "version": "10.55.241",
     "description": "Comparația clasamentelor finale pentru ultimele două sezoane verifică sezoanele duplicate, identitatea clubului și identificatorii unici în clasamente. Datele incomplete sau ambigue sunt semnalate fără alegerea unei copii ori a unui sezon mai vechi; valorile de puncte nevalide sunt marcate indisponibile. Arhiva rămâne neschimbată.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.242",
+    "description": "Recordurile de clasare și puncte din arhiva clubului și ligii actuale exclud și numără sezoanele duplicate sau incomplete și clasamentele cu identificatori ambigui. Punctajele indisponibile sunt semnalate separat; dacă nu există date eligibile, nu este afișat un record inventat. Arhiva nu este modificată.",
+    "source": "Documentația versiunii"
   }
 ]
