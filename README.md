@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.217)
+# SuperManager 26/27 — Ediția Supremă (v10.55.218)
+
+**v10.55.218:** Închiderea clauzelor la expirare verifică identitățile și istoricul plăților.
 
 **v10.55.217:** Decontarea clauzelor de transfer detectează identitățile ambigue reprezentate ca număr și text.
 
