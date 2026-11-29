@@ -1318,5 +1318,10 @@
     "version": "10.55.228",
     "description": "Din lista promisiunilor active de pe tabla lotului se poate selecta pentru rocadă un jucător identificat unic aflat în formula afișată. Managerul alege separat celălalt jucător; selecția singură nu schimbă formula sau promisiunea și nu garantează participarea. Identitățile ambigue nu pot fi selectate din listă.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.229",
+    "description": "Academia U19 are două programe suplimentare: pregătire atletică (+1 viteză și +1 fizic) și finalizare cu pasă (+1 șut și +1 pasă). Folosesc același cost, plafon de atribut și interval de patru etape ca programele existente; OVR nu se schimbă direct, iar progresul rămâne la promovare.",
+    "source": "Documentația versiunii"
   }
 ]
