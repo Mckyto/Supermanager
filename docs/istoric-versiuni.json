@@ -1308,5 +1308,10 @@
     "version": "10.55.226",
     "description": "Proiectele sportive noi pot urmări puncte câștigate pe teren numai acasă sau numai în deplasare în următoarele trei ori cinci meciuri fixate. Ținta maximă și plafonul optimist țin cont de locul meciurilor; acordul opțional cu conducerea folosește aceeași evaluare după toate rezultatele validate. Proiectele existente nu sunt schimbate.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.227",
+    "description": "Planurile condiționale ale meciului live pot alege construcție scurtă (pase scurte și lățime redusă) sau pase directe cu joc larg. Folosesc setările existente, regulile de prioritate și revenirea opțională; nu adaugă bonusuri, nu garantează rezultate și nu afectează simularea rapidă sau formulele salvate.",
+    "source": "Documentația versiunii"
   }
 ]

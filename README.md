@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.226)
+# SuperManager 26/27 — Ediția Supremă (v10.55.227)
+
+**v10.55.227:** Planurile condiționale live includ construcție scurtă și pase directe pe flancuri.
 
 **v10.55.226:** Proiectele sportive pot urmări punctele acasă sau în deplasare.
 
