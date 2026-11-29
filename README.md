@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.230)
+# SuperManager 26/27 — Ediția Supremă (v10.55.231)
+
+**v10.55.231:** Monitorizarea revenirii verifică identitățile și cere confirmare la oprirea unui program plătit.
 
 **v10.55.230:** Antrenarea și promovarea juniorilor blochează identitățile ambigue număr/text.
 
