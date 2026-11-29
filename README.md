@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.245)
+# SuperManager 26/27 — Ediția Supremă (v10.55.246)
+
+**v10.55.246:** Meciul live are indicii de fază, reluare manuală pentru șuturile fără gol, corner retras și reacții tactice suplimentare.
 
 **v10.55.245:** Camera 3D poate urmări un jucător de pe teren, cu revenire la minge în reluări sau când acesta lipsește.
 

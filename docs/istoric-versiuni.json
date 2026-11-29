@@ -1403,5 +1403,10 @@
     "version": "10.55.245",
     "description": "Camera 3D poate urmări opțional un jucător identificat unic din echipa utilizatorului. La reluări sau când jucătorul nu mai este disponibil pe teren, camera revine temporar la minge; selecția poate fi schimbată oricând. Nu modifică jocul sau vederea 2D. Verificarea vizuală 3D pe dispozitive rămâne necesară.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.246",
+    "description": "În meciurile live, indicii discrete descriu faze fixe pregătite, VAR, șuturi și anumite pase. Ultimul șut fără gol cu cadre disponibile poate fi reluat manual dacă formula nu s-a schimbat; simularea se oprește pe durata reluării, iar cadrele se pot termina înaintea rezultatului. Cornerul retras trimite mingea pe jos către un coechipier la marginea careului, fără posesie sau șut garantate. Adversarul poate răspunde unei linii defensive coborâte cu joc larg, în limitele reacțiilor live existente; un plan condițional opțional combină blocul jos și pasele directe largi. Verificarea vizuală 2D/3D pe dispozitive rămâne necesară.",
+    "source": "Documentația versiunii"
   }
 ]
