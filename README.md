@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.223)
+# SuperManager 26/27 — Ediția Supremă (v10.55.224)
+
+**v10.55.224:** Finanțele prezintă salariile curente pe poziții și cele mai mari cinci salarii din lot.
 
 **v10.55.223:** Comparația loturilor semnalează identitățile ambigue și arată pozițiile arhivate.
 
