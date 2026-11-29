@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.234)
+# SuperManager 26/27 — Ediția Supremă (v10.55.235)
+
+**v10.55.235:** Planificarea deplasărilor permite navigarea și rezervarea în toate etapele generate eligibile.
 
 **v10.55.234:** Modurile meciului și scorul au etichete accesibile pentru cititoarele de ecran.
 
