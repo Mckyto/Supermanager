@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.241)
+# SuperManager 26/27 — Ediția Supremă (v10.55.242)
+
+**v10.55.242:** Recordurile din arhivă exclud sezoanele și clasamentele ambigue.
 
 **v10.55.241:** Comparația clasamentelor de sezon semnalează datele ambigue fără a alege o copie.
 
