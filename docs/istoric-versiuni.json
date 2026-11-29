@@ -1323,5 +1323,10 @@
     "version": "10.55.229",
     "description": "Academia U19 are două programe suplimentare: pregătire atletică (+1 viteză și +1 fizic) și finalizare cu pasă (+1 șut și +1 pasă). Folosesc același cost, plafon de atribut și interval de patru etape ca programele existente; OVR nu se schimbă direct, iar progresul rămâne la promovare.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.230",
+    "description": "Pregătirea și promovarea juniorilor academiei verifică identificatorii echivalenți număr/text în cluburi, academie, loturi, piață, împrumuturi și formulă. Coliziunile și registrele relevante invalide blochează acțiunea fără cost, mutare sau rescriere a datelor; juniorii identificați unic rămân eligibili conform regulilor existente.",
+    "source": "Documentația versiunii"
   }
 ]

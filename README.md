@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.229)
+# SuperManager 26/27 — Ediția Supremă (v10.55.230)
+
+**v10.55.230:** Antrenarea și promovarea juniorilor blochează identitățile ambigue număr/text.
 
 **v10.55.229:** Academia are programe suplimentare de pregătire atletică și finalizare cu pasă.
 
