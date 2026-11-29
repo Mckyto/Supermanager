@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.237)
+# SuperManager 26/27 — Ediția Supremă (v10.55.238)
+
+**v10.55.238:** Istoricul rezervărilor de deplasare poate fi consultat câte cinci înregistrări pe pagină.
 
 **v10.55.237:** Planificarea deplasărilor explică opțiunile indisponibile și verifică aceleași condiții ca rezervarea.
 
