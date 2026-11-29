@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.246)
+# SuperManager 26/27 — Ediția Supremă (v10.55.247)
+
+**v10.55.247:** Lovitură liberă în doi și reacție live la pasele directe ale adversarului.
 
 **v10.55.246:** Meciul live are indicii de fază, reluare manuală pentru șuturile fără gol, corner retras și reacții tactice suplimentare.
 
