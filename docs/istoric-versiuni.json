@@ -1363,5 +1363,10 @@
     "version": "10.55.237",
     "description": "Opțiunile de deplasare neeligibile sunt dezactivate folosind aceeași verificare ca rezervarea; sunt afișate explicații pentru buget insuficient sau date indisponibile. Verificarea afișajului nu deduce bani și nu înregistrează rezervări.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.238",
+    "description": "Istoricul rezervărilor de deplasare păstrate pentru clubul și sezonul curent poate fi navigat câte cinci înregistrări pe pagină, cele mai recente primele. Înregistrările fără etapă numerică sau etichetă text nu sunt afișate; istoricul vechi nu este reconstruit. Navigarea nu modifică rezervările sau bugetul.",
+    "source": "Documentația versiunii"
   }
 ]
