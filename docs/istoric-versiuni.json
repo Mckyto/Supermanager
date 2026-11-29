@@ -1298,5 +1298,10 @@
     "version": "10.55.224",
     "description": "Situația financiară detaliază salariile curente pe poziția înregistrată și arată până la cinci salarii mari din lot. Salariile implicite și valorile invalide excluse sunt numărate; detaliul nu include jucătorii împrumutați în afara lotului și nu modifică bugete, contracte sau costuri.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.225",
+    "description": "În negocierea de cumpărare, o ofertă refuzată poate fi încărcată opțional din memoria aceluiași club și jucător, numai dacă taxa, salariul, prima, durata, rolul și clauza sunt complete și compatibile cu limitele curente. Încărcarea nu trimite oferta, nu consumă răbdare și nu garantează acceptarea; ofertele vechi incomplete nu sunt reconstruite.",
+    "source": "Documentația versiunii"
   }
 ]

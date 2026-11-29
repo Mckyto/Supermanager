@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.224)
+# SuperManager 26/27 — Ediția Supremă (v10.55.225)
+
+**v10.55.225:** O ofertă refuzată poate fi reîncărcată opțional în negociere, fără trimitere automată.
 
 **v10.55.224:** Finanțele prezintă salariile curente pe poziții și cele mai mari cinci salarii din lot.
 
