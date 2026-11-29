@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.244)
+# SuperManager 26/27 — Ediția Supremă (v10.55.245)
+
+**v10.55.245:** Camera 3D poate urmări un jucător de pe teren, cu revenire la minge în reluări sau când acesta lipsește.
 
 **v10.55.244:** Pregătirea plătită pentru un meci apropiat verifică identitățile cluburilor înaintea debitării.
 

@@ -1398,5 +1398,10 @@
     "version": "10.55.244",
     "description": "Pregătirea plătită pentru un meci apropiat în clasament verifică identitățile clubului și adversarului în întreaga listă, inclusiv echivalențele număr/text. Datele ambigue blochează o achiziție nouă și sunt semnalate fără debitare; pregătirile deja plătite păstrează regulile existente.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.245",
+    "description": "Camera 3D poate urmări opțional un jucător identificat unic din echipa utilizatorului. La reluări sau când jucătorul nu mai este disponibil pe teren, camera revine temporar la minge; selecția poate fi schimbată oricând. Nu modifică jocul sau vederea 2D. Verificarea vizuală 3D pe dispozitive rămâne necesară.",
+    "source": "Documentația versiunii"
   }
 ]
