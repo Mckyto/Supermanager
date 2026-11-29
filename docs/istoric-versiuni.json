@@ -1268,5 +1268,10 @@
     "version": "10.55.218",
     "description": "Închiderea clauzelor la expirare sau retragere verifică identitățile echivalente număr/text în evenimente, cluburi, loturi și istoricul încheierilor; clauzele deja prezente în istoricul plăților nu sunt închise din nou. Dacă istoricul plăților este invalid, închiderea automată este suspendată. Înregistrările ambigue rămân în registru, fără arhivare sau plată; contractul poate totuși expira prin regulile existente. Datele vechi nu sunt reparate automat.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.219",
+    "description": "Registrul informativ al clauzelor compară identificatorii echivalenți număr/text pentru clauze, cluburi și jucători, inclusiv în împrumuturile trimise. Identitățile ambigue nu sunt prezentate ca verificate și nu primesc exemple de sume; clauzele duplicate sau cu identitatea clubului curent ambiguă sunt excluse și numărate. Nu schimbă clauzele, bugetele sau istoricul.",
+    "source": "Documentația versiunii"
   }
 ]

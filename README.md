@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.218)
+# SuperManager 26/27 — Ediția Supremă (v10.55.219)
+
+**v10.55.219:** Registrul clauzelor semnalează identitățile ambigue în scenariile informative.
 
 **v10.55.218:** Închiderea clauzelor la expirare verifică identitățile și istoricul plăților.
 
