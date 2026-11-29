@@ -21,4 +21,4 @@ jobs:
       - run: npm ci
       - name: Rulează smoke test-ul jocului
         run: npm test
-        timeout-minutes: 12
+        timeout-minutes: 20

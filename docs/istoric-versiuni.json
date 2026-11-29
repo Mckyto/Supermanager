@@ -1243,5 +1243,10 @@
     "version": "10.55.213",
     "description": "Selecția executanților de penalty, lovitură liberă și corner oferă doar titulari de câmp, conform motorului live; portarul poate fi în continuare căpitan. Alegerile salvate care nu sunt în formula afișată sau indică un portar sunt semnalate și nu sunt rescrise automat. Dacă executantul lipsește sau este eliminat în meci, motorul alege un jucător activ de câmp după pasă și șut. Nu schimbă simularea rapidă.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.214",
+    "description": "Dacă executantul unui corner, penalty sau unei lovituri libere este schimbat ori eliminat după pregătirea fazei live, motorul alege și poziționează un executant activ, cu eveniment informativ; la corner scurt este repoziționat și un coechipier. Regula se aplică ambelor echipe și nu modifică automat rolurile salvate sau simularea rapidă. Dacă nu există jucători de câmp activi, motorul poate folosi portarul activ.",
+    "source": "Documentația versiunii"
   }
 ]
