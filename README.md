@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.240)
+# SuperManager 26/27 — Ediția Supremă (v10.55.241)
+
+**v10.55.241:** Comparația clasamentelor de sezon semnalează datele ambigue fără a alege o copie.
 
 **v10.55.240:** Cronica sezonului exclude etapele invalide sau duplicate din bilanțurile și rezultatele afișate.
 

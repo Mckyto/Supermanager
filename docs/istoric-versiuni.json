@@ -1378,5 +1378,10 @@
     "version": "10.55.240",
     "description": "Cronica sezonului exclude și numără înregistrările cu etapă invalidă sau duplicată din lista rezultatelor, bilanțuri și cele mai mari victorii sau înfrângeri. Nu alege între duplicate și nu modifică arhiva; datele lipsă nu sunt reconstruite.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.241",
+    "description": "Comparația clasamentelor finale pentru ultimele două sezoane verifică sezoanele duplicate, identitatea clubului și identificatorii unici în clasamente. Datele incomplete sau ambigue sunt semnalate fără alegerea unei copii ori a unui sezon mai vechi; valorile de puncte nevalide sunt marcate indisponibile. Arhiva rămâne neschimbată.",
+    "source": "Documentația versiunii"
   }
 ]
