@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.239)
+# SuperManager 26/27 — Ediția Supremă (v10.55.240)
+
+**v10.55.240:** Cronica sezonului exclude etapele invalide sau duplicate din bilanțurile și rezultatele afișate.
 
 **v10.55.239:** Ziua atacului este o activitate comunitară opțională după trei etape consecutive cu gol marcat.
 

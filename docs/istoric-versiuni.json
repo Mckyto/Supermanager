@@ -1373,5 +1373,10 @@
     "version": "10.55.239",
     "description": "După trei etape consecutive de campionat cu gol marcat, clubul poate organiza opțional Ziua atacului alături de suporteri: 5.000 € din buget și +1 suporteri, plafon 100%. Necesită rezultate unice, complete și jucate în fiecare etapă și folosește limita comună a activităților; cupele și etapele lipsă nu sunt incluse.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.240",
+    "description": "Cronica sezonului exclude și numără înregistrările cu etapă invalidă sau duplicată din lista rezultatelor, bilanțuri și cele mai mari victorii sau înfrângeri. Nu alege între duplicate și nu modifică arhiva; datele lipsă nu sunt reconstruite.",
+    "source": "Documentația versiunii"
   }
 ]
