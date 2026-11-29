@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.231)
+# SuperManager 26/27 — Ediția Supremă (v10.55.232)
+
+**v10.55.232:** Planul loviturii libere live rămâne fixat din momentul pregătirii fazei.
 
 **v10.55.231:** Monitorizarea revenirii verifică identitățile și cere confirmare la oprirea unui program plătit.
 

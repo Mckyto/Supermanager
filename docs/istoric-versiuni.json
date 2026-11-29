@@ -1333,5 +1333,10 @@
     "version": "10.55.231",
     "description": "Pornirea monitorizării revenirii verifică identitățile echivalente număr/text ale clubului și jucătorului în loturi, piață, împrumuturi și registru; datele ambigue sau registrele invalide sunt păstrate fără plată. Eliminarea nu alege automat dintre înregistrări ambigue, iar oprirea unui program plătit cere confirmare și nu rambursează costul.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.232",
+    "description": "Alegerea utilizatorului pentru lovitura liberă live este fixată când se pregătește faza; schimbările tactice ulterioare se aplică fazelor viitoare. Regula distanței, alegerea automată, adversarul și simularea rapidă rămân neschimbate.",
+    "source": "Documentația versiunii"
   }
 ]
