@@ -1273,5 +1273,10 @@
     "version": "10.55.219",
     "description": "Registrul informativ al clauzelor compară identificatorii echivalenți număr/text pentru clauze, cluburi și jucători, inclusiv în împrumuturile trimise. Identitățile ambigue nu sunt prezentate ca verificate și nu primesc exemple de sume; clauzele duplicate sau cu identitatea clubului curent ambiguă sunt excluse și numărate. Nu schimbă clauzele, bugetele sau istoricul.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.220",
+    "description": "La negocierea unei clauze noi de revânzare, identitățile echivalente număr/text ale clubului vânzător și ale jucătorului din lotul său sunt tratate ca ambigue, nu ca entități distincte. Opțiunea fără clauză rămâne disponibilă; contractele și datele existente nu sunt modificate.",
+    "source": "Documentația versiunii"
   }
 ]
