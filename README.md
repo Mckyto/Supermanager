@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.228)
+# SuperManager 26/27 — Ediția Supremă (v10.55.229)
+
+**v10.55.229:** Academia are programe suplimentare de pregătire atletică și finalizare cu pasă.
 
 **v10.55.228:** Jucătorii cu promisiuni pot fi selectați pentru rocadă direct din tabla lotului.
 
