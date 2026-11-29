@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.235)
+# SuperManager 26/27 — Ediția Supremă (v10.55.236)
+
+**v10.55.236:** Probele și misiunile de scouting protejează identitățile și registrul rapoartelor.
 
 **v10.55.235:** Planificarea deplasărilor permite navigarea și rezervarea în toate etapele generate eligibile.
 

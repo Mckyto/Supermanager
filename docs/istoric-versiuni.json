@@ -1353,5 +1353,10 @@
     "version": "10.55.235",
     "description": "Planificarea deplasărilor afișează câte cinci meciuri eligibile pe pagină și permite rezervarea și pentru etapele ulterioare deja generate, cu aceleași verificări, costuri și reguli de anulare. Calendarul, bugetul și rezervările nu se schimbă fără confirmare; cupele și etapele negenerate rămân excluse.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.236",
+    "description": "Probele pentru jucători liberi și misiunile de scouting verifică identificatorii echivalenți număr/text din cluburi, loturi și piață; coliziunile blochează începerea și colectarea. Un registru invalid sau o identitate de raport ambiguă este păstrată fără rescriere. Scoutingul instantaneu și rapoartele vechi nu sunt modificate.",
+    "source": "Documentația versiunii"
   }
 ]
