@@ -1343,5 +1343,10 @@
     "version": "10.55.233",
     "description": "O activitate comunitară opțională organizează un atelier cu până la trei jucători U21 identificați unic, aleși în ordinea identificatorului și afișați înainte de confirmare. Costă 15.000 € din bugetul clubului, adaugă +1 suporteri și +2 moral participanților, cu plafon 100, și ocupă oportunitatea comunitară obișnuită. Participanții și efectele reale sunt păstrate în jurnal; nu acordă minute sau progres OVR.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.234",
+    "description": "Comenzile 2D, 3D și radio ale meciului sunt grupate și comunică modul selectat cititoarelor de ecran. Scorul principal are o etichetă cu echipele, scorul și starea sau minutul meciului. Funcționalitatea jocului este neschimbată; testarea vizuală reală 3D rămâne necesară.",
+    "source": "Documentația versiunii"
   }
 ]
