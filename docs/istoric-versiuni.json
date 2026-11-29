@@ -1393,5 +1393,10 @@
     "version": "10.55.243",
     "description": "Comparațiile seriilor și bilanțurilor acasă/deplasare semnalează sezoanele duplicate sau identitățile de club ambigue fără să calculeze acea parte sau să aleagă o copie. Recordurile seriilor verifică și identitățile echivalente număr/text. Arhiva rămâne neschimbată, iar istoricul lipsă nu este reconstruit.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.244",
+    "description": "Pregătirea plătită pentru un meci apropiat în clasament verifică identitățile clubului și adversarului în întreaga listă, inclusiv echivalențele număr/text. Datele ambigue blochează o achiziție nouă și sunt semnalate fără debitare; pregătirile deja plătite păstrează regulile existente.",
+    "source": "Documentația versiunii"
   }
 ]
