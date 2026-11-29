@@ -1288,5 +1288,10 @@
     "version": "10.55.222",
     "description": "Arhiva compară OVR-ul de la finalul ultimelor două sezoane pentru jucătorii identificați unic în ambele loturi ale clubului și ligii curente. Identificatorii ambigui și valorile OVR invalide sunt excluse și numărate; comparația nu deduce cauze, transferuri sau evoluția intermediară.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.223",
+    "description": "Comparația loturilor finale exclude din ambele sezoane identitățile duplicate sau ambigue număr/text și jucătorii cu nume lipsă, fără a deduce prezența sau absența. Pentru jucătorii identificați unic în ambele loturi, pozițiile arhivate diferite sunt afișate împreună; nu sunt deduse schimbări de rol sau transferuri. Sezoanele duplicate sau incomplete blochează comparația.",
+    "source": "Documentația versiunii"
   }
 ]
