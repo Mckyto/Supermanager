@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.219)
+# SuperManager 26/27 — Ediția Supremă (v10.55.220)
+
+**v10.55.220:** Clauzele la cumpărare verifică identitățile numerice și text ale vânzătorului și jucătorului.
 
 **v10.55.219:** Registrul clauzelor semnalează identitățile ambigue în scenariile informative.
 
