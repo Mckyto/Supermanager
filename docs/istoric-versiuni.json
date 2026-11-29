@@ -1293,5 +1293,10 @@
     "version": "10.55.223",
     "description": "Comparația loturilor finale exclude din ambele sezoane identitățile duplicate sau ambigue număr/text și jucătorii cu nume lipsă, fără a deduce prezența sau absența. Pentru jucătorii identificați unic în ambele loturi, pozițiile arhivate diferite sunt afișate împreună; nu sunt deduse schimbări de rol sau transferuri. Sezoanele duplicate sau incomplete blochează comparația.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.224",
+    "description": "Situația financiară detaliază salariile curente pe poziția înregistrată și arată până la cinci salarii mari din lot. Salariile implicite și valorile invalide excluse sunt numărate; detaliul nu include jucătorii împrumutați în afara lotului și nu modifică bugete, contracte sau costuri.",
+    "source": "Documentația versiunii"
   }
 ]
