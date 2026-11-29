@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.222)
+# SuperManager 26/27 — Ediția Supremă (v10.55.223)
+
+**v10.55.223:** Comparația loturilor semnalează identitățile ambigue și arată pozițiile arhivate.
 
 **v10.55.222:** Arhiva compară OVR-ul jucătorilor identificați în ultimele două loturi.
 
