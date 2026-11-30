@@ -1453,5 +1453,10 @@
     "version": "10.55.255",
     "description": "Galeria portretelor generice ale antrenorului păstrează doar opțiunile 19 și 20, iar celelalte portrete generice au fost eliminate din joc. Salvările cu un portret retras afișează temporar unul dintre cele două în mod stabil și permit alegerea o singură dată a unuia disponibil, chiar dacă vechea schimbare fusese folosită. Alegerea este salvată numai la confirmare. Fotografiile reale ale antrenorilor cluburilor rămân nemodificate.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.256",
+    "description": "Meciul 3D pornește cu un afișaj mai curat: radarul, liniile tactice și panourile de jucători sunt oprite implicit și pot fi activate din meniul Cameră și afișaj. Selecția camerei individuale este grupată într-un panou pliabil, iar marcajul jucătorului urmărit rămâne disponibil. Schimbările sunt vizuale și nu modifică simularea; verificarea WebGL pe desktop și mobil rămâne necesară.",
+    "source": "Documentația versiunii"
   }
 ]
