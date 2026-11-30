@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.256)
+# SuperManager 26/27 — Ediția Supremă (v10.55.257)
+
+**v10.55.257:** Randarea 3D adaptează mai prudent rezoluția și actualizarea publicului pentru a reduce încărcarea.
 
 **v10.55.256:** Afișaj 3D mai curat, cu radar, linii și panouri de jucători opționale.
 

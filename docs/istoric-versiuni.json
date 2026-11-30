@@ -1458,5 +1458,10 @@
     "version": "10.55.256",
     "description": "Meciul 3D pornește cu un afișaj mai curat: radarul, liniile tactice și panourile de jucători sunt oprite implicit și pot fi activate din meniul Cameră și afișaj. Selecția camerei individuale este grupată într-un panou pliabil, iar marcajul jucătorului urmărit rămâne disponibil. Schimbările sunt vizuale și nu modifică simularea; verificarea WebGL pe desktop și mobil rămâne necesară.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.257",
+    "description": "Randarea 3D folosește calitate inițială redusă pe dispozitivele detectate ca lente, rezoluție adaptivă și trecere treptată la calitate mai mare. Evaluarea folosește timpul real dintre cadre, iar animația publicului este actualizată mai rar în funcție de calitate. La oprirea efectului bloom este păstrată rezoluția aleasă de guvernator. Modificările nu schimbă motorul sau rezultatul meciului. Îmbunătățirea performanței și aspectul necesită măsurare pe dispozitive reale.",
+    "source": "Documentația versiunii"
   }
 ]
