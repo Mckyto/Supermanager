@@ -1423,5 +1423,10 @@
     "version": "10.55.249",
     "description": "Interfața carierei este mai compactă: navigarea desktop afișează nume scurte, cu denumirile complete păstrate pentru cititoare de ecran, iar secțiunea curentă este indicată deasupra conținutului. Panourile și spațierea din centrul de comandă ocupă mai puțin loc; pe mobil antetul nu mai rămâne fix în timpul derulării, iar navigarea de jos rămâne disponibilă. Acțiunile și dimensiunea textelor sunt păstrate. Verificarea vizuală pe desktop și mobil rămâne necesară.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.250",
+    "description": "Interfața carierei folosește un stil de transmisiune sportivă: navigarea desktop este pe un rând separat, fiecare secțiune are un antet cu scopul ei și etapa curentă, iar următorul meci apare pe un fundal de stadion. Panourile și bara mobilă sunt redesenate, cu numele secțiunii active din meniul Mai mult. Funcțiile și salvările sunt păstrate, iar imaginea stadionului este inclusă în cache-ul offline. Verificarea vizuală în browser pe desktop și mobil rămâne necesară.",
+    "source": "Documentația versiunii"
   }
 ]
