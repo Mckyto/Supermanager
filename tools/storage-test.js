@@ -67,7 +67,7 @@ async function newCareer(seed) {
   photoApp.click(/Profil Antrenor/);
   await photoApp.sleep(700);
   const locked = [...photoApp.document.querySelectorAll('button')].some((b) => /Portret blocat/.test(b.textContent || '') && b.disabled);
-  check('portretul deja ales într-o salvare veche e marcat ca folosit', locked);
+  check('un portret vechi retras poate fi înlocuit o dată', !locked && /Portretul vechi nu mai este disponibil/.test(photoApp.text()));
   await photoApp.sleep(1200);
   let migratedPhoto = null;
   try {
