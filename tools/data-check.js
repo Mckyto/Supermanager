@@ -252,10 +252,10 @@ check(
 check('nu mai există bucla de 36 de substeps (spirala de lag)', !html.includes('Math.min(36,Math.ceil(s/.008))'));
 check(
   'randarea 3D are guvernator de calitate (pixel ratio adaptiv)',
-  html.includes('Q.__qTier') && html.includes('Q.setPixelRatio(Math.min(window.devicePixelRatio||1,_nx===0?1.35:_nx===1?1.12:1))')
+  html.includes('Q.__qTier') && html.includes('Q.setPixelRatio(_sm3DPixelRatio(_nx,window.devicePixelRatio))')
 );
-check('randarea se oprește când tabul e ascuns', html.includes('document.hidden)return'));
-check('publicul se animă mai rar pe treptele slabe de calitate', html.includes('Q.__qTier>=2?10:5'));
+check('randarea se oprește când tabul e ascuns', html.includes('document.hidden){ln._s=0;ln._c=0;_fastSamples=0;return}'));
+check('publicul se animă mai rar pe treptele slabe de calitate', html.includes('Q.__qTier>=2?300:160'));
 
 // 19. Texturi de jucător adaptate dispozitivului
 check(
