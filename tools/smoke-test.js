@@ -294,7 +294,7 @@ async function scenarioClubCoaches() {
   const fx = app.window.__smFix;
   check(
     'același club are mereu același antrenor',
-    !!fx && fx.clubCoach('fcsb') === fx.clubCoach('fcsb') && fx.clubCoach('fcsb') !== fx.clubCoach('rapid'),
+    !!fx && fx.clubCoach('fcsb') === fx.clubCoach('fcsb') && fx.clubCoach('rapid') === fx.clubCoach('rapid') && ['coach-19','coach-20'].includes(fx.clubCoach('fcsb')) && ['coach-19','coach-20'].includes(fx.clubCoach('rapid')),
     fx ? `${fx.clubCoach('fcsb')} / ${fx.clubCoach('rapid')}` : ''
   );
   // v10.50.0 — chipuri cu fotografia reală a antrenorului, acolo unde există
@@ -1347,17 +1347,17 @@ async function scenarioFaces() {
   }
 
   const coachIds = fx.coaches ? fx.coaches() : [];
-  check('biblioteca de portrete de antrenor are 24 de intrări', coachIds.length === 24, `${coachIds.length}`);
+  check('biblioteca de portrete conține doar 19 și 20', coachIds.join(',') === 'coach-19,coach-20', `${coachIds.length}`);
   const coachAssets = coachIds.map((id) => (fx.coachSrc ? fx.coachSrc(id) : ''));
   check('fiecare portret de antrenor e încorporat în bundle',
     coachAssets.every((src) => typeof src === 'string' && src.startsWith('data:image/webp;base64,')),
-    `${coachAssets.filter((src) => src && src.startsWith('data:')).length}/24`);
+    `${coachAssets.filter((src) => src && src.startsWith('data:')).length}/2`);
   const legacyA = fx.coachId ? fx.coachId({ manager: { name: 'Mister Popescu' } }) : null;
   const legacyB = fx.coachId ? fx.coachId({ manager: { name: 'Mister Popescu' } }) : null;
   check('salvările vechi primesc un portret stabil din nume', !!legacyA && legacyA === legacyB && coachIds.includes(legacyA), String(legacyA));
   check(
     'portretul ales are prioritate față de cel din nume',
-    fx.coachId && fx.coachId({ manager: { name: 'Mister Popescu', avatar: { photoId: 'coach-24' } } }) === 'coach-24'
+    fx.coachId && fx.coachId({ manager: { name: 'Mister Popescu', avatar: { photoId: 'coach-20' } } }) === 'coach-20'
   );
 
   const keys = lib.map((f) => f[0]);

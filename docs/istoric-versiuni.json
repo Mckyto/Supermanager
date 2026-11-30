@@ -1448,5 +1448,10 @@
     "version": "10.55.254",
     "description": "Cadrul carierei este reorganizat: navigarea principală se află lateral pe desktop, în timp ce meniul de jos rămâne pe mobil. Centrul carierei, panoul următorului meci, cardurile și stilurile comune au fost revizuite într-o estetică de joc fotbalistic. Secțiunile, funcțiile și salvările sunt păstrate. Verificarea vizuală în browser pe desktop și mobil rămâne necesară; conținutul fiecărui ecran nu a fost reconstruit integral.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.255",
+    "description": "Galeria portretelor generice ale antrenorului păstrează doar opțiunile 19 și 20, iar celelalte portrete generice au fost eliminate din joc. Salvările cu un portret retras afișează temporar unul dintre cele două în mod stabil și permit alegerea o singură dată a unuia disponibil, chiar dacă vechea schimbare fusese folosită. Alegerea este salvată numai la confirmare. Fotografiile reale ale antrenorilor cluburilor rămân nemodificate.",
+    "source": "Documentația versiunii"
   }
 ]

@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.254)
+# SuperManager 26/27 — Ediția Supremă (v10.55.255)
+
+**v10.55.255:** Galeria antrenorului păstrează doar portretele 19 și 20; salvările cu alte portrete pot alege din nou.
 
 **v10.55.254:** Spațiu de carieră reorganizat, cu navigare laterală pe desktop și aspect revizuit pe mobil.
 

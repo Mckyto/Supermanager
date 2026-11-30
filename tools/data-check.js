@@ -419,20 +419,20 @@ const fullLibrary = faceTable.length >= 80;
 check('biblioteca acoperă toate tenurile din joc', !fullLibrary || skinClasses.every((k) => coveredSkins.has(k)), `${faceTable.length} fețe: ${[...coveredSkins].join(', ')}`);
 check('fotografia reală are întâietate în componenta de jucător', html.includes('const _fg=_smFaceFor(a);') && html.includes(',m&&!g){'));
 check('avatarul e desenat cu gradiente și umbre, nu plat', html.includes('function _smAvatarSvg(a,e){') && html.includes('feGaussianBlur stdDeviation="2"') && html.includes('radialGradient id="k${U}"'));
-// 25. Portretele foto ale antrenorului (galeria de 24)
+// 25. Portretele foto disponibile ale antrenorului
 const coachIds = (html.match(/const _SM_COACHES=\[((?:"coach-\d{2}",?)+)\]/) || [])[1];
 const coachList = coachIds ? coachIds.match(/coach-\d{2}/g) : [];
 const coachLibrary = JSON.parse(fs.readFileSync(path.join(__dirname, 'coach-library.json'), 'utf8'));
-check('lista de portrete are exact 24 de intrări', coachList.length === 24, `${coachList.length}`);
+check('lista conține numai portretele 19 și 20', coachList.join(',') === 'coach-19,coach-20', coachList.join(','));
 check('specificația antrenorilor are 24 de intrări', coachLibrary.length === 24, `${coachLibrary.length}`);
-check('portretele sunt numerotate 01–24, fără goluri',
-  coachList.every((id, i) => id === `coach-${String(i + 1).padStart(2, '0')}`), coachList.join(','));
+check('celelalte portrete generice nu sunt încorporate',
+  Array.from({length:24},(_,i)=>`coach-${String(i+1).padStart(2,'0')}`).filter(id=>!coachList.includes(id)).every(id=>!assetKeys.has(`coach/${id}.webp`)));
 const coachAssets = coachList.map((id) => {
   const uri = assetKeys.has(`coach/${id}.webp`) ? html.match(new RegExp(`"coach/${id}\\.webp":"(data:image\\/webp;base64,[A-Za-z0-9+/=]+)"`)) : null;
   return { id, bytes: uri ? Math.round(uri[1].length * 0.75) : 0 };
 });
 const shipped = coachAssets.filter((a) => a.bytes > 0);
-check('toate cele 24 de portrete sunt livrate în bundle', shipped.length === 24, `${shipped.length}/24`);
+check('ambele portrete sunt livrate în bundle', shipped.length === 2, `${shipped.length}/2`);
 check('portretele livrate sunt WebP încorporat, fără cereri externe', shipped.every((a) => a.bytes > 1500), `${shipped.length}/${coachAssets.length}`);
 check('fiecare portret e sub 18 KB', shipped.every((a) => a.bytes <= 18432),
   shipped.length ? `max ${Math.round(Math.max(...shipped.map((a) => a.bytes)) / 1024)} KB` : 'niciunul');
