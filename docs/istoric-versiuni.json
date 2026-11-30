@@ -1418,5 +1418,10 @@
     "version": "10.55.248",
     "description": "În camera individuală 3D, jucătorul urmărit este evidențiat printr-un inel turcoaz cu contur închis. Marcajul urmează jucătorul și dispare la reluări, la revenirea la camera mingii sau dacă jucătorul devine indisponibil. Nu modifică meciul ori vederea 2D. Verificarea vizuală 3D pe dispozitive rămâne necesară.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.249",
+    "description": "Interfața carierei este mai compactă: navigarea desktop afișează nume scurte, cu denumirile complete păstrate pentru cititoare de ecran, iar secțiunea curentă este indicată deasupra conținutului. Panourile și spațierea din centrul de comandă ocupă mai puțin loc; pe mobil antetul nu mai rămâne fix în timpul derulării, iar navigarea de jos rămâne disponibilă. Acțiunile și dimensiunea textelor sunt păstrate. Verificarea vizuală pe desktop și mobil rămâne necesară.",
+    "source": "Documentația versiunii"
   }
 ]

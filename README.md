@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.248)
+# SuperManager 26/27 — Ediția Supremă (v10.55.249)
+
+**v10.55.249:** Navigare mai compactă, secțiune curentă vizibilă și spațiere redusă în carieră.
 
 **v10.55.248:** Camera individuală evidențiază jucătorul urmărit cu un inel turcoaz în 3D.
 
