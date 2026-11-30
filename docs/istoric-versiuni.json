@@ -1438,5 +1438,10 @@
     "version": "10.55.252",
     "description": "Tutoriale contextuale opționale în cele opt secțiuni ale carierei și în meciul live: subiectele explică pașii principali pentru lot, tactică, competiții, transferuri, club, relații, salvări și comenzile meciului. Ajutorul nu execută acțiuni și nu oprește automat meciul; avertismentul este afișat în tutorialul live. Nu este un tutorial individual pentru fiecare acțiune a jocului.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.253",
+    "description": "Review de navigare: Centrul de comandă nu mai repetă cardurile de reședință și garaj, butonul duplicat pentru editarea formulei și indicația repetată despre comenzile meciului. Accesul la lot, meci, reședință și garaj rămâne disponibil; nu au fost șterse mecanici sau date de carieră. Constatările și limitele review-ului sunt descrise în docs/review-joc.md.",
+    "source": "Documentația versiunii"
   }
 ]
