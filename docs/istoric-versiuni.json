@@ -1428,5 +1428,10 @@
     "version": "10.55.250",
     "description": "Interfața carierei folosește un stil de transmisiune sportivă: navigarea desktop este pe un rând separat, fiecare secțiune are un antet cu scopul ei și etapa curentă, iar următorul meci apare pe un fundal de stadion. Panourile și bara mobilă sunt redesenate, cu numele secțiunii active din meniul Mai mult. Funcțiile și salvările sunt păstrate, iar imaginea stadionului este inclusă în cache-ul offline. Verificarea vizuală în browser pe desktop și mobil rămâne necesară.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.251",
+    "description": "Centrul carierei are o prezentare nouă inspirată de jocurile moderne de fotbal: panou de meci mai mare cu stemele cluburilor disponibile, acces rapid prin carduri la lot, transferuri, campionat și club, grupuri rearanjate și o temă cromatică nouă pe cadrul carierei și panourile comune. Secțiunea curentă indică sezonul real din carieră. Funcțiile și salvările rămân neschimbate; verificarea vizuală pe desktop și mobil rămâne necesară.",
+    "source": "Documentația versiunii"
   }
 ]
