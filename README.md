@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.255)
+# SuperManager 26/27 — Ediția Supremă (v10.55.256)
+
+**v10.55.256:** Afișaj 3D mai curat, cu radar, linii și panouri de jucători opționale.
 
 **v10.55.255:** Galeria antrenorului păstrează doar portretele 19 și 20; salvările cu alte portrete pot alege din nou.
 
