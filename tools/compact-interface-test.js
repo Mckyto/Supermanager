@@ -1,0 +1,8 @@
+const assert=require('node:assert/strict'),{launch}=require('./dom-harness'),resolveSupercup=require('./resolve-supercup-fixture');
+(async()=>{const app=await launch();try{
+ assert(app.click(/Semnează Contractul/));await resolveSupercup(app);await app.sleep(500);
+ const nav=app.document.querySelector('nav[aria-label="Navigare principală"]'),main=app.document.querySelector('main.sm-main-stage'),loc=()=>main.querySelector('[data-sm-section-location] strong');
+ assert(nav&&main&&loc());const buttons=[...nav.querySelectorAll('button')];assert.equal(buttons.length,8);assert.equal(loc().textContent,'Centru Comandă');
+ for(const button of buttons){const label=button.getAttribute('aria-label'),short=button.querySelector('.sm-nav-label');assert(label&&short&&short.dataset.short);button.click();await app.sleep(150);assert.equal(loc().textContent,label);assert.equal(button.getAttribute('aria-current'),'page');assert(main.children.length>1)}
+ const mobile=app.document.querySelector('nav[aria-label="Navigare mobilă"]'),more=[...mobile.querySelectorAll('button')].find(b=>b.textContent.includes('Mai mult'));more.click();await app.sleep(100);assert.equal(more.getAttribute('aria-expanded'),'true');const transfer=[...mobile.querySelectorAll('[data-sm-mobile-more] button')].find(b=>b.textContent.includes('Mercato'));transfer.click();await app.sleep(150);assert.equal(loc().textContent,'Mercato & Scouting');assert.equal(more.getAttribute('aria-expanded'),'false');assert.deepEqual(app.errors,[]);console.log('  ✓ navigare compactă: opt secțiuni, orientare și meniu mobil accesibil');
+ }finally{app.close()}})().then(()=>process.exit(0),e=>{console.error(e);process.exit(1)});
