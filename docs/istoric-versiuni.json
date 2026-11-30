@@ -1413,5 +1413,10 @@
     "version": "10.55.247",
     "description": "În meciurile live, loviturile libere apropiate pot fi jucate în doi printr-o pasă joasă către un coechipier, fără posesie sau șut garantate; planul se fixează la pregătire și, dacă primitorul lipsește, revine la alegerea automată. Loviturile îndepărtate rămân centrări. Adversarul poate reacționa la pase directe prin coborârea liniei defensive după cinci minute, în limitele și cu prioritatea regulilor de scor existente.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.248",
+    "description": "În camera individuală 3D, jucătorul urmărit este evidențiat printr-un inel turcoaz cu contur închis. Marcajul urmează jucătorul și dispare la reluări, la revenirea la camera mingii sau dacă jucătorul devine indisponibil. Nu modifică meciul ori vederea 2D. Verificarea vizuală 3D pe dispozitive rămâne necesară.",
+    "source": "Documentația versiunii"
   }
 ]
