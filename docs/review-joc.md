@@ -1,0 +1,21 @@
+# Review de navigare și aglomerare
+
+## Scop și limite
+
+Review static al structurii interfeței și al testelor existente, cu verificări automate ale navigării. Nu este un audit complet al mecanicilor, economiei, performanței sau aspectului vizual pe dispozitive reale.
+
+## Ce am constatat și schimbat
+
+- Centrul de comandă avea două carduri mari pentru reședință și garaj care duceau ambele la aceeași secțiune Viață. Au fost eliminate din centru; reședința și garajul rămân în Viață & Relații, împreună cu datele și acțiunile lor.
+- Pregătirea etapei avea un buton suplimentar „Editează Tabla XI”, deși celelalte comenzi de pregătire și butonul „Verifică lotul” duc deja la lot. Am eliminat butonul duplicat, păstrând avertismentele, salariile și accesul la lot.
+- O indicație de la baza panoului repeta că meciul și simularea sunt sus, lângă comenzile principale. Am eliminat textul repetitiv, nu și comenzile.
+
+## Lucruri pe care le-am păstrat intenționat
+
+- Cardurile de acces rapid și navigarea principală se suprapun parțial, dar cardurile sunt utile pentru acces vizibil la funcții, inclusiv pe mobil; nu le-am eliminat automat.
+- Panourile de notificări, rapoarte și obiective pot părea numeroase, dar conțin date și acțiuni distincte și sunt deja pliate. Nu am eliminat mecanici, date de carieră, opțiuni plătite sau istorice.
+- Fișierul `public/index.html` reunește interfața și motorul și este foarte mare. O separare în componente ar putea ușura întreținerea, dar presupune o migrare mai amplă și verificări de compatibilitate, nu o simplă ștergere.
+
+## Verificări
+
+Testele dedicate verifică dispariția elementelor redundante și accesul rămas la meci, lot, reședință și garaj. Testele automate nu înlocuiesc o probă vizuală în browser pe desktop și telefon. Review-ul nu stabilește că nu există alte funcții inutile sau probleme în joc.

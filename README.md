@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.252)
+# SuperManager 26/27 — Ediția Supremă (v10.55.253)
+
+**v10.55.253:** Centrul de comandă este curățat de comenzi și carduri duplicate; reședința și garajul rămân în Viață.
 
 **v10.55.252:** Tutoriale contextuale pentru secțiunile carierei și meciul live.
 
