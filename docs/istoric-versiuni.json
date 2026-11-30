@@ -1408,5 +1408,10 @@
     "version": "10.55.246",
     "description": "În meciurile live, indicii discrete descriu faze fixe pregătite, VAR, șuturi și anumite pase. Ultimul șut fără gol cu cadre disponibile poate fi reluat manual dacă formula nu s-a schimbat; simularea se oprește pe durata reluării, iar cadrele se pot termina înaintea rezultatului. Cornerul retras trimite mingea pe jos către un coechipier la marginea careului, fără posesie sau șut garantate. Adversarul poate răspunde unei linii defensive coborâte cu joc larg, în limitele reacțiilor live existente; un plan condițional opțional combină blocul jos și pasele directe largi. Verificarea vizuală 2D/3D pe dispozitive rămâne necesară.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.247",
+    "description": "În meciurile live, loviturile libere apropiate pot fi jucate în doi printr-o pasă joasă către un coechipier, fără posesie sau șut garantate; planul se fixează la pregătire și, dacă primitorul lipsește, revine la alegerea automată. Loviturile îndepărtate rămân centrări. Adversarul poate reacționa la pase directe prin coborârea liniei defensive după cinci minute, în limitele și cu prioritatea regulilor de scor existente.",
+    "source": "Documentația versiunii"
   }
 ]
