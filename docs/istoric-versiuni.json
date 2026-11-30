@@ -1443,5 +1443,10 @@
     "version": "10.55.253",
     "description": "Review de navigare: Centrul de comandă nu mai repetă cardurile de reședință și garaj, butonul duplicat pentru editarea formulei și indicația repetată despre comenzile meciului. Accesul la lot, meci, reședință și garaj rămâne disponibil; nu au fost șterse mecanici sau date de carieră. Constatările și limitele review-ului sunt descrise în docs/review-joc.md.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.254",
+    "description": "Cadrul carierei este reorganizat: navigarea principală se află lateral pe desktop, în timp ce meniul de jos rămâne pe mobil. Centrul carierei, panoul următorului meci, cardurile și stilurile comune au fost revizuite într-o estetică de joc fotbalistic. Secțiunile, funcțiile și salvările sunt păstrate. Verificarea vizuală în browser pe desktop și mobil rămâne necesară; conținutul fiecărui ecran nu a fost reconstruit integral.",
+    "source": "Documentația versiunii"
   }
 ]
