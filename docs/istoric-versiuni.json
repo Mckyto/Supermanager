@@ -1433,5 +1433,10 @@
     "version": "10.55.251",
     "description": "Centrul carierei are o prezentare nouă inspirată de jocurile moderne de fotbal: panou de meci mai mare cu stemele cluburilor disponibile, acces rapid prin carduri la lot, transferuri, campionat și club, grupuri rearanjate și o temă cromatică nouă pe cadrul carierei și panourile comune. Secțiunea curentă indică sezonul real din carieră. Funcțiile și salvările rămân neschimbate; verificarea vizuală pe desktop și mobil rămâne necesară.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.252",
+    "description": "Tutoriale contextuale opționale în cele opt secțiuni ale carierei și în meciul live: subiectele explică pașii principali pentru lot, tactică, competiții, transferuri, club, relații, salvări și comenzile meciului. Ajutorul nu execută acțiuni și nu oprește automat meciul; avertismentul este afișat în tutorialul live. Nu este un tutorial individual pentru fiecare acțiune a jocului.",
+    "source": "Documentația versiunii"
   }
 ]
