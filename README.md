@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.250)
+# SuperManager 26/27 — Ediția Supremă (v10.55.251)
+
+**v10.55.251:** Centru de carieră în stil de joc fotbalistic modern, cu carduri de acces rapid și meciul următor în prim-plan.
 
 **v10.55.250:** Interfața carierei capătă un stil de transmisiune sportivă, cu navigare reorganizată și panou de meci vizual.
 
