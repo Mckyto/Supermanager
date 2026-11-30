@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.247)
+# SuperManager 26/27 — Ediția Supremă (v10.55.248)
+
+**v10.55.248:** Camera individuală evidențiază jucătorul urmărit cu un inel turcoaz în 3D.
 
 **v10.55.247:** Lovitură liberă în doi și reacție live la pasele directe ale adversarului.
 
