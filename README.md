@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.253)
+# SuperManager 26/27 — Ediția Supremă (v10.55.254)
+
+**v10.55.254:** Spațiu de carieră reorganizat, cu navigare laterală pe desktop și aspect revizuit pe mobil.
 
 **v10.55.253:** Centrul de comandă este curățat de comenzi și carduri duplicate; reședința și garajul rămân în Viață.
 
