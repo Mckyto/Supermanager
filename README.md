@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.249)
+# SuperManager 26/27 — Ediția Supremă (v10.55.250)
+
+**v10.55.250:** Interfața carierei capătă un stil de transmisiune sportivă, cu navigare reorganizată și panou de meci vizual.
 
 **v10.55.249:** Navigare mai compactă, secțiune curentă vizibilă și spațiere redusă în carieră.
 
