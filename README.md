@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.262)
+# SuperManager 26/27 — Ediția Supremă (v10.55.263)
+
+**v10.55.263:** Cariera și panoul meciului au navigare pe pagini cu butoane, păstrând derularea ca rezervă pentru conținutul care nu încape.
 
 **v10.55.262:** Cariera are panouri mai compacte și un salt rapid către subsecțiunile disponibile, fără eliminarea funcțiilor.
 
