@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.257)
+# SuperManager 26/27 — Ediția Supremă (v10.55.258)
+
+**v10.55.258:** Propunerile de întâlnire apărute într-o relație activă deschid telefonul și cer un răspuns înaintea meciului de campionat.
 
 **v10.55.257:** Randarea 3D adaptează mai prudent rezoluția și actualizarea publicului pentru a reduce încărcarea.
 
