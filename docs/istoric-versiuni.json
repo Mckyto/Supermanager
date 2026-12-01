@@ -1488,5 +1488,10 @@
     "version": "10.55.262",
     "description": "Interfața de carieră folosește spațiere mai compactă, un centru de comandă cu carduri mai joase și un meniu de salt rapid către titlurile și grupurile disponibile în fiecare secțiune. Saltul deschide grupurile pliate selectate și mută automat pagina. Funcțiile și dimensiunile textului rămân disponibile; listele lungi și ecranele mici pot necesita în continuare derulare.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.263",
+    "description": "Cariera este încadrată în înălțimea disponibilă, iar butoanele Înapoi și Mai departe navighează prin conținut fără gesturi de derulare; schimbarea secțiunii revine la început. Un control similar este disponibil în meci pentru pagina de pe mobil sau panoul lateral pe desktop. Derularea rămâne disponibilă ca rezervă; unele ferestre, tabele largi și ecrane mici pot necesita în continuare derulare. Layoutul trebuie verificat pe dispozitive reale.",
+    "source": "Documentația versiunii"
   }
 ]
