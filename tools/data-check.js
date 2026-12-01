@@ -385,8 +385,8 @@ check(
   html.includes('SIMULARE ETAPE ') && html.includes('Simulare Rapidă')
 );
 check(
-  'simularea oprește evenimentele, dar respectă demiterea',
-  html.includes('if(!_smBulkActive&&Math.random()<No){') && html.includes('return _smBulkActive&&(_smBulkStopOnSack=!0),setTimeout(()=>{Se({oldClubName:Re.name')
+  'simularea păstrează decizia contextuală și respectă demiterea',
+  html.includes('Hr.pendingStoryEvent=ja') && html.includes('if(_smPendingStoryDecision(d)){je(_smPendingStoryDecision(d));return null}') && html.includes('return _smBulkActive&&(_smBulkStopOnSack=!0),setTimeout(()=>{Se({oldClubName:Re.name')
 );
 
 // 24. Biblioteca de fețe generate + avatarul cinematic (v10.41.0)

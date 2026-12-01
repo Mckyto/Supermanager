@@ -1,3 +1,4 @@
+const resolveStory=require('./resolve-story-fixture');
 const resolveSupercup=require('./resolve-supercup-fixture');
 /** Teste de carieră în DOM: simulare în bloc, final de sezon și demitere. */
 const assert = require('node:assert/strict');
@@ -14,11 +15,17 @@ async function waitUntil(app, predicate, label, timeout = 20000) {
   throw new Error(`Timeout: ${label}`);
 }
 async function simulate(app, button) {
-  const before = read(app).currentRound;
-  assert(app.click(label => label === button), `butonul ${button}`);
-  await waitUntil(app, () => app.labels().includes('Stop') || read(app)?.currentRound !== before, 'pornire simulare');
-  await waitUntil(app, () => !app.labels().includes('Stop'), 'sfârșit simulare');
-  await app.sleep(600);
+  const start=read(app).currentRound, target=button==='Tur'?16:button==='Sezon'?41:start+1;
+  while(read(app).currentRound<target){
+    await resolveStory(app);
+    const before=read(app).currentRound;
+    assert(app.click(label => label === button), `butonul ${button}`);
+    await waitUntil(app, () => app.labels().includes('Stop') || read(app)?.currentRound !== before, 'pornire simulare');
+    await waitUntil(app, () => !app.labels().includes('Stop'), 'sfârșit simulare');
+    await app.sleep(200);
+    if(read(app).currentRound===before||!read(app).pendingStoryEvent)break;
+  }
+  await resolveStory(app);await app.sleep(500);
 }
 (async () => {
   let app = await launch();
