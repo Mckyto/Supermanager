@@ -1463,5 +1463,10 @@
     "version": "10.55.257",
     "description": "Randarea 3D folosește calitate inițială redusă pe dispozitivele detectate ca lente, rezoluție adaptivă și trecere treptată la calitate mai mare. Evaluarea folosește timpul real dintre cadre, iar animația publicului este actualizată mai rar în funcție de calitate. La oprirea efectului bloom este păstrată rezoluția aleasă de guvernator. Modificările nu schimbă motorul sau rezultatul meciului. Îmbunătățirea performanței și aspectul necesită măsurare pe dispozitive reale.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.258",
+    "description": "Când este generată o cerere de întâlnire pentru o relație activă, telefonul se deschide automat, iar alegerea de a promite sau refuza afișează consecințele existente. Dacă mesajul eligibil nu a primit răspuns, intrarea în meciul de campionat sau simularea lui readuce telefonul; simularea în bloc se oprește la această decizie. Această tranșă nu impune încă toate celelalte evenimente și nu blochează meciurile de cupă sau națională.",
+    "source": "Documentația versiunii"
   }
 ]
