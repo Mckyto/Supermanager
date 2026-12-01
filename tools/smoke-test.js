@@ -12,6 +12,7 @@
  */
 const { launch } = require('./dom-harness.js');
 const resolveSupercup = require('./resolve-supercup-fixture');
+const resolveStory = require('./resolve-story-fixture');
 
 const SKIP_MATCH = process.argv.includes('--no-match');
 
@@ -849,6 +850,7 @@ async function scenarioPhone() {
     } catch { return null; }
   };
   const before = app.errors.length;
+  await resolveStory(app);
   // Confirmarea poate opri simularea înainte de a expira mesajele.
   const previous = read(), originalConfirm = app.window.confirm;
   const pending = (previous?.phoneMessages || []).filter(m => !m.replied && !m.expired && !m.scolding && m.roundGenerated === previous.currentRound);
@@ -926,6 +928,7 @@ async function scenarioBulkSim() {
   const before = app.errors.length;
   app.click(/Centru Comandă/);
   await app.sleep(300);
+  await resolveStory(app);
   const bulkGroup = app.document.querySelector('[data-sm-bulk-group]');
   if (bulkGroup && !bulkGroup.open) bulkGroup.querySelector('summary').click();
   await app.sleep(100);
@@ -945,11 +948,11 @@ async function scenarioBulkSim() {
   for (let i = 0; i < 60; i += 1) {
     await app.sleep(500);
     career = read();
-    if (career && (!app.labels().includes('Stop')) && (career.currentRound >= 16 || /demitere/i.test(app.text()) || cupDue(career))) break;
+    if (career && (!app.labels().includes('Stop')) && (career.currentRound >= 16 || /demitere/i.test(app.text()) || cupDue(career) || career.pendingStoryEvent)) break;
   }
   check(
-    'simularea joacă turul sau se oprește la demitere / cupă',
-    !!career && (career.currentRound >= 16 && career.calendar.find(r => r.roundNumber === 15)?.fixtures.every(f => f.played) || /demitere/i.test(app.text()) || cupDue(career)),
+    'simularea joacă turul sau se oprește la decizie / demitere / cupă',
+    !!career && (career.currentRound >= 16 && career.calendar.find(r => r.roundNumber === 15)?.fixtures.every(f => f.played) || /demitere/i.test(app.text()) || cupDue(career) || career.pendingStoryEvent),
     `${start ? start.currentRound : '?'} → ${career ? career.currentRound : '?'}`
   );
   app.window.confirm = originalConfirm;

@@ -1468,5 +1468,25 @@
     "version": "10.55.258",
     "description": "Când este generată o cerere de întâlnire pentru o relație activă, telefonul se deschide automat, iar alegerea de a promite sau refuza afișează consecințele existente. Dacă mesajul eligibil nu a primit răspuns, intrarea în meciul de campionat sau simularea lui readuce telefonul; simularea în bloc se oprește la această decizie. Această tranșă nu impune încă toate celelalte evenimente și nu blochează meciurile de cupă sau națională.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.259",
+    "description": "Propunerile de întâlnire eligibile blochează și intrarea sau simularea meciurilor speciale de cupă, Europa, Supercupă și națională. Situațiile contextuale eligibile de după meciurile de campionat sunt generate automat, salvate până la alegerea unei opțiuni și opresc simularea în bloc. Decizia și efectele ei sunt salvate împreună. Meciurile speciale nu generează încă propriile situații contextuale obligatorii.",
+    "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.260",
+    "description": "Scenele visual novel folosesc o prezentare cinematică, progres vizibil al dialogului și un jurnal opțional al replicilor deja văzute, fără a dezvălui replicile viitoare. Opțiunile care au efecte de bază cunoscute le afișează; rezultatele variabile pot modifica aceste efecte și limitele jocului rămân valabile. Schimbările folosesc scenele și regulile existente, fără a crea rute narative noi.",
+    "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.261",
+    "description": "Indicațiile de pe bancă sunt așezate înaintea informațiilor live variabile, într-o grilă cu poziții stabile. Mesajul de stare are spațiu rezervat și nu mută butoanele; focusul și ordinea se păstrează în actualizările meciului. Partida continuă, iar condițiile existente de fază și reîncărcare rămân active.",
+    "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.262",
+    "description": "Interfața de carieră folosește spațiere mai compactă, un centru de comandă cu carduri mai joase și un meniu de salt rapid către titlurile și grupurile disponibile în fiecare secțiune. Saltul deschide grupurile pliate selectate și mută automat pagina. Funcțiile și dimensiunile textului rămân disponibile; listele lungi și ecranele mici pot necesita în continuare derulare.",
+    "source": "Documentația versiunii"
   }
 ]

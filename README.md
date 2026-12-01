@@ -1,4 +1,12 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.258)
+# SuperManager 26/27 — Ediția Supremă (v10.55.262)
+
+**v10.55.262:** Cariera are panouri mai compacte și un salt rapid către subsecțiunile disponibile, fără eliminarea funcțiilor.
+
+**v10.55.261:** Indicațiile de pe bancă rămân într-o grilă stabilă, înaintea informațiilor live care se schimbă în timpul meciului.
+
+**v10.55.260:** Scenele visual novel au decor cinematic, progres al dialogului, jurnalul replicilor văzute și indicii pentru efectele de bază ale unor alegeri.
+
+**v10.55.259:** Propunerile de întâlnire eligibile blochează și meciurile speciale. Situațiile contextuale generate după campionat sunt salvate și necesită o decizie, inclusiv în simularea în bloc.
 
 **v10.55.258:** Propunerile de întâlnire apărute într-o relație activă deschid telefonul și cer un răspuns înaintea meciului de campionat.
 
