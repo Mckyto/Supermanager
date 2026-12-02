@@ -285,13 +285,24 @@ async function scenarioClubCoaches() {
   if (!app.click(/Clasament & Etape/)) return fail('tab-ul Clasament există');
   await app.sleep(800);
   const league = app.document.querySelector('[data-sm-standings="league"]');
-  const rows = league ? [...league.querySelectorAll('tbody tr')] : [];
+  const rows = [];
+  let hasCoachTitle = false;
+  const pager = app.document.querySelector('[data-sm-standings-pages]');
+  if (league && pager) {
+    do {
+      rows.push(...league.querySelectorAll('tbody tr'));
+      hasCoachTitle ||= !!league.querySelector('[title="Antrenor: Laurențiu Reghecampf"]');
+      const next = [...pager.querySelectorAll('button')].find(button => button.textContent.includes('Mai departe'));
+      if (!next || next.disabled) break;
+      next.click(); await app.sleep(150);
+    } while (rows.length < 100);
+  }
   check('clasamentul oficial are echipe fără fotografii de antrenor',
     rows.length >= 8 && !league.querySelector('img[alt^="Antrenor "]'));
   check('numele cluburilor, stemele și punctele rămân vizibile',
     rows.length >= 8 && rows.every(row => row.cells.length === 9 && row.cells[1].textContent.trim() && row.cells[1].querySelector('svg, img') && row.cells[8].textContent.trim()));
   check('numele antrenorului rămâne disponibil în titlul clubului',
-    !!league && !!league.querySelector('[title="Antrenor: Laurențiu Reghecampf"]'));
+    hasCoachTitle);
   const fx = app.window.__smFix;
   check(
     'același club are mereu același antrenor',
