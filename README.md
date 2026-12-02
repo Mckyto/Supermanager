@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.269)
+# SuperManager 26/27 — Ediția Supremă (v10.55.270)
+
+**v10.55.270:** Pregătirea etapei nu mai repetă comenzile pentru presă, situația din club și antrenament; indicatorii lotului rămân vizibili lângă accesul la tactică.
 
 **v10.55.269:** Pregătirea etapei include acces direct la situația clubului, antrenament și tactică, plus indicatorii clubului. Clasamentul are pagini de cinci echipe și coloane comutabile pe mobil; alte zone pot necesita derulare.
 

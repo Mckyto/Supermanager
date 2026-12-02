@@ -56,3 +56,8 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 
 - În bara de pregătire se pot deschide direct situația clubului și lotul/tactica sau conduce ședința de antrenament; conferința și verificările lotului rămân la îndemână. Se văd bugetul, salariile, încrederea conducerii și coeziunea vestiarului.
 - Butoanele folosesc aceleași acțiuni și limite ca ecranele existente: situația respectă deciziile obligatorii și marcajul pe etapă, antrenamentul se efectuează cel mult o dată pe etapă; datele se păstrează după reîncărcare.
+
+## Actualizare v10.55.270
+
+- Pregătirea etapei păstrează câte o singură comandă pentru conferință, situația clubului și antrenament; duplicatele din previzualizarea meciului au fost eliminate. Indicatorii titularilor sunt stări, iar accesul la lot și tactică este un singur buton.
+- Focusul tactic și miza etapei rămân disponibile. Rezultatul antrenamentului este afișat în comanda de pregătire, fără modificări ale consecințelor sau salvărilor.
