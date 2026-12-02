@@ -61,3 +61,8 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 
 - Pregătirea etapei păstrează câte o singură comandă pentru conferință, situația clubului și antrenament; duplicatele din previzualizarea meciului au fost eliminate. Indicatorii titularilor sunt stări, iar accesul la lot și tactică este un singur buton.
 - Focusul tactic și miza etapei rămân disponibile. Rezultatul antrenamentului este afișat în comanda de pregătire, fără modificări ale consecințelor sau salvărilor.
+
+## Actualizare v10.55.271
+
+- Din Pregătire Etapă au fost eliminați indicatorii duplicați de buget, salarii, conducere și vestiar; sursele lor din interfață rămân.
+- „Verifică lotul” nu mai este repetat în cardul meciului cât timp „Lot și tactică” există în pregătire; este păstrat la final de sezon când bara nu este afișată.
