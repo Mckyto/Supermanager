@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.267)
+# SuperManager 26/27 — Ediția Supremă (v10.55.268)
+
+**v10.55.268:** Au fost eliminate Salt rapid și tutorialele contextuale; derularea rămâne momentan disponibilă pentru conținutul încă nepaginat.
 
 **v10.55.267:** O singură dificultate adaptivă crește treptat în funcție de rezultatele din campionat și de meciurile conduse live.
 
