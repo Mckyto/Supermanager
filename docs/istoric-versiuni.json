@@ -1521,7 +1521,7 @@
   },
   {
     "version": "10.55.269",
-    "description": "Clasamentul oficial este împărțit în pagini de câte cinci echipe, cu pozițiile și statisticile păstrate. Pe mobil, coloanele se împart între două vederi comutabile, pentru a reduce nevoia de derulare laterală. Paginarea întregului joc rămâne nefinalizată: alte tabele, ferestre și secțiuni pot necesita scroll.",
+    "description": "Pregătirea etapei oferă acces direct la situația clubului, ședința de antrenament și lotul tactic, alături de conferință și verificările pentru titulari. Bugetul, salariile, conducerea și vestiarul sunt afișate în același loc. Clasamentul oficial este împărțit în pagini de câte cinci echipe, cu statistici comutabile pe mobil. Paginarea întregului joc rămâne nefinalizată: alte tabele, ferestre și secțiuni pot necesita scroll.",
     "source": "Documentația versiunii"
   }
 ]

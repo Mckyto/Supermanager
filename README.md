@@ -1,6 +1,6 @@
 # SuperManager 26/27 — Ediția Supremă (v10.55.269)
 
-**v10.55.269:** Clasamentul oficial are pagini de cinci echipe și un comutator al statisticilor pe mobil. Celelalte zone pot necesita în continuare derulare.
+**v10.55.269:** Pregătirea etapei include acces direct la situația clubului, antrenament și tactică, plus indicatorii clubului. Clasamentul are pagini de cinci echipe și coloane comutabile pe mobil; alte zone pot necesita derulare.
 
 **v10.55.268:** Au fost eliminate Salt rapid și tutorialele contextuale; derularea rămâne momentan disponibilă pentru conținutul încă nepaginat.
 
