@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.264)
+# SuperManager 26/27 — Ediția Supremă (v10.55.265)
+
+**v10.55.265:** Scoutingul și probele sunt grupate în Mercato, iar planurile tactice suplimentare sunt pliate în meci.
 
 **v10.55.264:** Centrul nu mai dublează meniul și clasamentul, iar statisticile live sunt grupate într-un panou opțional.
 

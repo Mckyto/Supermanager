@@ -1498,5 +1498,10 @@
     "version": "10.55.264",
     "description": "Centrul de comandă nu mai repetă cele patru scurtături deja prezente în navigare și înlocuiește tabelul duplicat cu poziția curentă și un buton spre clasamentul complet. Statisticile meciului live sunt grupate într-un panou care se deschide la cerere, iar indicațiile, planurile și motorul de simulare rămân disponibile. Nu sunt eliminate date sau mecanici din salvările existente.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.265",
+    "description": "În Mercato, misiunea de scouting, proba jucătorului liber și explicațiile detaliate sunt grupate într-un panou opțional, cu avertizarea despre estimări păstrată la vedere. Panoul afișează starea misiunilor și se deschide când apare sau se schimbă o misiune activă. În meci, planurile tactice suplimentare sunt pliate inițial, iar planul activ rămâne indicat; indicațiile de pe bancă sunt în continuare vizibile. Mecanica simulării, costurile și datele salvate nu se schimbă.",
+    "source": "Documentația versiunii"
   }
 ]
