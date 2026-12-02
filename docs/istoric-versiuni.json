@@ -1508,5 +1508,10 @@
     "version": "10.55.266",
     "description": "Interfața carierei capătă o prezentare inspirată de jocurile de management fotbalistic: fundal cinematic de stadion disponibil offline, meniu de navigare, panou pentru meciul următor și elemente vizuale în stil de joc. Tabela live primește un accent de transmisiune; mecanicile, comenzile și salvările rămân neschimbate.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.267",
+    "description": "O singură dificultate adaptivă înlocuiește alegerea nivelului. Jocul evaluează fiecare grup de 5 meciuri de campionat: la minimum 10 puncte, bonusul adversarilor crește cu 0,10, sau cu 0,15 dacă cel puțin 3 meciuri au fost conduse live. Bonusul începe la 1,40 și este limitat la 2,80; nu scade și nu se modifică în timpul meciurilor. Se aplică în meciurile live și simulate, inclusiv în competițiile speciale, dar doar campionatul contribuie la evaluare. Progresul se salvează; carierele vechi încep evaluarea fără pierderea datelor și își păstrează regulile economice existente.",
+    "source": "Documentația versiunii"
   }
 ]
