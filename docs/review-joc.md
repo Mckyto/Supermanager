@@ -25,3 +25,8 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 - În urma cererii de simplificare, cele patru carduri de acces rapid au fost eliminate: cele patru destinații sunt în continuare accesibile din navigarea principală sau din meniul mobil „Mai mult”.
 - Tabelul duplicat din centru a fost înlocuit cu locul curent și o comandă către clasamentul complet, care rămâne în Clasament & Etape.
 - Statisticile live sunt închise inițial, dar pot fi deschise. Meciul live și indicațiile nu sunt eliminate; această tranșă nu este un audit complet al tuturor mecanicilor.
+
+## Actualizare v10.55.265
+
+- Mercato: scoutingul programat, proba și explicațiile detaliate sunt într-un panou opțional comun; informația că valorile sunt estimări rămâne la vedere, iar misiunile active își semnalează starea. Costurile și colectarea nu au fost eliminate.
+- Meci live: planurile tactice suplimentare sunt pliate inițial, iar indicațiile de bază și numele planului activ rămân vizibile. Motorul și consecințele tactice nu se schimbă.
