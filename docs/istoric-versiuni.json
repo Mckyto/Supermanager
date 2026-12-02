@@ -1523,5 +1523,10 @@
     "version": "10.55.269",
     "description": "Pregătirea etapei oferă acces direct la situația clubului, ședința de antrenament și lotul tactic, alături de conferință și verificările pentru titulari. Bugetul, salariile, conducerea și vestiarul sunt afișate în același loc. Clasamentul oficial este împărțit în pagini de câte cinci echipe, cu statistici comutabile pe mobil. Paginarea întregului joc rămâne nefinalizată: alte tabele, ferestre și secțiuni pot necesita scroll.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.270",
+    "description": "Elimină comenzile duplicate de conferință, situație din club și antrenament din previzualizarea meciului; acestea rămân accesibile în Pregătire Etapă. Indicatoarele U21, disponibilitatea și fizicul titularilor rămân vizibile ca stare, alături de o singură comandă pentru lot și tactică. Focusul tactic, miza, rezultatul antrenamentului, deciziile și salvările sunt păstrate.",
+    "source": "Documentația versiunii"
   }
 ]
