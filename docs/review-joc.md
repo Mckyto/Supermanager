@@ -46,3 +46,13 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 
 - Au fost scoase Salt rapid și tutorialele contextuale din carieră și meci.
 - Cerința de eliminare completă a derulării rămâne nefinalizată. Paginarea actuală folosește derulare programatică, iar tabelele și ferestrele pot necesita derulare; dezactivarea ei înainte de paginare reală ar face conținutul inaccesibil.
+
+## Actualizare v10.55.269
+
+- Clasamentul oficial afișează câte cinci rânduri, cu navigare înainte/înapoi; pe mobil comutatorul afișează golaverajul și forma sau meciurile și rezultatele, fără a elimina statisticile.
+- Aceasta este doar o etapă: restul jocului, meniuri și ferestre pot necesita în continuare derulare. Pagina principală folosește în continuare paginare prin scroll programatic. Aspectul nu a fost verificat într-un browser grafic real.
+
+## Pregătire etapă: completare v10.55.269
+
+- În bara de pregătire se pot deschide direct situația clubului și lotul/tactica sau conduce ședința de antrenament; conferința și verificările lotului rămân la îndemână. Se văd bugetul, salariile, încrederea conducerii și coeziunea vestiarului.
+- Butoanele folosesc aceleași acțiuni și limite ca ecranele existente: situația respectă deciziile obligatorii și marcajul pe etapă, antrenamentul se efectuează cel mult o dată pe etapă; datele se păstrează după reîncărcare.
