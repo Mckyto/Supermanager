@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.265)
+# SuperManager 26/27 — Ediția Supremă (v10.55.266)
+
+**v10.55.266:** Prezentare inspirată de un joc de manager fotbalistic: fundal de stadion, navigare și panouri în stil de joc.
 
 **v10.55.265:** Scoutingul și probele sunt grupate în Mercato, iar planurile tactice suplimentare sunt pliate în meci.
 

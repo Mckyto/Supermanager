@@ -1503,5 +1503,10 @@
     "version": "10.55.265",
     "description": "În Mercato, misiunea de scouting, proba jucătorului liber și explicațiile detaliate sunt grupate într-un panou opțional, cu avertizarea despre estimări păstrată la vedere. Panoul afișează starea misiunilor și se deschide când apare sau se schimbă o misiune activă. În meci, planurile tactice suplimentare sunt pliate inițial, iar planul activ rămâne indicat; indicațiile de pe bancă sunt în continuare vizibile. Mecanica simulării, costurile și datele salvate nu se schimbă.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.266",
+    "description": "Interfața carierei capătă o prezentare inspirată de jocurile de management fotbalistic: fundal cinematic de stadion disponibil offline, meniu de navigare, panou pentru meciul următor și elemente vizuale în stil de joc. Tabela live primește un accent de transmisiune; mecanicile, comenzile și salvările rămân neschimbate.",
+    "source": "Documentația versiunii"
   }
 ]
