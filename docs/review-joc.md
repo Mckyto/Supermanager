@@ -76,3 +76,8 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 
 - La cerere, controalele Înapoi / Pagina / Mai departe au fost eliminate din carieră, meci și clasament; clasamentul afișează toate echipele, iar comutatorul de coloane pentru mobil este păstrat.
 - Conținutul se parcurge din nou prin derulare; nu se pretinde încadrarea integrală fără scroll. Mecanica și salvările rămân neschimbate.
+
+## Actualizare v10.55.274
+
+- Jurnalul Clubului & Presă este mutat în poziția rezumatului clasamentului; secțiunea veche și butonul repetat de clasament nu mai apar în centru.
+- Clasamentul complet rămâne în navigarea principală și mobilă; știrile și salvările nu sunt modificate.

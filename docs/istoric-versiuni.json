@@ -1543,5 +1543,10 @@
     "version": "10.55.273",
     "description": "Elimină comenzile Înapoi / Pagina / Mai departe din carieră, meci și clasament. Clasamentul afișează din nou toate echipele, iar vizualizarea statisticilor pe mobil rămâne comutabilă. Conținutul se parcurge prin derulare; comenzile, meciul live și salvările sunt păstrate.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.274",
+    "description": "Rezumatul clasamentului și butonul aferent din Centrul de comandă au fost înlocuite cu Jurnalul Clubului & Presă, mutat din vechiul său loc fără a crea un duplicat. Clasamentul complet rămâne accesibil din meniul principal sau mobil. Jurnalul păstrează știrile existente și forma singulară pentru o singură știre.",
+    "source": "Documentația versiunii"
   }
 ]
