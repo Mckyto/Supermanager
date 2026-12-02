@@ -35,3 +35,9 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 
 - Corecție de direcție: utilizatorul dorește ca jocul să arate ca un joc, nu doar mai puține informații. Interfața carierei și panoul de meci au primit un prim strat vizual inspirat de jocurile de manager fotbalistic, cu stadion cinematic disponibil offline, meniu, panouri și accente de transmisiune.
 - Funcțiile și motorul rămân intacte; această etapă nu reprezintă un redesign complet al tuturor ferestrelor. Aspectul pe mobil și desktop nu a fost verificat într-un browser grafic real.
+
+## Actualizare v10.55.267
+
+- Nivelul este unic și adaptiv. Performanța este măsurată prin punctele obținute în grupe succesive de cinci meciuri de campionat; participarea este aproximată prin numărul meciurilor conduse live, nu prin timpul petrecut în joc sau numărul de clickuri.
+- La cel puțin 10 puncte, bonusul adversarului crește cu 0,10, respectiv cu 0,15 pentru minimum trei meciuri live; plafonul este 2,80 față de baza 1,40. Bonusul nu scade. Efectul se aplică în meciurile jucate și simulate, inclusiv competiții speciale, dar numai campionatul contribuie la evaluare.
+- Salvările vechi pornesc adaptarea de la bază și își păstrează parametrii economici anteriori, pentru a evita schimbări ale bugetelor și obligațiilor.

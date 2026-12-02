@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.266)
+# SuperManager 26/27 — Ediția Supremă (v10.55.267)
+
+**v10.55.267:** O singură dificultate adaptivă crește treptat în funcție de rezultatele din campionat și de meciurile conduse live.
 
 **v10.55.266:** Prezentare inspirată de un joc de manager fotbalistic: fundal de stadion, navigare și panouri în stil de joc.
 
