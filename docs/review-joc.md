@@ -30,3 +30,8 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 
 - Mercato: scoutingul programat, proba și explicațiile detaliate sunt într-un panou opțional comun; informația că valorile sunt estimări rămâne la vedere, iar misiunile active își semnalează starea. Costurile și colectarea nu au fost eliminate.
 - Meci live: planurile tactice suplimentare sunt pliate inițial, iar indicațiile de bază și numele planului activ rămân vizibile. Motorul și consecințele tactice nu se schimbă.
+
+## Actualizare v10.55.266
+
+- Corecție de direcție: utilizatorul dorește ca jocul să arate ca un joc, nu doar mai puține informații. Interfața carierei și panoul de meci au primit un prim strat vizual inspirat de jocurile de manager fotbalistic, cu stadion cinematic disponibil offline, meniu, panouri și accente de transmisiune.
+- Funcțiile și motorul rămân intacte; această etapă nu reprezintă un redesign complet al tuturor ferestrelor. Aspectul pe mobil și desktop nu a fost verificat într-un browser grafic real.

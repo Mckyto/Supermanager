@@ -7,8 +7,8 @@
  *
  * La fiecare versiune nouă de joc, crește CACHE_VERSION.
  */
-const CACHE_VERSION = 'sm2627-v10.55.265';
-const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './broadcast-stadium.jpg'];
+const CACHE_VERSION = 'sm2627-v10.55.266';
+const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './broadcast-stadium.jpg', './career-stadium.jpg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
