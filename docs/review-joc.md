@@ -71,3 +71,8 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 
 - Rapoartele premeci despre adversar, rezultate, clasament, lot, oboseală mentală și condiții au fost grupate într-un panou pliat implicit; focusul tactic, miza și pregătirea decisivă rămân separat accesibile. Jurnalul clubului este de asemenea pliat.
 - Acțiunile, efectele și datele existente se păstrează; textul inițial din carierele noi menționează dificultatea adaptivă. Înregistrările vechi din jurnal rămân neschimbate. Derularea nu este eliminată din tot jocul.
+
+## Actualizare v10.55.273
+
+- La cerere, controalele Înapoi / Pagina / Mai departe au fost eliminate din carieră, meci și clasament; clasamentul afișează toate echipele, iar comutatorul de coloane pentru mobil este păstrat.
+- Conținutul se parcurge din nou prin derulare; nu se pretinde încadrarea integrală fără scroll. Mecanica și salvările rămân neschimbate.

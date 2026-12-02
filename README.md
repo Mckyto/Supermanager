@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.272)
+# SuperManager 26/27 — Ediția Supremă (v10.55.273)
+
+**v10.55.273:** Au fost eliminate comenzile de pagină din carieră, meci și clasament; conținutul se parcurge prin derulare.
 
 **v10.55.272:** Rapoartele premeci și jurnalul sunt grupate în panouri opționale, fără eliminarea funcțiilor sau schimbarea simulării.
 
