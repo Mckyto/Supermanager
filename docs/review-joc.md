@@ -19,3 +19,9 @@ Review static al structurii interfeței și al testelor existente, cu verificăr
 ## Verificări
 
 Testele dedicate verifică dispariția elementelor redundante și accesul rămas la meci, lot, reședință și garaj. Testele automate nu înlocuiesc o probă vizuală în browser pe desktop și telefon. Review-ul nu stabilește că nu există alte funcții inutile sau probleme în joc.
+
+## Actualizare v10.55.264
+
+- În urma cererii de simplificare, cele patru carduri de acces rapid au fost eliminate: cele patru destinații sunt în continuare accesibile din navigarea principală sau din meniul mobil „Mai mult”.
+- Tabelul duplicat din centru a fost înlocuit cu locul curent și o comandă către clasamentul complet, care rămâne în Clasament & Etape.
+- Statisticile live sunt închise inițial, dar pot fi deschise. Meciul live și indicațiile nu sunt eliminate; această tranșă nu este un audit complet al tuturor mecanicilor.

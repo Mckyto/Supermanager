@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.263)
+# SuperManager 26/27 — Ediția Supremă (v10.55.264)
+
+**v10.55.264:** Centrul nu mai dublează meniul și clasamentul, iar statisticile live sunt grupate într-un panou opțional.
 
 **v10.55.263:** Cariera și panoul meciului au navigare pe pagini cu butoane, păstrând derularea ca rezervă pentru conținutul care nu încape.
 
