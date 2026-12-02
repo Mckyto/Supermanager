@@ -66,3 +66,8 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 
 - Din Pregătire Etapă au fost eliminați indicatorii duplicați de buget, salarii, conducere și vestiar; sursele lor din interfață rămân.
 - „Verifică lotul” nu mai este repetat în cardul meciului cât timp „Lot și tactică” există în pregătire; este păstrat la final de sezon când bara nu este afișată.
+
+## Actualizare v10.55.272
+
+- Rapoartele premeci despre adversar, rezultate, clasament, lot, oboseală mentală și condiții au fost grupate într-un panou pliat implicit; focusul tactic, miza și pregătirea decisivă rămân separat accesibile. Jurnalul clubului este de asemenea pliat.
+- Acțiunile, efectele și datele existente se păstrează; textul inițial din carierele noi menționează dificultatea adaptivă. Înregistrările vechi din jurnal rămân neschimbate. Derularea nu este eliminată din tot jocul.

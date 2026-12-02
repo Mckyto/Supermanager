@@ -1533,5 +1533,10 @@
     "version": "10.55.271",
     "description": "Indicatorii pentru buget, salarii, conducere și vestiar au fost eliminați din Pregătire Etapă, unde repetau informațiile deja prezentate în alte zone. Accesul la lot și tactică rămâne în pregătire, fără a dubla butonul din cardul meciului în timpul sezonului; la final de sezon butonul din card rămâne. Acțiunile și salvările nu sunt modificate.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.272",
+    "description": "Rapoartele premeci despre adversar, formă, meciuri directe, clasament, lot, încărcarea mentală și condițiile de joc sunt grupate într-un panou opțional. Focusul tactic, miza și pregătirea decisivă rămân accesibile separat; jurnalul clubului și al presei se deschide la cerere. Mesajul de început al unei cariere noi indică dificultatea adaptivă. Simularea, acțiunile și salvările nu sunt modificate; derularea nu este încă eliminată din întregul joc.",
+    "source": "Documentația versiunii"
   }
 ]

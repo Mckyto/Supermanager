@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.271)
+# SuperManager 26/27 — Ediția Supremă (v10.55.272)
+
+**v10.55.272:** Rapoartele premeci și jurnalul sunt grupate în panouri opționale, fără eliminarea funcțiilor sau schimbarea simulării.
 
 **v10.55.271:** Pregătirea etapei nu mai repetă bugetul, salariile, conducerea și vestiarul; accesul duplicat la lot este eliminat din cardul meciului.
 
