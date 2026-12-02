@@ -516,7 +516,7 @@ check('antrenori: fotografiile reale sunt încorporate ca WebP în __SM_ASSETS__
 check('clasament: fără fotografii de antrenor, numele rămâne în titlul clubului',
   !html.includes('src:_smClubCoachSrc(w.clubId)') &&
     html.includes('title:_smClubCoachName(w.clubId)?"Antrenor: "+_smClubCoachName(w.clubId):void 0') &&
-    html.includes('"data-sm-standings-link":"1"') && html.includes('"data-sm-standings":"league"'));
+    html.includes('"data-sm-club-news":"1"') && !html.includes('"data-sm-standings-link":"1"') && html.includes('"data-sm-standings":"league"'));
 check('antrenori: funcțiile sunt expuse pentru teste', html.includes('clubCoachSrc:a=>_smClubCoachSrc(a)'));
 
 // --- Valul 2, restul (v10.53) ---------------------------------------------

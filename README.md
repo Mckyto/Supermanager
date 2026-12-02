@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.273)
+# SuperManager 26/27 — Ediția Supremă (v10.55.274)
+
+**v10.55.274:** Jurnalul Clubului & Presă a fost mutat în locul rezumatului de clasament din centru.
 
 **v10.55.273:** Au fost eliminate comenzile de pagină din carieră, meci și clasament; conținutul se parcurge prin derulare.
 
