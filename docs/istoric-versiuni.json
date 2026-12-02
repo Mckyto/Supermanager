@@ -1528,5 +1528,10 @@
     "version": "10.55.270",
     "description": "Elimină comenzile duplicate de conferință, situație din club și antrenament din previzualizarea meciului; acestea rămân accesibile în Pregătire Etapă. Indicatoarele U21, disponibilitatea și fizicul titularilor rămân vizibile ca stare, alături de o singură comandă pentru lot și tactică. Focusul tactic, miza, rezultatul antrenamentului, deciziile și salvările sunt păstrate.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.271",
+    "description": "Indicatorii pentru buget, salarii, conducere și vestiar au fost eliminați din Pregătire Etapă, unde repetau informațiile deja prezentate în alte zone. Accesul la lot și tactică rămâne în pregătire, fără a dubla butonul din cardul meciului în timpul sezonului; la final de sezon butonul din card rămâne. Acțiunile și salvările nu sunt modificate.",
+    "source": "Documentația versiunii"
   }
 ]

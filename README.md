@@ -1,4 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.270)
+# SuperManager 26/27 — Ediția Supremă (v10.55.271)
+
+**v10.55.271:** Pregătirea etapei nu mai repetă bugetul, salariile, conducerea și vestiarul; accesul duplicat la lot este eliminat din cardul meciului.
 
 **v10.55.270:** Pregătirea etapei nu mai repetă comenzile pentru presă, situația din club și antrenament; indicatorii lotului rămân vizibili lângă accesul la tactică.
 
