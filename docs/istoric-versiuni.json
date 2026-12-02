@@ -1493,5 +1493,10 @@
     "version": "10.55.263",
     "description": "Cariera este încadrată în înălțimea disponibilă, iar butoanele Înapoi și Mai departe navighează prin conținut fără gesturi de derulare; schimbarea secțiunii revine la început. Un control similar este disponibil în meci pentru pagina de pe mobil sau panoul lateral pe desktop. Derularea rămâne disponibilă ca rezervă; unele ferestre, tabele largi și ecrane mici pot necesita în continuare derulare. Layoutul trebuie verificat pe dispozitive reale.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.264",
+    "description": "Centrul de comandă nu mai repetă cele patru scurtături deja prezente în navigare și înlocuiește tabelul duplicat cu poziția curentă și un buton spre clasamentul complet. Statisticile meciului live sunt grupate într-un panou care se deschide la cerere, iar indicațiile, planurile și motorul de simulare rămân disponibile. Nu sunt eliminate date sau mecanici din salvările existente.",
+    "source": "Documentația versiunii"
   }
 ]

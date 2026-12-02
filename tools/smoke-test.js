@@ -279,9 +279,9 @@ async function scenarioClubCoaches() {
   const before = app.errors.length;
   if (!app.click(/^Centru Comandă/)) return fail('tab-ul Centru Comandă există');
   await app.sleep(600);
-  const dashboard = app.document.querySelector('[data-sm-standings="dashboard"]');
-  check('clasamentul din centru are echipe fără fotografii de antrenor',
-    !!dashboard && dashboard.querySelectorAll('tbody tr').length >= 8 && !dashboard.querySelector('img[alt^="Antrenor "]'));
+  const dashboard = app.document.querySelector('[data-sm-standings-link]');
+  check('centrul oferă acces la clasament fără tabelul duplicat',
+    !!dashboard && /Locul/.test(dashboard.textContent) && !app.document.querySelector('[data-sm-standings="dashboard"]'));
   if (!app.click(/Clasament & Etape/)) return fail('tab-ul Clasament există');
   await app.sleep(800);
   const league = app.document.querySelector('[data-sm-standings="league"]');
