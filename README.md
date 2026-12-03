@@ -1,6 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.277)
+# SuperManager 26/27 — Ediția Supremă (v10.55.278)
 
-**v10.55.277:** Noi simplificări: mai puține planuri, obiective și rapoarte secundare, cu păstrarea salvărilor existente.
+**v10.55.278:** Derulare naturală în toate secțiunile carierei și în ecranul meciului.
 
 **v10.55.274:** Jurnalul Clubului & Presă a fost mutat în locul rezumatului de clasament din centru.
 

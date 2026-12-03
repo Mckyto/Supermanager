@@ -93,3 +93,7 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 ## Actualizare v10.55.277
 
 - Au fost retrase funcțiile secundare suplimentare aprobate; salvările vechi, obiectivele și rezervările active sunt păstrate.
+
+## Actualizare v10.55.278
+
+- Pagina de carieră și ecranul meciului permit derularea naturală; secțiunile nu mai sunt încorsetate în panouri fixe.
