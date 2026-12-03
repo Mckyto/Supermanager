@@ -1563,5 +1563,10 @@
     "version": "10.55.277",
     "description": "Retrase planurile tactice condiționale, obiectivele noi de minute și antrenament, rezervările noi de deplasare, jurnalul detaliat al deciziilor, arhiva statistică extinsă și desemnarea rivalilor. Tactica live, antrenamentul, meciurile și jurnalul clubului rămân. Datele salvate sunt păstrate; obiectivele și rezervările existente pot fi urmărite și eliminate sau anulate conform regulilor inițiale.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.278",
+    "description": "Derulare naturală pe întreaga pagină de carieră și pe ecranul meciului, inclusiv pe desktop. Navigarea între secțiuni revine la începutul paginii; comenzile și ferestrele își păstrează funcționalitatea, fără paginare.",
+    "source": "Documentația versiunii"
   }
 ]
