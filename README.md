@@ -1,6 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.276)
+# SuperManager 26/27 — Ediția Supremă (v10.55.277)
 
-**v10.55.276:** Joc simplificat: opțiunile secundare retrase, cu păstrarea progresului și a misiunilor existente.
+**v10.55.277:** Noi simplificări: mai puține planuri, obiective și rapoarte secundare, cu păstrarea salvărilor existente.
 
 **v10.55.274:** Jurnalul Clubului & Presă a fost mutat în locul rezumatului de clasament din centru.
 
