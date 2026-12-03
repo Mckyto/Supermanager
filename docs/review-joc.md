@@ -89,3 +89,7 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 ## Actualizare v10.55.276
 
 - Funcțiile secundare aprobate au fost retrase din interfață. Scoutingul instant și datele existente rămân; misiunile și proiectele active pot fi încheiate.
+
+## Actualizare v10.55.277
+
+- Au fost retrase funcțiile secundare suplimentare aprobate; salvările vechi, obiectivele și rezervările active sunt păstrate.

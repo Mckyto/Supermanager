@@ -109,14 +109,12 @@ async function simulate(app, button) {
     await waitUntil(app, () => /Centru Comandă/.test(app.text()), 'reîncărcare sezon nou');
     assert.equal(read(app).season, career.season);
     assert.equal(read(app).currentRound, 1);
-    const archivePanel=app.document.querySelector('[data-sm-season-archive]');assert(archivePanel);archivePanel.querySelector('summary').click();assert.match(archivePanel.textContent,/Clasament final/);assert.match(archivePanel.textContent,/Lot la finalul sezonului/);assert.match(archivePanel.textContent,/2026\/2027/);assert.equal(read(app).seasonArchive.length,1);assert.equal(read(app).outgoingLoanHistory.length,2);assert.match(app.document.querySelector('[data-sm-loan-history]').textContent,/Împrumut Altfel/);assert.match(app.document.querySelector('[data-sm-loan-history]').textContent,/Contract Expirat/);
+    assert.equal(app.document.querySelector('[data-sm-season-archive]'),null);assert.equal(read(app).seasonArchive.length,1);assert.equal(read(app).outgoingLoanHistory.length,2);assert.match(app.document.querySelector('[data-sm-loan-history]').textContent,/Împrumut Altfel/);assert.match(app.document.querySelector('[data-sm-loan-history]').textContent,/Contract Expirat/);
 
     console.log('  ✓ tranziția și reîncărcarea carierei funcționează');
     const comparisonState=read(app);comparisonState.seasonArchive.unshift({...comparisonState.seasonArchive[0],season:'2025/2026'});
     app.close();app=await launch({seed:{[KEY]:JSON.stringify(comparisonState)}});await waitUntil(app,()=>/Centru Comandă/.test(app.text()),'comparație arhivă');
-    const records=app.document.querySelector('[data-sm-season-records]');assert(records);assert.match(records.textContent,/Recorduri ale clubului/);assert.match(records.textContent,/exclusiv rezultatele antrenorului/);
-    const comparison=app.document.querySelector('[data-sm-season-comparison]');assert(comparison);assert.match(comparison.textContent,/2025\/2026/);assert.match(comparison.textContent,/2026\/2027/);assert.match(comparison.textContent,/puncte finale/);
-    console.log('  ✓ comparația afișează două sezoane din aceeași ligă și club');
+    assert.equal(app.document.querySelector('[data-sm-season-records]'),null);assert.equal(read(app).seasonArchive.length,2);
     app.close();
     initial.boardConfidence = 0;
     initial.difficulty = 'hardcore';

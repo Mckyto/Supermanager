@@ -1558,5 +1558,10 @@
     "version": "10.55.276",
     "description": "Simplificare drastică a jocului: certificările, activitățile comunitare, obiectivele personale și proiectele noi, probele și misiunile programate, rapoartele de meciuri directe și scenarii de clasament au fost retrase din interfață. Scoutingul instant rămâne disponibil. Salvările și datele existente sunt păstrate; obiectivele și proiectele active se urmăresc, iar misiunile active pot fi colectate sau anulate.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.277",
+    "description": "Retrase planurile tactice condiționale, obiectivele noi de minute și antrenament, rezervările noi de deplasare, jurnalul detaliat al deciziilor, arhiva statistică extinsă și desemnarea rivalilor. Tactica live, antrenamentul, meciurile și jurnalul clubului rămân. Datele salvate sunt păstrate; obiectivele și rezervările existente pot fi urmărite și eliminate sau anulate conform regulilor inițiale.",
+    "source": "Documentația versiunii"
   }
 ]
