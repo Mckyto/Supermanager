@@ -85,3 +85,7 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 ## Actualizare v10.55.275
 
 - Rapoartele meciului au fost mutate în coloana din dreapta, imediat după jurnal. Pe mobil coloanele sunt afișate una sub alta. Toate rapoartele rămân în panoul lor, fără duplicate sau modificări ale simulării.
+
+## Actualizare v10.55.276
+
+- Funcțiile secundare aprobate au fost retrase din interfață. Scoutingul instant și datele existente rămân; misiunile și proiectele active pot fi încheiate.

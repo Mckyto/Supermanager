@@ -1,6 +1,6 @@
-# SuperManager 26/27 — Ediția Supremă (v10.55.275)
+# SuperManager 26/27 — Ediția Supremă (v10.55.276)
 
-**v10.55.275:** Rapoartele meciului sunt mutate în coloana din dreapta, lângă jurnalul clubului.
+**v10.55.276:** Joc simplificat: opțiunile secundare retrase, cu păstrarea progresului și a misiunilor existente.
 
 **v10.55.274:** Jurnalul Clubului & Presă a fost mutat în locul rezumatului de clasament din centru.
 
