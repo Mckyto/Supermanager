@@ -1553,5 +1553,10 @@
     "version": "10.55.275",
     "description": "Panoul Rapoarte meci, inclusiv profilul adversarului, forma, disponibilitatea și condițiile, este mutat în coloana din dreapta, imediat după Jurnalul Clubului & Presă. Pe ecrane înguste conținutul rămâne în flux vertical. Nu se schimbă datele, condițiile de afișare sau simularea.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.276",
+    "description": "Simplificare drastică a jocului: certificările, activitățile comunitare, obiectivele personale și proiectele noi, probele și misiunile programate, rapoartele de meciuri directe și scenarii de clasament au fost retrase din interfață. Scoutingul instant rămâne disponibil. Salvările și datele existente sunt păstrate; obiectivele și proiectele active se urmăresc, iar misiunile active pot fi colectate sau anulate.",
+    "source": "Documentația versiunii"
   }
 ]
