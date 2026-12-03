@@ -1548,5 +1548,10 @@
     "version": "10.55.274",
     "description": "Rezumatul clasamentului și butonul aferent din Centrul de comandă au fost înlocuite cu Jurnalul Clubului & Presă, mutat din vechiul său loc fără a crea un duplicat. Clasamentul complet rămâne accesibil din meniul principal sau mobil. Jurnalul păstrează știrile existente și forma singulară pentru o singură știre.",
     "source": "Documentația versiunii"
+  },
+  {
+    "version": "10.55.275",
+    "description": "Panoul Rapoarte meci, inclusiv profilul adversarului, forma, disponibilitatea și condițiile, este mutat în coloana din dreapta, imediat după Jurnalul Clubului & Presă. Pe ecrane înguste conținutul rămâne în flux vertical. Nu se schimbă datele, condițiile de afișare sau simularea.",
+    "source": "Documentația versiunii"
   }
 ]

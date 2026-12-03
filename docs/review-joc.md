@@ -81,3 +81,7 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 
 - Jurnalul Clubului & Presă este mutat în poziția rezumatului clasamentului; secțiunea veche și butonul repetat de clasament nu mai apar în centru.
 - Clasamentul complet rămâne în navigarea principală și mobilă; știrile și salvările nu sunt modificate.
+
+## Actualizare v10.55.275
+
+- Rapoartele meciului au fost mutate în coloana din dreapta, imediat după jurnal. Pe mobil coloanele sunt afișate una sub alta. Toate rapoartele rămân în panoul lor, fără duplicate sau modificări ale simulării.
