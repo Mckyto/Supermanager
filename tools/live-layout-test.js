@@ -1,0 +1,34 @@
+const assert=require('node:assert/strict'),{launch}=require('./dom-harness'),resolveSupercup=require('./resolve-supercup-fixture');
+(async()=>{const app=await launch();try{
+ assert(app.click(/Semnează Contractul/));await resolveSupercup(app);assert(app.click(/Intră în Meci/));assert(await app.waitFor(/Adrenalină pe Gazon|LIVE/,10000));await app.sleep(500);
+ const doc=app.document,win=app.window,orderOf=el=>Number(win.getComputedStyle(el).order),displayOf=el=>win.getComputedStyle(el).display;
+ const column=doc.querySelector('.sm-match-grid > div:first-child');assert(column,'coloana de meci există');
+ const pitch=column.querySelector('.sm-pitch-stage'),bench=column.querySelector('[data-sm-bench-controls]'),momentum=column.querySelector('[data-sm-live-momentum]'),ticker=column.querySelector('[data-sm-match-ticker]');
+ assert(pitch&&bench&&momentum&&ticker);
+ assert.ok(orderOf(pitch)<orderOf(bench),'terenul stă deasupra indicațiilor');
+ assert.ok(orderOf(bench)<orderOf(momentum)&&orderOf(momentum)<orderOf(ticker),'indicațiile, impulsul și cronologia rămân în ordine sub teren');
+ const optInput=doc.getElementById('sm-live-opts'),optLabel=doc.querySelector('.sm-live-opts-label');assert(optInput&&optLabel,'comutatorul de opțiuni live există');
+ const camera=column.querySelector('[data-sm-follow-camera]'),replay=column.querySelector('[data-sm-shot-replay-control]'),plans=column.querySelector('.sm-live-optional');assert(camera&&plans,'cardurile opționale rămân în pagină');
+ for(const card of [camera,plans])assert.equal(displayOf(card),'none','cardurile opționale sunt pliate inițial');
+ assert.match(optLabel.textContent,/Opțiuni live/);
+ optInput.checked=true;await app.sleep(50);
+ for(const card of [camera,plans])assert.notEqual(displayOf(card),'none','cardurile se deschid la cerere');
+ if(replay)assert.notEqual(displayOf(replay),'none');
+ assert.ok(orderOf(camera)>=orderOf(optLabel),'cardurile deschise stau sub comutator');
+ optInput.checked=false;await app.sleep(50);
+ assert.equal(displayOf(camera),'none','plierea se poate reface');
+ const bar=doc.querySelector('.sm-broadcast-score'),viewInput=doc.getElementById('sm-view-toggle'),viewLabel=doc.querySelector('.sm-view-label'),menu=doc.querySelector('[data-sm-view-menu]');
+ assert(viewInput&&viewLabel&&menu,'meniul de vizualizare există');
+ assert.equal(displayOf(menu),'none','meniul de vizualizare e închis inițial');
+ assert.ok(menu.querySelector('[data-sm-view-menu]')===null);
+ for(const label of ['Muzică','SUB','Linii','Offside','xG','Nume','Zone'])assert.ok(menu.textContent.includes(label),`${label} ajunge în meniu`);
+ const visibleBarButtons=[...bar.querySelectorAll('button')].filter(b=>!b.closest('[data-sm-view-menu]'));
+ assert.ok(visibleBarButtons.length<=10,`bara păstrează cel mult 10 butoane la vedere, are ${visibleBarButtons.length}`);
+ viewInput.checked=true;await app.sleep(50);
+ assert.equal(displayOf(menu),'flex','meniul se deschide la cerere');
+ assert.match(viewLabel.textContent,/Vizualizare/);
+ for(const key of ['links','offside','shots','names','heatmap']){const button=[...menu.querySelectorAll('button')].find(b=>b.getAttribute('aria-pressed')!==null&&/Linii|Offside|xG|Nume|Zone/.test(b.textContent));assert(button);}
+ const toggle=[...menu.querySelectorAll('button')].find(b=>/Linii/.test(b.textContent));assert(toggle);const before=toggle.getAttribute('aria-pressed');toggle.click();await app.sleep(120);
+ assert.notEqual([...menu.querySelectorAll('button')].find(b=>/Linii/.test(b.textContent)).getAttribute('aria-pressed'),before,'comutatoarele rămân funcționale');
+ assert.deepEqual(app.errors,[]);console.log('  ✓ terenul e primul, opțiunile live se pliază, iar vizualizarea stă într-un singur meniu');
+ }finally{app.close()}})().then(()=>process.exit(0),e=>{console.error(e);process.exit(1)});

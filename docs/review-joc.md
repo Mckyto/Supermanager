@@ -97,3 +97,11 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 ## Actualizare v10.55.278
 
 - Pagina de carieră și ecranul meciului permit derularea naturală; secțiunile nu mai sunt încorsetate în panouri fixe.
+
+## Actualizare v10.55.282
+
+- Meciul live începe cu terenul: în coloana de joc, terenul, indicațiile de bancă, impulsul și cronologia au acum ordine explicită, iar terenul stă primul. Ordinea din pagină rămâne neschimbată, deci cititoarele de ecran și testele citesc aceleași elemente.
+- Camera 3D, reluarea ultimului șut și planurile tactice sunt pliate inițial, sub un comutator „⚙️ Opțiuni live". Conținutul rămâne în pagină; se deschide la cerere și se poate reface plierea. Motorul, reluarea și planurile nu sunt modificate.
+- Opțiunile de vizualizare ale meciului (muzică, subtitrare, sunet, linii, offside, xG, nume, zone) sunt într-un singur meniu „👁 Vizualizare", lângă scor; bara de transmisie păstrează modurile 2D/3D/Radio, pauza și viteza. Comutatoarele își păstrează starea și efectul.
+- Panoul de pauză exista deja complet (scor, tablă tactică, analiza reprizei cu posesie, șuturi și xG, discuție, schimbări, „Începe Repriza a Doua"); nu a fost rescris.
+- Pe telefon terenul urcă de asemenea primul, iar opțiunile de vizualizare devin accesibile și sub lățimea mare, unde înainte erau ascunse.
