@@ -418,10 +418,6 @@ tools/
   build-icons.sh        ← regenerează iconițele din assets/icon-source.png
 ```
 
-## Jurnalul de versiuni
-
-Deschide „Jurnal de versiuni” din partea de sus a jocului, inclusiv înainte de a începe o carieră. Intrările pot fi căutate și ordonate, funcționează offline și nu schimbă salvarea. Istoricul începe cu v10.37.0, prima versiune a jocului disponibilă în Git; unele versiuni și detalii nu au documentație disponibilă. Descrierile sunt istorice și pot fi depășite de modificări ulterioare. Datele sursă sunt în `docs/istoric-versiuni.json`, incluse și în HTML pentru utilizare offline; după actualizarea JSON-ului, rulează `node tools/sync-release-log.js` pentru sincronizarea HTML-ului; verificarea este inclusă în teste.
-
 ## Centrul de notificări
 
 Centrul de Comandă grupează mesajele fără răspuns, promisiunile față de jucători și partenere și șantierele active după termen. Butoanele deschid telefonul, persoana sau secțiunea relevantă; vizualizarea nu răspunde și nu schimbă automat cariera. Mesajele expirate sau deja rezolvate nu sunt afișate ca active.
