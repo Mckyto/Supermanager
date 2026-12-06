@@ -221,6 +221,18 @@ async function launch({ bootTimeout = 20000, seed = null } = {}) {
     await sleep(100);
   }
 
+  // Rapoartele au ecran propriu: helper ca testele să ajungă acolo fără zgomot.
+  const openReports = async (wait = 350) => {
+    const opened = click(/Rapoarte/);
+    await sleep(wait);
+    return opened;
+  };
+  const openSection = async (label, wait = 350) => {
+    const opened = click(label);
+    await sleep(wait);
+    return opened;
+  };
+
   return {
     window,
     document,
@@ -230,6 +242,8 @@ async function launch({ bootTimeout = 20000, seed = null } = {}) {
     buttons,
     labels,
     click,
+    openReports,
+    openSection,
     hasText,
     waitFor,
     sleep,
