@@ -221,15 +221,35 @@ async function launch({ bootTimeout = 20000, seed = null } = {}) {
     await sleep(100);
   }
 
-  // Rapoartele au ecran propriu: helper ca testele să ajungă acolo fără zgomot.
-  const openReports = async (wait = 350) => {
-    const opened = click(/Rapoarte/);
-    await sleep(wait);
-    return opened;
+  // Așteaptă un selector în DOM (runnerii lenți pot întârzia randarea).
+  const waitForSelector = async (selector, timeout = 8000) => {
+    const limit = Date.now() + timeout;
+    while (Date.now() < limit) {
+      if (document.querySelector(selector)) return true;
+      await sleep(50);
+    }
+    return !!document.querySelector(selector);
   };
-  const openSection = async (label, wait = 350) => {
+  // Rapoartele au ecran propriu: helper ca testele să ajungă acolo fără zgomot.
+  const openReports = async () => {
+    const navButton = [...document.querySelectorAll('.sm-primary-nav button')].find((b) =>
+      /Rapoarte/.test((b.textContent || '').replace(/\s+/g, ' '))
+    );
+    const target = navButton || buttons().find((b) => /Rapoarte/.test((b.textContent || '').replace(/\s+/g, ' ')));
+    if (!target) return false;
+    target.dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true }));
+    return waitForSelector('[data-sm-dashboard-group="reports"]');
+  };
+  const openSection = async (label) => {
+    const title = () => {
+      const node = document.querySelector('[data-sm-section-location] strong');
+      return node ? (node.textContent || '').trim() : '';
+    };
+    const before = title();
     const opened = click(label);
-    await sleep(wait);
+    const limit = Date.now() + 6000;
+    while (Date.now() < limit && title() === before) await sleep(50);
+    await sleep(80);
     return opened;
   };
 
@@ -244,6 +264,7 @@ async function launch({ bootTimeout = 20000, seed = null } = {}) {
     click,
     openReports,
     openSection,
+    waitForSelector,
     hasText,
     waitFor,
     sleep,
