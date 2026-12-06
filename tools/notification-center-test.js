@@ -13,7 +13,7 @@ const {launch}=require('./dom-harness');const KEY='sm2627_career_slot_1';
  data.playerPromises=[{id:'notice-player',playerId:data.lineupIds.starters[0],playerName:'Jucător Test',promiseText:'Titularizare',dueRound:round+1}];
  data.relationships.sofia={...data.relationships.sofia,initiated:true,affection:45,trust:50,datePromiseDeadlineRound:round+1,pendingDateMessageId:null};
  data.facilityWorks={hybridTurf:{to:2,startedRound:round,readyRound:round+4,cost:1000}};
- async function load(){app.close();app=await launch({seed:{[KEY]:JSON.stringify(data)}});await app.sleep(500);const panel=app.document.querySelector('[data-sm-notification-center]');assert(panel);panel.querySelector('summary').click();return panel}
+ async function load(){app.close();app=await launch({seed:{[KEY]:JSON.stringify(data)}});await app.sleep(500);const panel=app.document.querySelector('[data-sm-notification-center]');assert(panel&&panel.tagName!=='DETAILS');return panel}
  let panel=await load();assert.match(panel.textContent,/Necesită atenție acum/);assert.match(panel.textContent,/Etapa următoare/);assert.match(panel.textContent,/Informativ/);
  panel.querySelector('[aria-label^="Deschide telefonul:"]').click();await app.sleep(200);assert(app.document.querySelector('[data-sm-phone-id="notice-test"]'));
  panel=await load();panel.querySelector('[aria-label^="Deschide relația:"]').click();await app.sleep(300);assert.match(app.document.querySelector('[data-sm-relationship-journal]').textContent,/Sofia Munteanu/);
