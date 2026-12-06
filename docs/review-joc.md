@@ -105,3 +105,9 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 - Opțiunile de vizualizare ale meciului (muzică, subtitrare, sunet, linii, offside, xG, nume, zone) sunt într-un singur meniu „👁 Vizualizare", lângă scor; bara de transmisie păstrează modurile 2D/3D/Radio, pauza și viteza. Comutatoarele își păstrează starea și efectul.
 - Panoul de pauză exista deja complet (scor, tablă tactică, analiza reprizei cu posesie, șuturi și xG, discuție, schimbări, „Începe Repriza a Doua"); nu a fost rescris.
 - Pe telefon terenul urcă de asemenea primul, iar opțiunile de vizualizare devin accesibile și sub lățimea mare, unde înainte erau ascunse.
+
+## Actualizare v10.55.283
+
+- Relații & Întâlniri: lista de profiluri nu mai înghesuie nouă fotografii în trei coloane de 125 de pixeli. Pe desktop stau câte două (trei doar de la 1536px), fotografiile sunt mai înalte, iar funcția partenerii se poate scrie pe două rânduri în loc să fie tăiată. Profilul selectat are o umbră caldă peste conturul roz existent.
+- Panoul partenerii nu mai începe cu jurnalul gol și cu regulile calendarului personal. Ordinea este acum: profilul (fotografie, nume, vârstă, funcție, bio, avantaj), acțiunea „Prima Întâlnire" cu cerințele ei, jurnalul și abia apoi calendarul personal, cu textul secundar mai mic.
+- Schimbarea este doar de așezare: clasele noi sunt de stil, iar ordinea se face prin CSS. Mecanica relațiilor, promisiunile, calendarul, energia și salvările rămân neschimbate.
