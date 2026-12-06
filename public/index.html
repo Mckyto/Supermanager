@@ -534,6 +534,213 @@ html[data-sm-reduce-motion="reduced"] .sm-live-dot,html[data-sm-reduce-motion="r
 .sm-dashboard-stage>div[class~="gap-5"]{gap:.8rem!important}
 .sm-dashboard-stage>[class*="border-amber-500"]{border-left:3px solid rgba(251,191,36,.55)!important}
 .sm-dashboard-stage>[data-sm-adaptive-status] strong:first-child{margin-right:.1rem}
+
+/* ==========================================================================
+   Secțiunea „Rapoarte, calendar și istoric" + „Obiective și activități"
+   Carduri cu înălțime naturală, două coloane lizibile și tipografie pe niveluri.
+   ========================================================================== */
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  align-items:start!important;
+  gap:.6rem!important;
+  margin-top:.6rem!important;
+}
+@media(min-width:820px){
+  .sm-dashboard-stage>[data-sm-dashboard-group="reports"] .sm-dashboard-group-content{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .sm-dashboard-stage>[data-sm-dashboard-group="reports"] .sm-dashboard-group-content>.col-span-full{grid-column:1/-1!important}
+}
+
+/* cardurile rapoartelor */
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content>div:not(.col-span-full),
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content>.col-span-full>div,
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content>.col-span-full>section{
+  min-width:0!important;
+  padding:.75rem .8rem!important;
+  border:1px solid #3f5a4a!important;
+  border-radius:.45rem!important;
+  background:linear-gradient(160deg,#16281f,#0f1b16)!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.24)!important;
+  color:#c6d7c0!important;
+  font-size:.78rem!important;
+  line-height:1.4!important;
+}
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content>.col-span-full>div[class*="border-sky-500"]{border-left:3px solid rgba(56,189,248,.55)!important}
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content>.col-span-full>div[class*="border-emerald-500"]{border-left:3px solid rgba(52,211,153,.5)!important}
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content>.col-span-full>div[class*="border-amber-500"]{border-left:3px solid rgba(251,191,36,.5)!important}
+/* titlul fiecărui card mare */
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content>div:not(.col-span-full)>.text-sm.font-black{
+  display:flex!important;
+  align-items:center!important;
+  gap:.35rem!important;
+  margin:0 0 .5rem!important;
+  padding-bottom:.4rem!important;
+  border-bottom:1px solid #33463a!important;
+  font-size:.78rem!important;
+  font-weight:900!important;
+  letter-spacing:.08em!important;
+  text-transform:uppercase!important;
+  color:#e8f4e1!important;
+}
+/* titlurile cardurilor mici de context */
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content>.col-span-full>div> :is(p,div,h4).font-black:first-child,
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content>.col-span-full>div>h4:first-child{
+  margin:0 0 .4rem!important;
+  padding-bottom:.35rem!important;
+  border-bottom:1px solid #33463a!important;
+  font-size:.76rem!important;
+  font-weight:900!important;
+  letter-spacing:.06em!important;
+  text-transform:uppercase!important;
+  line-height:1.3!important;
+}
+/* grilele interioare (context meci) */
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content>.col-span-full{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:.55rem!important;
+  padding:0!important;
+  border:0!important;
+  background:none!important;
+  box-shadow:none!important;
+}
+@media(min-width:820px){
+  .sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content>.col-span-full{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(min-width:1500px){
+  .sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content>.col-span-full{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+
+/* panourile secundare din interiorul cardurilor mari */
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content>div:not(.col-span-full) :is(div,section).rounded-lg.border,
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content>div:not(.col-span-full) :is(div,section).rounded-xl.border{
+  margin-top:.45rem!important;
+  padding:.55rem .6rem!important;
+  border:1px solid #33463a!important;
+  border-radius:.3rem!important;
+  background:rgba(255,255,255,.028)!important;
+}
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content>div:not(.col-span-full) :is(div,section).rounded-lg.border>.font-bold,
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content>div:not(.col-span-full) :is(div,section).rounded-xl.border>.font-bold{
+  display:block!important;
+  margin:0 0 .25rem!important;
+  font-size:.72rem!important;
+  font-weight:900!important;
+  letter-spacing:.06em!important;
+  text-transform:uppercase!important;
+}
+
+/* tipografie: paragrafe, liste, numere */
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content p{
+  margin:.3rem 0 0!important;
+  max-width:88ch!important;
+  line-height:1.45!important;
+}
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content :is(p.text-slate-400,p.text-slate-500){
+  font-size:.75rem!important;
+  line-height:1.45!important;
+  color:#8ea88a!important;
+}
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content h3,
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content h4{
+  margin:.6rem 0 .2rem!important;
+  font-size:.72rem!important;
+  font-weight:900!important;
+  letter-spacing:.07em!important;
+  text-transform:uppercase!important;
+  color:#9fd9f5!important;
+}
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content :is(ul,ol){
+  display:flex!important;
+  flex-direction:column!important;
+  gap:.1rem!important;
+  margin:.3rem 0 0!important;
+  padding:0!important;
+  list-style:none!important;
+  font-size:.78rem!important;
+  color:#c6d7c0!important;
+}
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content li{
+  position:relative!important;
+  padding:.16rem 0 .16rem .6rem!important;
+  line-height:1.35!important;
+}
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content li:before{
+  content:""!important;
+  position:absolute!important;
+  left:.05rem!important;
+  top:.68em!important;
+  width:.22rem!important;
+  height:.22rem!important;
+  border-radius:9999px!important;
+  background:#647e6a!important;
+}
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content b{
+  color:#eaf6e3!important;
+  font-variant-numeric:tabular-nums;
+}
+
+/* cardul financiar: KPI-uri în două coloane, panourile în 2×2 */
+@media(min-width:560px){
+  .sm-dashboard-stage>[data-sm-dashboard-group] [data-sm-finance-summary]>div.mt-3{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    column-gap:1.1rem!important;
+    row-gap:.35rem!important;
+    align-items:start!important;
+  }
+  .sm-dashboard-stage>[data-sm-dashboard-group] [data-sm-finance-summary]>div.mt-3>.flex{
+    align-items:baseline!important;
+    row-gap:0!important;
+  }
+  .sm-dashboard-stage>[data-sm-dashboard-group] [data-sm-finance-summary]>div.mt-3>.border-t,
+  .sm-dashboard-stage>[data-sm-dashboard-group] [data-sm-finance-summary]>div.mt-3>[data-sm-next-finance],
+  .sm-dashboard-stage>[data-sm-dashboard-group] [data-sm-finance-summary]>div.mt-3>p:last-child{
+    grid-column:1/-1!important;
+  }
+}
+@media(min-width:560px) and (max-width:819px){
+  .sm-dashboard-stage>[data-sm-dashboard-group] [data-sm-finance-summary]>div.mt-3>div:not(.flex):not(.border-t){grid-column:1/-1!important}
+}
+@media(min-width:820px){
+  .sm-dashboard-stage>[data-sm-dashboard-group="reports"] .sm-dashboard-group-content>[data-sm-finance-summary]{
+    grid-column:1/-1!important;
+    grid-row:auto!important;
+  }
+}
+/* rândurile financiare: etichetă … valoare, cu linie punctată */
+.sm-dashboard-stage>[data-sm-dashboard-group] [data-sm-finance-summary] p{max-width:86ch}
+.sm-dashboard-stage>[data-sm-dashboard-group] [data-sm-finance-summary]>div>.flex.justify-between{
+  align-items:baseline!important;
+  padding:.22rem 0!important;
+  border-bottom:1px dashed rgba(255,255,255,.07)!important;
+}
+.sm-dashboard-stage>[data-sm-dashboard-group] [data-sm-finance-summary]>div>.flex.justify-between:last-of-type{
+  border-bottom:0!important;
+}
+.sm-dashboard-stage>[data-sm-dashboard-group] [data-sm-finance-summary]>div>.border-t{
+  margin-top:.35rem!important;
+  padding-top:.4rem!important;
+  border-top:1px solid #3f5a4a!important;
+}
+.sm-dashboard-stage>[data-sm-dashboard-group] [data-sm-next-finance]{
+  padding:.35rem .5rem!important;
+  border-left:2px solid rgba(56,189,248,.5)!important;
+  background:rgba(56,189,248,.07)!important;
+  border-radius:.15rem!important;
+  color:#b6e6ff!important;
+}
+
+/* formulare mici (selecturi din istoric) */
+.sm-dashboard-stage>[data-sm-dashboard-group] .sm-dashboard-group-content :is(select,input){
+  min-height:38px!important;
+  padding:.3rem .45rem!important;
+  border:1px solid #4a6250!important;
+  border-radius:.25rem!important;
+  background:#16251d!important;
+  color:#eaf6e3!important;
+  font-size:.78rem!important;
+}
 </style></head><body class="bg-[#060913] text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden"><aside class="sm-text-settings" aria-label="Accesibilitate"><button type="button" class="sm-aside-toggle" data-sm-a11y-toggle="1" aria-expanded="false" aria-controls="sm-a11y-panel">⚙ Accesibilitate: text, contrast și mișcare</button><div id="sm-a11y-panel" hidden><fieldset><legend>Dimensiunea textului interfeței</legend><label><input type="radio" name="sm-text-size" value="normal" checked> Normală</label><label><input type="radio" name="sm-text-size" value="large"> Mare</label><label><input type="radio" name="sm-text-size" value="larger"> Foarte mare</label></fieldset><fieldset><legend>Contrastul interfeței</legend><label><input type="radio" name="sm-contrast" value="normal" checked> Normal</label><label><input type="radio" name="sm-contrast" value="high"> Sporit</label></fieldset><p>Contrastul sporit evidențiază textele secundare și contururile unor panouri întunecate; imaginile, terenul și alte culori pot rămâne neschimbate. Nu garantează un anumit raport de contrast.</p><p data-sm-contrast-status aria-live="polite"></p><fieldset><legend>Mișcarea interfeței</legend><label><input type="radio" name="sm-motion" value="system" checked> Preferința sistemului</label><label><input type="radio" name="sm-motion" value="reduced"> Redusă</label></fieldset><p>Mișcarea redusă limitează animațiile și tranzițiile CSS; nu oprește simularea, camera sau grafica meciului. Preferința sistemului de reducere a mișcării este respectată în ambele moduri.</p><p data-sm-motion-status aria-live="polite"></p><p>Se mărește cea mai mare parte a textului; elementele cu dimensiune fixă și grafica meciurilor pot rămâne neschimbate. Preferința se păstrează în acest browser, separat de carieră.</p><p data-sm-text-size-status aria-live="polite"></p></div></aside><aside class="sm-release-log" aria-label="Jurnal de versiuni"><button type="button" class="sm-aside-toggle" data-sm-release-toggle="1" aria-expanded="false" aria-controls="sm-release-panel">📋 Jurnal de versiuni</button><div id="sm-release-panel" hidden><p>Modificările documentate de la prima versiune disponibilă în proiect până la versiunea curentă. Descrierile reflectă momentul lansării și pot fi depășite de versiunile următoare; unele versiuni sau detalii nu sunt documentate.</p><div class="sm-release-controls"><label>Caută versiune sau modificare <input type="search" data-sm-release-search placeholder="Ex.: 10.55.160 sau transfer" autocomplete="off"></label><label>Ordine <select data-sm-release-order><option value="oldest">Cele mai vechi întâi</option><option value="newest">Cele mai noi întâi</option></select></label></div><p data-sm-release-count aria-live="polite"></p><div class="sm-release-list" data-sm-release-list></div></div></aside><div id="root"></div><script>(function(){const e=document.createElement("link").relList;if(e&&e.supports&&e.supports("modulepreload"))return;for(const s of document.querySelectorAll('link[rel="modulepreload"]'))n(s);new MutationObserver(s=>{for(const l of s)if(l.type==="childList")for(const c of l.addedNodes)c.tagName==="LINK"&&c.rel==="modulepreload"&&n(c)}).observe(document,{childList:!0,subtree:!0});function t(s){const l={};return s.integrity&&(l.integrity=s.integrity),s.referrerPolicy&&(l.referrerPolicy=s.referrerPolicy),s.crossOrigin==="use-credentials"?l.credentials="include":s.crossOrigin==="anonymous"?l.credentials="omit":l.credentials="same-origin",l}function n(s){if(s.ep)return;s.ep=!0;const l=t(s);fetch(s.href,l)}})();function bv(a){return a&&a.__esModule&&Object.prototype.hasOwnProperty.call(a,"default")?a.default:a}var $p={exports:{}},$c={},Vp={exports:{}},$a={};var Qg;function Oy(){if(Qg)return $a;Qg=1;var a=Symbol.for("react.element"),e=Symbol.for("react.portal"),t=Symbol.for("react.fragment"),n=Symbol.for("react.strict_mode"),s=Symbol.for("react.profiler"),l=Symbol.for("react.provider"),c=Symbol.for("react.context"),u=Symbol.for("react.forward_ref"),f=Symbol.for("react.suspense"),m=Symbol.for("react.memo"),g=Symbol.for("react.lazy"),p=Symbol.iterator;function x($){return $===null||typeof $!="object"?null:($=p&&$[p]||$["@@iterator"],typeof $=="function"?$:null)}var d={isMounted:function(){return!1},enqueueForceUpdate:function(){},enqueueReplaceState:function(){},enqueueSetState:function(){}},S=Object.assign,_={};function v($,le,Ce){this.props=$,this.context=le,this.refs=_,this.updater=Ce||d}v.prototype.isReactComponent={},v.prototype.setState=function($,le){if(typeof $!="object"&&typeof $!="function"&&$!=null)throw Error("setState(...): takes an object of state variables to update or a function which returns an object of state variables.");this.updater.enqueueSetState(this,$,le,"setState")},v.prototype.forceUpdate=function($){this.updater.enqueueForceUpdate(this,$,"forceUpdate")};function y(){}y.prototype=v.prototype;function A($,le,Ce){this.props=$,this.context=le,this.refs=_,this.updater=Ce||d}var D=A.prototype=new y;D.constructor=A,S(D,v.prototype),D.isPureReactComponent=!0;var P=Array.isArray,B=Object.prototype.hasOwnProperty,F={current:null},R={key:!0,ref:!0,__self:!0,__source:!0};function E($,le,Ce){var oe,je={},Pe=null,He=null;if(le!=null)for(oe in le.ref!==void 0&&(He=le.ref),le.key!==void 0&&(Pe=""+le.key),le)B.call(le,oe)&&!R.hasOwnProperty(oe)&&(je[oe]=le[oe]);var ge=arguments.length-2;if(ge===1)je.children=Ce;else if(1<ge){for(var Le=Array(ge),te=0;te<ge;te++)Le[te]=arguments[te+2];je.children=Le}if($&&$.defaultProps)for(oe in ge=$.defaultProps,ge)je[oe]===void 0&&(je[oe]=ge[oe]);return{$$typeof:a,type:$,key:Pe,ref:He,props:je,_owner:F.current}}function K($,le){return{$$typeof:a,type:$.type,key:le,ref:$.ref,props:$.props,_owner:$._owner}}function z($){return typeof $=="object"&&$!==null&&$.$$typeof===a}function W($){var le={"=":"=0",":":"=2"};return"$"+$.replace(/[=:]/g,function(Ce){return le[Ce]})}var Q=/\/+/g;function Z($,le){return typeof $=="object"&&$!==null&&$.key!=null?W(""+$.key):le.toString(36)}function U($,le,Ce,oe,je){var Pe=typeof $;(Pe==="undefined"||Pe==="boolean")&&($=null);var He=!1;if($===null)He=!0;else switch(Pe){case"string":case"number":He=!0;break;case"object":switch($.$$typeof){case a:case e:He=!0}}if(He)return He=$,je=je(He),$=oe===""?"."+Z(He,0):oe,P(je)?(Ce="",$!=null&&(Ce=$.replace(Q,"$&/")+"/"),U(je,le,Ce,"",function(te){return te})):je!=null&&(z(je)&&(je=K(je,Ce+(!je.key||He&&He.key===je.key?"":(""+je.key).replace(Q,"$&/")+"/")+$)),le.push(je)),1;if(He=0,oe=oe===""?".":oe+":",P($))for(var ge=0;ge<$.length;ge++){Pe=$[ge];var Le=oe+Z(Pe,ge);He+=U(Pe,le,Ce,Le,je)}else if(Le=x($),typeof Le=="function")for($=Le.call($),ge=0;!(Pe=$.next()).done;)Pe=Pe.value,Le=oe+Z(Pe,ge++),He+=U(Pe,le,Ce,Le,je);else if(Pe==="object")throw le=String($),Error("Objects are not valid as a React child (found: "+(le==="[object Object]"?"object with keys {"+Object.keys($).join(", ")+"}":le)+"). If you meant to render a collection of children, use an array instead.");return He}function ae($,le,Ce){if($==null)return $;var oe=[],je=0;return U($,oe,"","",function(Pe){return le.call(Ce,Pe,je++)}),oe}function M($){if($._status===-1){var le=$._result;le=le(),le.then(function(Ce){($._status===0||$._status===-1)&&($._status=1,$._result=Ce)},function(Ce){($._status===0||$._status===-1)&&($._status=2,$._result=Ce)}),$._status===-1&&($._status=0,$._result=le)}if($._status===1)return $._result.default;throw $._result}var Y={current:null},O={transition:null},V={ReactCurrentDispatcher:Y,ReactCurrentBatchConfig:O,ReactCurrentOwner:F};function ie(){throw Error("act(...) is not supported in production builds of React.")}return $a.Children={map:ae,forEach:function($,le,Ce){ae($,function(){le.apply(this,arguments)},Ce)},count:function($){var le=0;return ae($,function(){le++}),le},toArray:function($){return ae($,function(le){return le})||[]},only:function($){if(!z($))throw Error("React.Children.only expected to receive a single React element child.");return $}},$a.Component=v,$a.Fragment=t,$a.Profiler=s,$a.PureComponent=A,$a.StrictMode=n,$a.Suspense=f,$a.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED=V,$a.act=ie,$a.cloneElement=function($,le,Ce){if($==null)throw Error("React.cloneElement(...): The argument must be a React element, but you passed "+$+".");var oe=S({},$.props),je=$.key,Pe=$.ref,He=$._owner;if(le!=null){if(le.ref!==void 0&&(Pe=le.ref,He=F.current),le.key!==void 0&&(je=""+le.key),$.type&&$.type.defaultProps)var ge=$.type.defaultProps;for(Le in le)B.call(le,Le)&&!R.hasOwnProperty(Le)&&(oe[Le]=le[Le]===void 0&&ge!==void 0?ge[Le]:le[Le])}var Le=arguments.length-2;if(Le===1)oe.children=Ce;else if(1<Le){ge=Array(Le);for(var te=0;te<Le;te++)ge[te]=arguments[te+2];oe.children=ge}return{$$typeof:a,type:$.type,key:je,ref:Pe,props:oe,_owner:He}},$a.createContext=function($){return $={$$typeof:c,_currentValue:$,_currentValue2:$,_threadCount:0,Provider:null,Consumer:null,_defaultValue:null,_globalName:null},$.Provider={$$typeof:l,_context:$},$.Consumer=$},$a.createElement=E,$a.createFactory=function($){var le=E.bind(null,$);return le.type=$,le},$a.createRef=function(){return{current:null}},$a.forwardRef=function($){return{$$typeof:u,render:$}},$a.isValidElement=z,$a.lazy=function($){return{$$typeof:g,_payload:{_status:-1,_result:$},_init:M}},$a.memo=function($,le){return{$$typeof:m,type:$,compare:le===void 0?null:le}},$a.startTransition=function($){var le=O.transition;O.transition={};try{$()}finally{O.transition=le}},$a.unstable_act=ie,$a.useCallback=function($,le){return Y.current.useCallback($,le)},$a.useContext=function($){return Y.current.useContext($)},$a.useDebugValue=function(){},$a.useDeferredValue=function($){return Y.current.useDeferredValue($)},$a.useEffect=function($,le){return Y.current.useEffect($,le)},$a.useId=function(){return Y.current.useId()},$a.useImperativeHandle=function($,le,Ce){return Y.current.useImperativeHandle($,le,Ce)},$a.useInsertionEffect=function($,le){return Y.current.useInsertionEffect($,le)},$a.useLayoutEffect=function($,le){return Y.current.useLayoutEffect($,le)},$a.useMemo=function($,le){return Y.current.useMemo($,le)},$a.useReducer=function($,le,Ce){return Y.current.useReducer($,le,Ce)},$a.useRef=function($){return Y.current.useRef($)},$a.useState=function($){return Y.current.useState($)},$a.useSyncExternalStore=function($,le,Ce){return Y.current.useSyncExternalStore($,le,Ce)},$a.useTransition=function(){return Y.current.useTransition()},$a.version="18.3.1",$a}var ex;function Gf(){return ex||(ex=1,Vp.exports=Oy()),Vp.exports}var tx;function Fy(){if(tx)return $c;tx=1;var a=Gf(),e=Symbol.for("react.element"),t=Symbol.for("react.fragment"),n=Object.prototype.hasOwnProperty,s=a.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.ReactCurrentOwner,l={key:!0,ref:!0,__self:!0,__source:!0};function c(u,f,m){var g,p={},x=null,d=null;m!==void 0&&(x=""+m),f.key!==void 0&&(x=""+f.key),f.ref!==void 0&&(d=f.ref);for(g in f)n.call(f,g)&&!l.hasOwnProperty(g)&&(p[g]=f[g]);if(u&&u.defaultProps)for(g in f=u.defaultProps,f)p[g]===void 0&&(p[g]=f[g]);return{$$typeof:e,type:u,key:x,ref:d,props:p,_owner:s.current}}return $c.Fragment=t,$c.jsx=c,$c.jsxs=c,$c}var ax;function By(){return ax||(ax=1,$p.exports=Fy()),$p.exports}var r=By(),Xe=Gf();const _h=bv(Xe);var hd={},Wp={exports:{}},Ji={},Hp={exports:{}},Kp={};var nx;function Uy(){return nx||(nx=1,(function(a){function e(O,V){var ie=O.length;O.push(V);e:for(;0<ie;){var $=ie-1>>>1,le=O[$];if(0<s(le,V))O[$]=V,O[ie]=le,ie=$;else break e}}function t(O){return O.length===0?null:O[0]}function n(O){if(O.length===0)return null;var V=O[0],ie=O.pop();if(ie!==V){O[0]=ie;e:for(var $=0,le=O.length,Ce=le>>>1;$<Ce;){var oe=2*($+1)-1,je=O[oe],Pe=oe+1,He=O[Pe];if(0>s(je,ie))Pe<le&&0>s(He,je)?(O[$]=He,O[Pe]=ie,$=Pe):(O[$]=je,O[oe]=ie,$=oe);else if(Pe<le&&0>s(He,ie))O[$]=He,O[Pe]=ie,$=Pe;else break e}}return V}function s(O,V){var ie=O.sortIndex-V.sortIndex;return ie!==0?ie:O.id-V.id}if(typeof performance=="object"&&typeof performance.now=="function"){var l=performance;a.unstable_now=function(){return l.now()}}else{var c=Date,u=c.now();a.unstable_now=function(){return c.now()-u}}var f=[],m=[],g=1,p=null,x=3,d=!1,S=!1,_=!1,v=typeof setTimeout=="function"?setTimeout:null,y=typeof clearTimeout=="function"?clearTimeout:null,A=typeof setImmediate<"u"?setImmediate:null;typeof navigator<"u"&&navigator.scheduling!==void 0&&navigator.scheduling.isInputPending!==void 0&&navigator.scheduling.isInputPending.bind(navigator.scheduling);function D(O){for(var V=t(m);V!==null;){if(V.callback===null)n(m);else if(V.startTime<=O)n(m),V.sortIndex=V.expirationTime,e(f,V);else break;V=t(m)}}function P(O){if(_=!1,D(O),!S)if(t(f)!==null)S=!0,M(B);else{var V=t(m);V!==null&&Y(P,V.startTime-O)}}function B(O,V){S=!1,_&&(_=!1,y(E),E=-1),d=!0;var ie=x;try{for(D(V),p=t(f);p!==null&&(!(p.expirationTime>V)||O&&!W());){var $=p.callback;if(typeof $=="function"){p.callback=null,x=p.priorityLevel;var le=$(p.expirationTime<=V);V=a.unstable_now(),typeof le=="function"?p.callback=le:p===t(f)&&n(f),D(V)}else n(f);p=t(f)}if(p!==null)var Ce=!0;else{var oe=t(m);oe!==null&&Y(P,oe.startTime-V),Ce=!1}return Ce}finally{p=null,x=ie,d=!1}}var F=!1,R=null,E=-1,K=5,z=-1;function W(){return!(a.unstable_now()-z<K)}function Q(){if(R!==null){var O=a.unstable_now();z=O;var V=!0;try{V=R(!0,O)}finally{V?Z():(F=!1,R=null)}}else F=!1}var Z;if(typeof A=="function")Z=function(){A(Q)};else if(typeof MessageChannel<"u"){var U=new MessageChannel,ae=U.port2;U.port1.onmessage=Q,Z=function(){ae.postMessage(null)}}else Z=function(){v(Q,0)};function M(O){R=O,F||(F=!0,Z())}function Y(O,V){E=v(function(){O(a.unstable_now())},V)}a.unstable_IdlePriority=5,a.unstable_ImmediatePriority=1,a.unstable_LowPriority=4,a.unstable_NormalPriority=3,a.unstable_Profiling=null,a.unstable_UserBlockingPriority=2,a.unstable_cancelCallback=function(O){O.callback=null},a.unstable_continueExecution=function(){S||d||(S=!0,M(B))},a.unstable_forceFrameRate=function(O){0>O||125<O?console.error("forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported"):K=0<O?Math.floor(1e3/O):5},a.unstable_getCurrentPriorityLevel=function(){return x},a.unstable_getFirstCallbackNode=function(){return t(f)},a.unstable_next=function(O){switch(x){case 1:case 2:case 3:var V=3;break;default:V=x}var ie=x;x=V;try{return O()}finally{x=ie}},a.unstable_pauseExecution=function(){},a.unstable_requestPaint=function(){},a.unstable_runWithPriority=function(O,V){switch(O){case 1:case 2:case 3:case 4:case 5:break;default:O=3}var ie=x;x=O;try{return V()}finally{x=ie}},a.unstable_scheduleCallback=function(O,V,ie){var $=a.unstable_now();switch(typeof ie=="object"&&ie!==null?(ie=ie.delay,ie=typeof ie=="number"&&0<ie?$+ie:$):ie=$,O){case 1:var le=-1;break;case 2:le=250;break;case 5:le=1073741823;break;case 4:le=1e4;break;default:le=5e3}return le=ie+le,O={id:g++,callback:V,priorityLevel:O,startTime:ie,expirationTime:le,sortIndex:-1},ie>$?(O.sortIndex=ie,e(m,O),t(f)===null&&O===t(m)&&(_?(y(E),E=-1):_=!0,Y(P,ie-$))):(O.sortIndex=le,e(f,O),S||d||(S=!0,M(B))),O},a.unstable_shouldYield=W,a.unstable_wrapCallback=function(O){var V=x;return function(){var ie=x;x=V;try{return O.apply(this,arguments)}finally{x=ie}}}})(Kp)),Kp}var ix;function zy(){return ix||(ix=1,Hp.exports=Uy()),Hp.exports}var sx;function jy(){if(sx)return Ji;sx=1;var a=Gf(),e=zy();function t(i){for(var o="https://reactjs.org/docs/error-decoder.html?invariant="+i,h=1;h<arguments.length;h++)o+="&args[]="+encodeURIComponent(arguments[h]);return"Minified React error #"+i+"; visit "+o+" for the full message or use the non-minified dev environment for full errors and additional helpful warnings."}var n=new Set,s={};function l(i,o){c(i,o),c(i+"Capture",o)}function c(i,o){for(s[i]=o,i=0;i<o.length;i++)n.add(o[i])}var u=!(typeof window>"u"||typeof window.document>"u"||typeof window.document.createElement>"u"),f=Object.prototype.hasOwnProperty,m=/^[:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD][:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\-.0-9\u00B7\u0300-\u036F\u203F-\u2040]*$/,g={},p={};function x(i){return f.call(p,i)?!0:f.call(g,i)?!1:m.test(i)?p[i]=!0:(g[i]=!0,!1)}function d(i,o,h,b){if(h!==null&&h.type===0)return!1;switch(typeof o){case"function":case"symbol":return!0;case"boolean":return b?!1:h!==null?!h.acceptsBooleans:(i=i.toLowerCase().slice(0,5),i!=="data-"&&i!=="aria-");default:return!1}}function S(i,o,h,b){if(o===null||typeof o>"u"||d(i,o,h,b))return!0;if(b)return!1;if(h!==null)switch(h.type){case 3:return!o;case 4:return o===!1;case 5:return isNaN(o);case 6:return isNaN(o)||1>o}return!1}function _(i,o,h,b,C,T,q){this.acceptsBooleans=o===2||o===3||o===4,this.attributeName=b,this.attributeNamespace=C,this.mustUseProperty=h,this.propertyName=i,this.type=o,this.sanitizeURL=T,this.removeEmptyString=q}var v={};"children dangerouslySetInnerHTML defaultValue defaultChecked innerHTML suppressContentEditableWarning suppressHydrationWarning style".split(" ").forEach(function(i){v[i]=new _(i,0,!1,i,null,!1,!1)}),[["acceptCharset","accept-charset"],["className","class"],["htmlFor","for"],["httpEquiv","http-equiv"]].forEach(function(i){var o=i[0];v[o]=new _(o,1,!1,i[1],null,!1,!1)}),["contentEditable","draggable","spellCheck","value"].forEach(function(i){v[i]=new _(i,2,!1,i.toLowerCase(),null,!1,!1)}),["autoReverse","externalResourcesRequired","focusable","preserveAlpha"].forEach(function(i){v[i]=new _(i,2,!1,i,null,!1,!1)}),"allowFullScreen async autoFocus autoPlay controls default defer disabled disablePictureInPicture disableRemotePlayback formNoValidate hidden loop noModule noValidate open playsInline readOnly required reversed scoped seamless itemScope".split(" ").forEach(function(i){v[i]=new _(i,3,!1,i.toLowerCase(),null,!1,!1)}),["checked","multiple","muted","selected"].forEach(function(i){v[i]=new _(i,3,!0,i,null,!1,!1)}),["capture","download"].forEach(function(i){v[i]=new _(i,4,!1,i,null,!1,!1)}),["cols","rows","size","span"].forEach(function(i){v[i]=new _(i,6,!1,i,null,!1,!1)}),["rowSpan","start"].forEach(function(i){v[i]=new _(i,5,!1,i.toLowerCase(),null,!1,!1)});var y=/[\-:]([a-z])/g;function A(i){return i[1].toUpperCase()}"accent-height alignment-baseline arabic-form baseline-shift cap-height clip-path clip-rule color-interpolation color-interpolation-filters color-profile color-rendering dominant-baseline enable-background fill-opacity fill-rule flood-color flood-opacity font-family font-size font-size-adjust font-stretch font-style font-variant font-weight glyph-name glyph-orientation-horizontal glyph-orientation-vertical horiz-adv-x horiz-origin-x image-rendering letter-spacing lighting-color marker-end marker-mid marker-start overline-position overline-thickness paint-order panose-1 pointer-events rendering-intent shape-rendering stop-color stop-opacity strikethrough-position strikethrough-thickness stroke-dasharray stroke-dashoffset stroke-linecap stroke-linejoin stroke-miterlimit stroke-opacity stroke-width text-anchor text-decoration text-rendering underline-position underline-thickness unicode-bidi unicode-range units-per-em v-alphabetic v-hanging v-ideographic v-mathematical vector-effect vert-adv-y vert-origin-x vert-origin-y word-spacing writing-mode xmlns:xlink x-height".split(" ").forEach(function(i){var o=i.replace(y,A);v[o]=new _(o,1,!1,i,null,!1,!1)}),"xlink:actuate xlink:arcrole xlink:role xlink:show xlink:title xlink:type".split(" ").forEach(function(i){var o=i.replace(y,A);v[o]=new _(o,1,!1,i,"http://www.w3.org/1999/xlink",!1,!1)}),["xml:base","xml:lang","xml:space"].forEach(function(i){var o=i.replace(y,A);v[o]=new _(o,1,!1,i,"http://www.w3.org/XML/1998/namespace",!1,!1)}),["tabIndex","crossOrigin"].forEach(function(i){v[i]=new _(i,1,!1,i.toLowerCase(),null,!1,!1)}),v.xlinkHref=new _("xlinkHref",1,!1,"xlink:href","http://www.w3.org/1999/xlink",!0,!1),["src","href","action","formAction"].forEach(function(i){v[i]=new _(i,1,!1,i.toLowerCase(),null,!0,!0)});function D(i,o,h,b){var C=v.hasOwnProperty(o)?v[o]:null;(C!==null?C.type!==0:b||!(2<o.length)||o[0]!=="o"&&o[0]!=="O"||o[1]!=="n"&&o[1]!=="N")&&(S(o,h,C,b)&&(h=null),b||C===null?x(o)&&(h===null?i.removeAttribute(o):i.setAttribute(o,""+h)):C.mustUseProperty?i[C.propertyName]=h===null?C.type===3?!1:"":h:(o=C.attributeName,b=C.attributeNamespace,h===null?i.removeAttribute(o):(C=C.type,h=C===3||C===4&&h===!0?"":""+h,b?i.setAttributeNS(b,o,h):i.setAttribute(o,h))))}var P=a.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED,B=Symbol.for("react.element"),F=Symbol.for("react.portal"),R=Symbol.for("react.fragment"),E=Symbol.for("react.strict_mode"),K=Symbol.for("react.profiler"),z=Symbol.for("react.provider"),W=Symbol.for("react.context"),Q=Symbol.for("react.forward_ref"),Z=Symbol.for("react.suspense"),U=Symbol.for("react.suspense_list"),ae=Symbol.for("react.memo"),M=Symbol.for("react.lazy"),Y=Symbol.for("react.offscreen"),O=Symbol.iterator;function V(i){return i===null||typeof i!="object"?null:(i=O&&i[O]||i["@@iterator"],typeof i=="function"?i:null)}var ie=Object.assign,$;function le(i){if($===void 0)try{throw Error()}catch(h){var o=h.stack.trim().match(/\n( *(at )?)/);$=o&&o[1]||""}return`
 `+$+i}var Ce=!1;function oe(i,o){if(!i||Ce)return"";Ce=!0;var h=Error.prepareStackTrace;Error.prepareStackTrace=void 0;try{if(o)if(o=function(){throw Error()},Object.defineProperty(o.prototype,"props",{set:function(){throw Error()}}),typeof Reflect=="object"&&Reflect.construct){try{Reflect.construct(o,[])}catch(tt){var b=tt}Reflect.construct(i,[],o)}else{try{o.call()}catch(tt){b=tt}i.call(o.prototype)}else{try{throw Error()}catch(tt){b=tt}i()}}catch(tt){if(tt&&b&&typeof tt.stack=="string"){for(var C=tt.stack.split(`
 `),T=b.stack.split(`
