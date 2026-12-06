@@ -109,7 +109,7 @@ async function simulate(app, button) {
     await waitUntil(app, () => /Centru Comandă/.test(app.text()), 'reîncărcare sezon nou');
     assert.equal(read(app).season, career.season);
     assert.equal(read(app).currentRound, 1);
-    assert.equal(app.document.querySelector('[data-sm-season-archive]'),null);assert.equal(read(app).seasonArchive.length,1);assert.equal(read(app).outgoingLoanHistory.length,2);assert.match(app.document.querySelector('[data-sm-loan-history]').textContent,/Împrumut Altfel/);assert.match(app.document.querySelector('[data-sm-loan-history]').textContent,/Contract Expirat/);
+    assert.equal(app.document.querySelector('[data-sm-season-archive]'),null);assert.equal(read(app).seasonArchive.length,1);assert.equal(read(app).outgoingLoanHistory.length,2);await app.openReports();assert.match(app.document.querySelector('[data-sm-loan-history]').textContent,/Împrumut Altfel/);assert.match(app.document.querySelector('[data-sm-loan-history]').textContent,/Contract Expirat/);
 
     console.log('  ✓ tranziția și reîncărcarea carierei funcționează');
     const comparisonState=read(app);comparisonState.seasonArchive.unshift({...comparisonState.seasonArchive[0],season:'2025/2026'});
