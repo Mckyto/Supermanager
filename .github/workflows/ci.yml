@@ -30,8 +30,7 @@ jobs:
             echo "--- ultimele linii ---"
             tail -60 /tmp/ci-log.txt
             # Fiecare linie devine adnotare, ca eșecul să fie citibil și din API.
-            tail -40 /tmp/ci-log.txt | while IFS= read -r line; do
-              echo "::error title=Test picat::$line"
-            done
+            summary="$(tail -25 /tmp/ci-log.txt | tr '\n' '\r')"
+            echo "::error title=Test picat::$summary"
           fi
           exit "$status"
