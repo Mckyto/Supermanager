@@ -19,6 +19,18 @@ jobs:
           cache: npm
 
       - run: npm ci
+
       - name: Rulează smoke test-ul jocului
-        run: npm test
         timeout-minutes: 20
+        run: |
+          set +e
+          npm test > /tmp/ci-log.txt 2>&1
+          status=$?
+          if [ "$status" -ne 0 ]; then
+            echo "--- ultimele linii ---"
+            tail -60 /tmp/ci-log.txt
+            # Ultimele linii ajung într-o adnotare, ca eșecul să fie citibil din API.
+            summary="$(tail -8 /tmp/ci-log.txt | tr '\n' ' ')"
+            echo "::error title=Test picat::$summary"
+          fi
+          exit "$status"
