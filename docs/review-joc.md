@@ -119,3 +119,10 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 - Cu relație activă: profil (fotografie, bio, afecțiune, încredere, avantaj) → statutul de parteneră oficială → alegerea locației întâlnirii cu butonul de invitație → gesturi și cadouri → jurnal → momentul împreună → calendarul personal.
 - Cadourile stau pe două coloane, ca numele și prețurile să nu se mai înghesuie pe patru coloane de 140 de pixeli, iar bannerul de parteneră oficială este mai compact.
 - Sunt schimbări de așezare și de stil: mecanica relațiilor, afecțiunea, încrederea, cadourile, întâlnirile, promisiunile și salvările rămân neschimbate.
+
+## Actualizare v10.55.285
+
+- Cele două casete de avantaj care se repetau au devenit una singură: „🎁 Beneficii ale relației". În ea stau, ca rânduri separate, statutul de parteneră oficială (când e cazul) și avantajul de carieră (scutul mediatic), cu etichetă de stare: ACTIV, CERE 55 ❤️ + 55 🛡️ sau DESTIN ÎMPLINIT.
+- Avantajul nu mai apare și în profil, iar textul lui explicativ se păstrează neschimbat în blocul comun. Înainte de inițiere, blocul arată doar cerințele, deci informația despre cum se deblochează rămâne la vedere.
+- Nota de progres către Capitolul Final se așază acum imediat sub beneficii, nu în capul panoului.
+- Sunt schimbări de afișare: pragurile, efectele, deblocările și salvările rămân aceleași.
