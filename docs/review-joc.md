@@ -139,3 +139,10 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 - Prima legătură nouă din ecosistem: oboseala și stresul mușcă din vestiar. La trecerea etapei, dacă energia scade sub 25 sau stresul ajunge la 60, coeziunea scade cu un punct pentru fiecare prag atins, cel mult două pe etapă. Se calculează din valorile de după etapă, deci o săptămână epuizantă se vede abia în etapa următoare.
 - Legătura este anunțată, nu ascunsă: cardul „Lanțul săptămânii" arată stresul, energia și coeziunea curentă și explică exact ce urmează când pragurile sunt atinse.
 - Nu s-au adăugat bonusuri de meci și nu s-a schimbat nicio formulă de rezultat. Plafonul de două puncte și pragurile sunt singurele reguli noi; salvările vechi se aplică din etapa următoare.
+
+## Actualizare v10.55.288
+
+- Meciul live are acum „⛶ Doar terenul", lângă comutatoarele de vizualizare. Cu el pornit, panoul de text din dreapta, bara de impuls/posesie și cronologia se retrag, iar terenul preia toată lățimea grilei și crește până la 72% din înălțimea ecranului.
+- Indicațiile de bancă rămân la vedere în modul focus, fiind acțiuni de joc, nu text de citit.
+- Terenul pornește și implicit mai sus: de la 330 la 360 de pixeli minim, cu 55% din înălțime pe desktop. Cartonașele TV din interiorul terenului sunt mai înguste, ca să acopere mai puțin din joc.
+- Motorul, comentariul, reluările și tactica nu se schimbă; comutatorul afectează doar ce se vede.
