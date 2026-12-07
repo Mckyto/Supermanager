@@ -28,6 +28,10 @@ const openDating=async app=>{await app.openSection(/Viață/);await app.sleep(90
   assert.match(text(profile),/Andreea Vlas/);assert.match(text(cta),/Prima Întâlnire/);
   const rulesParagraph=rules.querySelector('p');assert(rulesParagraph);assert.equal(style(rulesParagraph).fontSize,'11px','regulile calendarului sunt text secundar');
   assert.equal(blocks('.sm-dating-quiet').length,0,'fără relație nu apare momentul împreună');
+  const benefits=doc.querySelector('[data-sm-dating-benefits]');assert(benefits,'beneficiile relației stau într-un singur bloc');
+  assert.match(text(benefits),/Beneficii ale relației/);assert.match(text(benefits),/Scut Mediatic/);assert.match(text(benefits),/CERE 55/);
+  assert.ok(!/Avantaj Parteneriat/.test(text(profile)),'avantajul nu se mai repetă în profil');
+  assert.equal(text(detail).split('Scut Mediatic').length-1,1,'avantajul apare o singură dată');
   assert.deepEqual(first.errors,[]);
  }finally{first.close()}
 
@@ -39,13 +43,16 @@ const openDating=async app=>{await app.openSection(/Viață/);await app.sleep(90
   await app.sleep(900);await openDating(app);
   const doc=app.document,win=app.window,style=el=>win.getComputedStyle(el),orderOf=el=>Number(style(el).order);
   const detail=doc.querySelector('.sm-dating-detail');
-  const profile=doc.querySelector('.sm-dating-profile'),perk=doc.querySelector('.sm-dating-perk'),locations=doc.querySelector('.sm-dating-locations'),gifts=doc.querySelector('.sm-dating-gifts'),journal=doc.querySelector('.sm-dating-journal'),quiet=doc.querySelector('.sm-dating-quiet'),rules=doc.querySelector('.sm-dating-rules');
+  const profile=doc.querySelector('.sm-dating-profile'),perk=doc.querySelector('[data-sm-dating-benefits]'),locations=doc.querySelector('.sm-dating-locations'),gifts=doc.querySelector('.sm-dating-gifts'),journal=doc.querySelector('.sm-dating-journal'),quiet=doc.querySelector('.sm-dating-quiet'),rules=doc.querySelector('.sm-dating-rules');
   assert(profile&&perk&&locations&&gifts&&journal&&quiet&&rules,'relația activă afișează toate blocurile');
   assert.equal(doc.querySelector('.sm-dating-cta'),null,'după inițiere nu mai apare prima întâlnire');
   assert.deepEqual([orderOf(profile),orderOf(perk),orderOf(locations),orderOf(gifts),orderOf(journal),orderOf(quiet),orderOf(rules)],[1,2,3,4,5,6,7],'ordinea blocurilor urmează fluxul relației');
   assert.match(text(perk),/Parteneră Oficială/);assert.match(text(locations),/Alege Locația Întâlnirii/);
+  assert.equal(perk.children.length,3,'blocul de beneficii are titlu și două rânduri');
+  assert.match(text(perk),/DESTIN ÎMPLINIT/);assert.match(text(perk),/ACTIV ✅/,'scutul mediatic e marcat activ când cerințele sunt îndeplinite');
+  assert.equal(text(detail).split('Scut Mediatic').length-1,1,'scutul mediatic nu se mai dublează');
+  assert.equal(text(detail).split('Parteneră Oficială').length-1,1,'statutul de parteneră apare o singură dată');
   assert.equal(trackCount(style(gifts.children[1]).gridTemplateColumns),2,'cadourile stau pe două coloane, lizibile');
-  assert.equal(style(perk).borderTopWidth,'0px');
   const selected=[...doc.querySelectorAll('.sm-dating-card')].find(c=>c.getAttribute('aria-pressed')==='true');
   assert.match(text(selected),/62/, 'cardul selectat arată afecțiunea curentă');
   assert.deepEqual(app.errors,[]);console.log('  ✓ relații: două coloane lizibile, iar cu relație activă fluxul profil → statut → întâlnire → cadouri → istoric → reguli');
