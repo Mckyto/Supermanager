@@ -757,7 +757,9 @@ async function scenarioMatch() {
 
       // până la fluierul final, ca să verificăm reacția jucătorului
       let finalText = null;
-      for (let i = 0; i < 60 && !finalText; i += 1) {
+      // rulerele CI sunt mai lente: reafirmăm viteza maximă și așteptăm mai mult, fără a scurta meciul
+      app.click(/^8x$/);
+      for (let i = 0; i < 110 && !finalText; i += 1) {
         await app.sleep(400);
         const t = app.text();
         if (!decizieInMeci && DECIZII.test(t)) decizieInMeci = (t.match(DECIZII) || [])[0];
