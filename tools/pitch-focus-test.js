@@ -1,0 +1,25 @@
+const assert=require('node:assert/strict'),{launch}=require('./dom-harness'),resolveSupercup=require('./resolve-supercup-fixture');
+(async()=>{const app=await launch();try{
+ assert(app.click(/Semnează Contractul/));await resolveSupercup(app);
+ await app.waitFor(/Intră în Meci/,10000);assert(app.click(/Intră în Meci/));assert(await app.waitFor(/Adrenalină pe Gazon|LIVE/,10000));await app.sleep(600);
+ const doc=app.document,win=app.window,style=el=>win.getComputedStyle(el);
+ const toggle=doc.getElementById('sm-focus-toggle'),label=doc.querySelector('.sm-focus-label');
+ assert(toggle&&label,'comutatorul „Doar terenul" există în meci');
+ assert.match(label.textContent,/Doar terenul/);
+ const sidebar=doc.querySelector('.sm-match-sidebar'),pitch=doc.querySelector('.sm-pitch-stage'),column=doc.querySelector('.sm-match-grid>div:first-child'),momentum=doc.querySelector('[data-sm-live-momentum]'),ticker=doc.querySelector('[data-sm-match-ticker]'),bench=doc.querySelector('[data-sm-bench-controls]');
+ assert(sidebar&&pitch&&column&&momentum&&ticker&&bench,'elementele cheie ale ecranului de meci există');
+ const baseHeight=parseFloat(style(pitch).height);assert(baseHeight>=350,`terenul pornește de la cel puțin 350px, are ${baseHeight}`);
+ assert.equal(style(sidebar).display,'flex','panoul de text e vizibil implicit');
+ assert.equal(style(bench).display!=='none',true,'indicațiile de bancă rămân la vedere implicit');
+ toggle.checked=true;await app.sleep(80);
+ assert.equal(style(sidebar).display,'none','modul focus ascunde panoul de text');
+ assert.equal(style(momentum).display,'none','impulsul și posesia se retrag');
+ assert.equal(style(ticker).display,'none','cronologia se retrage');
+ assert.notEqual(style(bench).display,'none','indicațiile de bancă rămân accesibile în modul focus');
+ assert.match(style(column).gridColumn,/1 \/ -1/,'terenul preia toată lățimea grilei');
+ const focusHeight=parseFloat(style(pitch).height);assert(focusHeight>baseHeight,`terenul crește în modul focus (${baseHeight} → ${focusHeight})`);
+ toggle.checked=false;await app.sleep(80);
+ assert.equal(style(sidebar).display,'flex','ieșirea din focus readuce panoul');
+ assert.equal(parseFloat(style(pitch).height),baseHeight,'înălțimea revine la valoarea inițială');
+ assert.deepEqual(app.errors,[]);console.log('  ✓ „Doar terenul": panoul de text se retrage, terenul crește pe toată lățimea, iar indicațiile rămân');
+ }finally{app.close()}})().then(()=>process.exit(0),e=>{console.error(e);process.exit(1)});
