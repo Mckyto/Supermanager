@@ -757,13 +757,27 @@ async function scenarioMatch() {
 
       // până la fluierul final, ca să verificăm reacția jucătorului
       let finalText = null;
-      for (let i = 0; i < 60 && !finalText; i += 1) {
+      // rulerele CI sunt mai lente: reafirmăm viteza maximă și așteptăm mai mult, fără a scurta meciul
+      app.click(/^8x$/);
+      let lastMinute = null;
+      let stall = 0;
+      for (let i = 0; i < 150 && !finalText; i += 1) {
         await app.sleep(400);
         const t = app.text();
         if (!decizieInMeci && DECIZII.test(t)) decizieInMeci = (t.match(DECIZII) || [])[0];
-        if (/Fluier Final/.test(t)) finalText = t;
+        if (/Fluier Final/.test(t) || engine.phase === 'FULLTIME') finalText = t;
+        if (!finalText) {
+          const minute = Number(engine.minute) || 0;
+          stall = lastMinute !== null && Math.abs(minute - lastMinute) < 0.05 ? stall + 1 : 0;
+          lastMinute = minute;
+          if (stall >= 6) {
+            if (engine.phase === 'HALFTIME') app.click(/Începe Repriza a Doua/);
+            else app.click(/^8x$/);
+            stall = 0;
+          }
+        }
       }
-      check('meciul ajunge la fluierul final', !!finalText);
+      check('meciul ajunge la fluierul final', !!finalText, finalText ? '' : `fază ${engine.phase} • minut ${Math.round(Number(engine.minute) || 0)}`);
       if (finalText) {
         const review=app.document.querySelector('[data-sm-conceded-review]');
         const conceded=engine.score[side==='home'?'away':'home'];

@@ -1,0 +1,26 @@
+const assert=require('node:assert/strict'),{launch}=require('./dom-harness'),resolveSupercup=require('./resolve-supercup-fixture');
+const text=el=>(el.textContent||'').replace(/\s+/g,' ').trim();
+(async()=>{const app=await launch();try{
+ assert(app.click(/Semnează Contractul/));await resolveSupercup(app);await app.openSection(/Viață/);await app.sleep(900);app.click(/Relații & Întâlniri/);await app.sleep(900);
+ const doc=app.document,win=app.window,style=el=>win.getComputedStyle(el),orderOf=el=>Number(style(el).order);
+ const list=doc.querySelector('.sm-dating-list'),detail=doc.querySelector('.sm-dating-detail');assert(list&&detail,'ecranul de relații are listă și panou de detaliu');
+ const cards=[...doc.querySelectorAll('.sm-dating-card')];assert.equal(cards.length,9,'rămân cele nouă profiluri');
+ const trackCount=v=>{const m=/repeat\((\d+)/.exec(v);return m?Number(m[1]):v.split(/\s+/).filter(Boolean).length;};const cols=trackCount(style(list).gridTemplateColumns);assert.equal(cols,2,`lista folosește două coloane la lățimea desktop, are ${cols}`);
+ assert.ok(cards.every(card=>card.querySelector('img')),'fiecare card păstrează fotografia');
+ assert.equal(style(cards[0].querySelector('img')).height,'144px','fotografiile au aceeași înălțime');
+ assert.equal(cards.filter(c=>c.getAttribute('aria-pressed')==='true').length,1,'un singur profil e selectat');
+ assert.match(style(cards[0]).boxShadow,/rgba?\(/,'profilul selectat e evidențiat');
+ const headline=cards[0].querySelector('.truncate');assert.equal(style(headline).whiteSpace,'normal','funcția partenerii se poate scrie pe două rânduri');
+ const children=[...detail.children];assert.equal(children.length,4);
+ const [journal,calendar,profile,cta]=children;
+ assert.equal(style(detail).display,'flex','panoul de detaliu e o coloană flex');
+ assert.equal(orderOf(profile),1,'profilul partenerii stă primul');
+ assert.equal(orderOf(cta),2,'acțiunea de întâlnire urmează imediat');
+ assert.equal(orderOf(journal),3,'jurnalul coboară după acțiune');
+ assert.equal(orderOf(calendar),4,'calendarul personal, cu regulile lui, încheie panoul');
+ assert.match(text(profile),/Andreea Vlas/);
+ assert.match(text(cta),/Prima Întâlnire/);
+ assert.equal(style(cta).borderTopWidth,'0px','acțiunea nu mai are linia de despărțire de la coadă');
+ const paragraph=calendar.querySelector('p');assert(paragraph);assert.equal(style(paragraph).fontSize,'11px','regulile calendarului sunt text secundar');
+ assert.deepEqual(app.errors,[]);console.log('  ✓ relații: două coloane lizibile, profilul și acțiunea înaintea regulilor');
+ }finally{app.close()}})().then(()=>process.exit(0),e=>{console.error(e);process.exit(1)});
