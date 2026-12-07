@@ -133,3 +133,9 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 - Fiecare legătură spune ce urmează din ea; când energia, stresul sau încrederea consiliului trec pragurile, rândul se colorează și textul explică de ce contează.
 - Este doar citire de stare: nicio mecanică, formulă, salvare sau rezultat nu se schimbă. Scopul este să vadă jucătorul ce alege într-o zonă ajunge în alta, fără să caute prin ecrane.
 - A doua tranșă (legături noi între mecanici) urmează separat.
+
+## Actualizare v10.55.287
+
+- Prima legătură nouă din ecosistem: oboseala și stresul mușcă din vestiar. La trecerea etapei, dacă energia scade sub 25 sau stresul ajunge la 60, coeziunea scade cu un punct pentru fiecare prag atins, cel mult două pe etapă. Se calculează din valorile de după etapă, deci o săptămână epuizantă se vede abia în etapa următoare.
+- Legătura este anunțată, nu ascunsă: cardul „Lanțul săptămânii" arată stresul, energia și coeziunea curentă și explică exact ce urmează când pragurile sunt atinse.
+- Nu s-au adăugat bonusuri de meci și nu s-a schimbat nicio formulă de rezultat. Plafonul de două puncte și pragurile sunt singurele reguli noi; salvările vechi se aplică din etapa următoare.
