@@ -111,3 +111,11 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 - Relații & Întâlniri: lista de profiluri nu mai înghesuie nouă fotografii în trei coloane de 125 de pixeli. Pe desktop stau câte două (trei doar de la 1536px), fotografiile sunt mai înalte, iar funcția partenerii se poate scrie pe două rânduri în loc să fie tăiată. Profilul selectat are o umbră caldă peste conturul roz existent.
 - Panoul partenerii nu mai începe cu jurnalul gol și cu regulile calendarului personal. Ordinea este acum: profilul (fotografie, nume, vârstă, funcție, bio, avantaj), acțiunea „Prima Întâlnire" cu cerințele ei, jurnalul și abia apoi calendarul personal, cu textul secundar mai mic.
 - Schimbarea este doar de așezare: clasele noi sunt de stil, iar ordinea se face prin CSS. Mecanica relațiilor, promisiunile, calendarul, energia și salvările rămân neschimbate.
+
+## Actualizare v10.55.284
+
+- Ordinea blocurilor din panoul de relații nu se mai bazează pe poziția din pagină. Fiecare bloc are acum o clasă proprie, iar așezarea se face prin CSS. Motivul: cu o relație inițiată panoul are șapte blocuri în loc de patru, iar regula veche muta calendarul și profilul pe locuri greșite.
+- Fără relație: profil → „Prima Întâlnire" cu cerințele → jurnal → calendarul personal.
+- Cu relație activă: profil (fotografie, bio, afecțiune, încredere, avantaj) → statutul de parteneră oficială → alegerea locației întâlnirii cu butonul de invitație → gesturi și cadouri → jurnal → momentul împreună → calendarul personal.
+- Cadourile stau pe două coloane, ca numele și prețurile să nu se mai înghesuie pe patru coloane de 140 de pixeli, iar bannerul de parteneră oficială este mai compact.
+- Sunt schimbări de așezare și de stil: mecanica relațiilor, afecțiunea, încrederea, cadourile, întâlnirile, promisiunile și salvările rămân neschimbate.
