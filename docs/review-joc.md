@@ -126,3 +126,10 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 - Avantajul nu mai apare și în profil, iar textul lui explicativ se păstrează neschimbat în blocul comun. Înainte de inițiere, blocul arată doar cerințele, deci informația despre cum se deblochează rămâne la vedere.
 - Nota de progres către Capitolul Final se așază acum imediat sub beneficii, nu în capul panoului.
 - Sunt schimbări de afișare: pragurile, efectele, deblocările și salvările rămân aceleași.
+
+## Actualizare v10.55.286
+
+- Centrul de Comandă primește „🔗 Lanțul săptămânii", un bloc care arată legăturile deja existente în motor, cu cifrele curente: energie → pregătirea meciului, stres → coeziunea vestiarului, buget → încrederea consiliului, relație → presă, etapă → suporteri.
+- Fiecare legătură spune ce urmează din ea; când energia, stresul sau încrederea consiliului trec pragurile, rândul se colorează și textul explică de ce contează.
+- Este doar citire de stare: nicio mecanică, formulă, salvare sau rezultat nu se schimbă. Scopul este să vadă jucătorul ce alege într-o zonă ajunge în alta, fără să caute prin ecrane.
+- A doua tranșă (legături noi între mecanici) urmează separat.
