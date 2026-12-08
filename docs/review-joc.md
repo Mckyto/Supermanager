@@ -153,3 +153,11 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 - Detaliile deschise au textul limitat la patru rânduri pe card, ca să rămână comparabile dintr-o privire.
 - Cardul meciului următor primește o umbră mai pronunțată, ca ierarhia ecranului să pornească de la meci, nu de la rapoarte.
 - Fără acordeoane: comutator, ca peste tot în joc.
+
+## Actualizare v10.55.290
+
+- Simularea rapidă lasă acum un ecou vizual pe dashboard: „🎬 Ecoul etapei N", cu scorul mare, o cronologie de 90 de minute pe care golurile apar în ordinea din meci (gazdele deasupra liniei, oaspeții dedesubt) și lista golurilor cu minutul, marcatorul, pasa de gol și echipa.
+- Sub cronologie stau efectele etapei ca niște pastile: Consiliu, Galerie, Vestiar și jucătorul remarcat, cu semnul lor.
+- Golurile sunt păstrate în salvare odată cu contextul etapei (`lastMatchContext.story`), deci ecoul rămâne și după ce închizi jocul.
+- Marcajele și rândurile de gol apar în cascadă, ca o reluare scurtă; cu „mișcare redusă" pornit, animația dispare.
+- Simularea nu înregistrează decât goluri — nu inventăm șuturi, posesie sau xG. Ecoul arată exact ce știe motorul.
