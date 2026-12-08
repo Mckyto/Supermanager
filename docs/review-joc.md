@@ -146,3 +146,10 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 - Indicațiile de bancă rămân la vedere în modul focus, fiind acțiuni de joc, nu text de citit.
 - Terenul pornește și implicit mai sus: de la 330 la 360 de pixeli minim, cu 55% din înălțime pe desktop. Cartonașele TV din interiorul terenului sunt mai înguste, ca să acopere mai puțin din joc.
 - Motorul, comentariul, reluările și tactica nu se schimbă; comutatorul afectează doar ce se vede.
+
+## Actualizare v10.55.289
+
+- „Contextul meciului" nu mai înșiră șapte carduri de text pe dashboard. Rămâne un singur rând — „🔍 Detalii premeci" — iar cardurile se deschid la cerere. Nimic nu se pierde: aceleași șapte secțiuni, aceleași cifre, doar la un clic distanță.
+- Detaliile deschise au textul limitat la patru rânduri pe card, ca să rămână comparabile dintr-o privire.
+- Cardul meciului următor primește o umbră mai pronunțată, ca ierarhia ecranului să pornească de la meci, nu de la rapoarte.
+- Fără acordeoane: comutator, ca peste tot în joc.
