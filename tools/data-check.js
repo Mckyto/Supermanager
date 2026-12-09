@@ -254,22 +254,22 @@ check(
 check('nu mai există bucla de 36 de substeps (spirala de lag)', !html.includes('Math.min(36,Math.ceil(s/.008))'));
 check(
   'randarea 3D are guvernator de calitate (pixel ratio adaptiv)',
-  html.includes('Q.__qTier') && html.includes('Q.setPixelRatio(_sm3DPixelRatio(_nx,window.devicePixelRatio,_lite))')
+  html.includes('Q.__qTier') && html.includes('Q.setPixelRatio(_sm3DPixelRatio(_nx,window.devicePixelRatio,_lite&&!_up))')
 );
 check('randarea se oprește când tabul e ascuns', html.includes('document.hidden){ln._s=0;ln._c=0;_fastSamples=0;return}'));
 check('publicul se animă mai rar pe treptele slabe de calitate', html.includes('Q.__qTier>=2?300:160'));
 check(
-  '3D Lite: buton vizibil lângă 2D/3D/Radio și preferință persistată',
-  html.includes('🪶 3D Lite') && html.includes('sm2627_3d_lite_v1') && html.includes('lite:_smLite')
+  '3D unic: un singur buton 3D lângă 2D/Radio, preferința veche migrată',
+  !html.includes('🪶 3D Lite') && html.includes('sm2627_3d_lite_v1') && html.includes('children:"🎥 3D"')
 );
 check(
-  '3D Lite: fără bloom și umbre, public înjumătățit',
+  '3D unic: fără bloom și umbre la bază, public înjumătățit',
   html.includes('if(!_lite&&!_SM_SLOW') && html.includes('Q.shadowMap.enabled=!_lite') &&
     html.includes('x.filter((_,_i)=>_i%2===0)')
 );
 check(
-  '3D Lite: sonda FPS pornește Lite automat la începutul meciului',
-  html.includes('_probeW>=2&&_avg>30') && html.includes('onLiteAuto')
+  '3D unic: urcare la umbre doar după FPS bun susținut (3 ferestre rapide)',
+  html.includes('_fastW>=3') && html.includes('_allowUp=_pref!==true')
 );
 
 
@@ -498,10 +498,10 @@ check('3D: blob-ul de contact apare doar când umbrele reale sunt oprite',
   html.includes('_t.groundShadow&&(_t.groundShadow.visible=!Q.shadowMap.enabled)'));
 check('3D: doar jucătorii aruncă umbră, nu tribunele (fără bandă neagră pe gazon)',
   html.includes('l.traverse(_ss=>{_ss.isMesh&&(_ss.castShadow=!1)})'));
-check('3D: umbrele se aprind doar când GPU-ul are rezervă (histerezis pe guvernator, niciodată în Lite)',
-  html.includes('const _shOn=_lite?false:Q.shadowMap.enabled?_avg<19.5:') && html.includes('_avg<14.5&&_nx===0') &&
+check('3D: umbrele se aprind doar după urcarea la calitate superioară (FPS bun susținut, niciodată la bază)',
+  html.includes('const _shOn=_up?_avg<19.5:false') && html.includes('if(!_up&&_allowUp&&_fastW>=3){_up=true;try{Q.shadowMap.enabled=true') &&
     html.includes('_smm.needsUpdate=!0'));
-check('3D: umbrele pornesc oprite pe dispozitivele slabe și în 3D Lite',
+check('3D: umbrele pornesc oprite pe dispozitivele slabe și în modul 3D unic',
   html.includes('Q.shadowMap.enabled=!_lite&&!(_SM_SLOW||(navigator.hardwareConcurrency||8)<6)'));
 check('3D: portarul nu mai referențiează o variabilă inexistentă la tacticalOffset',
   !html.includes('D=side==="home"?xe(D+(p.tacticalOffsetX') &&
@@ -707,6 +707,66 @@ check(
 check(
   'previzualizarea și rezolvarea alegerii sunt expuse pentru teste',
   html.includes('vnInsight:(a,e)=>_smVNChoiceInsight(a,e),resolveChoice:Rx,')
+);
+// 16. Suturi spectaculoase si realiste + un singur mod 3D (v10.55.292)
+// Marginea careului (16-22m): factor _edge pentru jucatori cu SHO>=75 /
+// mijlocasi si poarta de spatiu la 22-34m (doar cu >=3.5m liber, altfel
+// purtatorul continua driblingul spre careu, unde poarta nu se aplica).
+check(
+  'suturile de la marginea careului au factor _edge (16-22m)',
+  html.includes('const _edge=c>=16&&c<22')
+);
+check(
+  'suturile de la 22-34m cer spatiu real (3.5m), nu doar 2.35m',
+  html.includes('!(c>21.5&&c<34&&_<3.5)')
+);
+check(
+  'sutul de la marginea careului are comentariu distinct',
+  html.includes('trage de la marginea careului')
+);
+// Finesse: ramura proprie in _registerGoal, ca GOAL_FINESSE_CURVE sa se
+// declanseze pentru golurile din finesse, nu doar ca eticheta implicita.
+check(
+  'golurile din finesse au ramura proprie in _registerGoal',
+  html.includes('else if(s?.shotStyle==="FINESSE_CURL")P="GOAL_FINESSE_CURVE"')
+);
+// Foarfeca: tip nou de finalizare, rar, din centrari / mingi aeriene,
+// cu animatie BICYCLE si clasificare proprie in _registerGoal.
+check(
+  'foarfeca are scenariu propriu de gol',
+  html.includes('else if(H)P="GOAL_BICYCLE_KICK"')
+);
+check(
+  'contextul de sut marcheaza isBicycle',
+  html.includes('isBicycle:_byc')
+);
+check(
+  'animatia 3D stie de BICYCLE',
+  html.includes('else Ea==="BICYCLE"?YR(_t,ka):')
+);
+// Clasificarea golurilor cu capul / din voleu era moarta: isHeader si
+// isVolley nu erau niciodata setate in _pendingPlayContext.
+check(
+  'contextul de sut marcheaza isHeader si isVolley',
+  html.includes('isHeader:l') && html.includes('isVolley:!l&&!_byc')
+);
+// Un singur mod 3D: butonul "3D Lite" separat a disparut; setarile Lite
+// sunt baza modului 3D unic, cu urcare la umbre doar dupa FPS bun sustinut.
+check(
+  'modul 3D unic porneste cu setarile Lite ca baza',
+  html.includes('const _lite=true')
+);
+check(
+  'modul 3D unic urca la umbre doar dupa FPS bun sustinut',
+  html.includes('if(!_up&&_allowUp&&_fastW>=3){_up=true;try{Q.shadowMap.enabled=true')
+);
+check(
+  'butonul separat 3D Lite a disparut',
+  !html.includes('🪶 3D Lite') && !html.includes('"3d-lite"') && !html.includes('onLiteAuto')
+);
+check(
+  'ramane un singur buton 3D, langa 2D si Radio',
+  html.includes('children:"🎥 3D"') && html.includes('"📐 2D Tactic"') && html.includes('"📻 Radio Live"')
 );
 
 const ok = results.filter((r) => r.ok).length;
