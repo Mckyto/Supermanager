@@ -1,129 +1,59 @@
-/**
- * Fix 8: previzualizarea din conferința de presă trebuie să listeze TOATE
- * efectele pe care opțiunea le va aplica, cu aceleași valori ca rezultatul.
- * Pentru deznodăminte aleatoare, previzualizarea spune că e aleatoriu și
- * listează fiecare variantă posibilă. Testul pică dacă un efect aplicat
- * lipsește din previzualizare.
- */
-const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const { launch } = require('./dom-harness');
-
-const html = fs.readFileSync('public/index.html', 'utf8');
-const start = html.indexOf('function _smVNChoiceInsight(choice){');
-const end = html.indexOf('\nfunction nh(', start);
-assert(start >= 0 && end > start, 'previzualizarea efectelor există în bundle');
-const insight = new Function(`${html.slice(start, end)};return _smVNChoiceInsight;`)();
-
-// 1. Efectele de bază sunt listate cu valoare și semn.
-const base = insight({ effects: { boardConf: 3, fanSupport: -2, personalCash: 5000 } });
-assert.deepEqual(base.base, ['Conducere +3%', 'Suporteri -2%', 'Cont personal +5000 €']);
-assert.equal(base.variants.length, 0);
-assert.equal(base.random, false);
-
-// 2. Fiecare deznodământ aleatoriu e listat, cu efectele cumulate (bază + variantă).
-const random = insight({
-  effects: { boardConf: 2 },
-  outcomes: [
-    { title: 'A', effects: { squadMorale: 3, reputation: 1 } },
-    { title: 'B', effects: { fanSupport: -4, unknownImpact: 5 } }, // cheie necunoscută: nu se aplică, deci nu se anunță
-  ],
-});
-assert.equal(random.random, true);
-assert.equal(random.variants.length, 2);
-assert.deepEqual(random.variants.map((v) => v.title), ['A', 'B']);
-assert.deepEqual(random.variants[0].items, ['Conducere +2%', 'Moral lot +3', 'Reputație manager +1']);
-assert.deepEqual(random.variants[1].items, ['Conducere +2%', 'Suporteri -4%'], 'doar efectele pe care motorul le aplică ajung în previzualizare');
-assert.equal(insight({ effects: { boardConf: 0 } }), null, 'efectele nule nu fabrică o previzualizare');
-
-// 3. Mutațiile de jucător și rivalitatea antrenorului sunt anunțate.
-const stance = insight({
-  outcomes: [{ title: 'C', effects: { matchBonus: 0.5 }, playerMutation: { ovrPermanentDelta: 2 }, pressStance: 'offensive_promise' }],
-});
-assert.deepEqual(stance.variants[0].items, ['Impuls meciul următor +0.5', 'OVR permanent +2', 'Rivalitate antrenor -12']);
-
-// 4. End-to-end: ce se aplică în carieră apare și în previzualizarea aleasă.
-const KEY = 'sm2627_career_slot_1';
-const read = (app) => JSON.parse(app.window.localStorage.getItem(KEY));
-const flat = (el) => (el.textContent || '').replace(/\s+/g, ' ').trim();
-const snapshot = (career) => ({
-  boardConfidence: career.boardConfidence,
-  lockerCohesion: career.lockerCohesion,
-  fanSupport: career.fanSupport,
-  stress: career.manager.stress,
-  reputation: career.manager.reputation,
-  charisma: career.manager.charisma,
-  tactical: career.manager.tactical,
-  nextMatchBonus: career.manager.nextMatchBonus,
-  morale: career.clubs.find((c) => c.id === career.userClubId).players.reduce((sum, p) => sum + (p.morale || 0), 0),
-  rivalries: JSON.stringify(career.coachRivalries || {}),
-});
-const labels = {
-  boardConfidence: ['Conducere', /Conducere/],
-  lockerCohesion: ['Vestiar', /Vestiar/],
-  fanSupport: ['Suporteri', /Suporteri/],
-  stress: ['Stres', /Stres/],
-  reputation: ['Reputație', /Reputație/],
-  charisma: ['Carismă', /Carismă/],
-  tactical: ['Tactică', /Tactică/],
-  nextMatchBonus: ['Impuls meciul următor', /Impuls meciul următor/],
-  morale: ['Moral lot', /Moral lot/],
-  rivalries: ['Rivalitate antrenor', /Rivalitate antrenor/],
-};
-
-(async () => {
-  let app = await launch();
-  try {
-    assert(app.click(/Semnează Contractul/));
-    await app.sleep(700);
-    const career = read(app);
-    career.currentRound = 3;
-    career.pressDoneRound = 0;
-    career.pendingPressConference = null;
-    const round = career.calendar.find((r) => r.roundNumber === 2);
-    const fixture = round.fixtures.find((f) => f.homeId === career.userClubId || f.awayId === career.userClubId);
-    fixture.played = true;
-    fixture.homeGoals = 1;
-    fixture.awayGoals = 2;
-    app.close();
-    app = await launch({ seed: { [KEY]: JSON.stringify(career) } });
-    await app.sleep(500);
-    assert(app.click(/Conferință Presă/));
-    await app.sleep(200);
-    for (let i = 0; i < 25 && !app.document.querySelector('[data-sm-vn-choices]'); i++) {
-      const next = [...app.document.querySelectorAll('button')].find((b) => /Afișează tot|Continuă dialogul/.test(b.textContent));
-      if (!next) break;
-      next.click();
-      await app.sleep(80);
-    }
-    const choices = [...app.document.querySelectorAll('[data-sm-vn-choice]:not([disabled])')];
-    assert(choices.length >= 2, 'conferința are opțiuni de ales');
-    assert(choices.some((c) => /Deznodământ aleatoriu/.test(flat(c))), 'previzualizarea anunță când rezultatul e aleatoriu');
-
-    const before = snapshot(read(app));
-    const chosen = choices[choices.length - 1];
-    const preview = flat(chosen);
-    chosen.click();
-    await app.sleep(800);
-    const after = snapshot(read(app));
-
-    let applied = 0;
-    for (const [key, [, pattern]] of Object.entries(labels)) {
-      if (before[key] === after[key]) continue;
-      applied += 1;
-      assert.match(preview, pattern, `efectul aplicat „${labels[key][0]}" trebuie anunțat în previzualizare`);
-      if (before[key] === 0 && typeof after[key] === 'number') {
-        assert(preview.includes(String(after[key])), `valoarea aplicată ${key}=${after[key]} apare în previzualizare`);
-      }
-    }
-    assert(applied > 0, 'alegerea aplică cel puțin un efect');
-
-    const summary = app.document.querySelector('[data-sm-vn-resolution-summary]');
-    assert(summary, 'rezultatul afișează bilanțul consecințelor');
-    assert.match(flat(summary), /Tactică manager|Impuls|Rivalitate|Conducere|Suporteri|Vestiar|Moral/);
-    assert.deepEqual(app.errors, []);
-    console.log('  ✓ previzualizarea conferinței listează toate efectele aplicate, cu variantele aleatoare');
-  } finally {
-    app.close();
-  }
-})().then(() => process.exit(0), (e) => { console.error(e); process.exit(1); });
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const html=fs.readFileSync('public/index.html','utf8');
+// Extrage _smVNChoiceInsight (previzualizarea) și Rx (rezolvarea alegerii) din bundle.
+const insightStart=html.indexOf('function _smVNChoiceInsight('),insightEnd=html.indexOf('function nh(',insightStart);
+assert(insightStart>=0&&insightEnd>insightStart);
+const rxStart=html.indexOf('function Rx(a,e){'),rxEnd=html.indexOf('const mo=[',rxStart);
+assert(rxStart>=0&&rxEnd>rxStart);
+const {insight,resolve}=new Function(html.slice(rxStart,rxEnd)+';'+html.slice(insightStart,insightEnd)+';return {insight:_smVNChoiceInsight,resolve:Rx}')();
+// Etichetele românești pe care previzualizarea trebuie să le folosească.
+const effectLabels={boardConf:'Conducere',lockerCohesion:'Vestiar',fanSupport:'Suporteri',stress:'Stres',energy:'Energie',reputation:'Reputație',charisma:'Carismă',tactical:'Tactică',tacticalBoost:'Tactică',personalCash:'Cont personal',clubBudget:'Buget club',budget:'Buget club',squadMorale:'Moral lot',squadFitness:'Condiție lot',matchBonus:'Meciul următor',u21Morale:'Moral U21'};
+const mutLabels={moraleDelta:'Moral',ovrDelta:'OVR',ovrPermanentDelta:'OVR permanent',shoDelta:'Finalizare',pasDelta:'Pase',driDelta:'Dribling',defDelta:'Apărare',pacDelta:'Viteză',phyDelta:'Fizic',fitnessDelta:'Condiție',aggressionDelta:'Agresivitate',energyDelta:'Energie',injureWeeks:'Accidentare',suspendMatches:'Suspendare',moveToBench:'Pe bancă',restThisMatch:'Odihnă în meci',makePenaltyTaker:'Executant penalty'};
+// 1. Cazul din raportul de playtest: lauda portarului arată un efect, dar rezultatul adaugă altele.
+const gkChoice={label:'Laudă-l public pe portar',pressStance:'protect_squad',effects:{lockerCohesion:4},outcomes:[
+ {weight:70,statBias:'charisma',tone:'positive',title:'REFLEXE DE ZID',text:'Portarul intră în meci cu siguranță maximă!',effects:{squadMorale:4,matchBonus:.9},playerMutation:{moraleDelta:14,ovrDelta:4},playerNote:'+4 OVR Portar'},
+ {weight:30,statBias:'risk',tone:'mixed',title:'ATACANȚII ADVERȘI ÎL PROVOACĂ',text:'Declarația i-a ambiționat și pe trăgătorii adverși.',effects:{matchBonus:.4},playerMutation:{moraleDelta:5,ovrDelta:1}}]};
+const gk=insight(gkChoice,'Târnovanu');
+assert(gk&&gk.random===true);
+assert(gk.base.some(t=>/Vestiar \+4/.test(t)),'efectul de bază lipsește din previzualizare');
+assert(gk.possible.some(t=>/Meciul următor \+0\.4…\+0\.9/.test(t)),'intervalul bonusului de meci lipsește din previzualizare');
+assert(gk.possible.some(t=>/Moral lot \+4/.test(t)),'efectul de moral al deznodământului lipsește din previzualizare');
+assert(gk.possible.some(t=>/Târnovanu: OVR \+1…\+4/.test(t)),'intervalul OVR al jucătorului lipsește din previzualizare');
+assert(gk.possible.some(t=>/Târnovanu: Moral \+5…\+14/.test(t)),'intervalul de moral al jucătorului lipsește din previzualizare');
+// Fiecare deznodământ posibil, rezolvat pe rând, trebuie să aibă toate efectele în previzualizare.
+const career={manager:{charisma:55,tactical:60},lockerCohesion:65},realRandom=Math.random;
+try{
+ for(let step=0;step<200;step++){Math.random=()=>step/200;const out=resolve(gkChoice,career);
+  const preview=[...gk.base,...gk.possible].join(' • ');
+  for(const key of Object.keys(out.mergedEffects))assert(preview.includes(effectLabels[key]),`efectul aplicat ${key} lipsește din previzualizare`);
+  if(out.playerMutation)for(const key of Object.keys(out.playerMutation))if(key!=='note')assert(preview.includes(mutLabels[key]),`mutația aplicată ${key} lipsește din previzualizare`);}
+}finally{Math.random=realRandom}
+// 2. Opțiune deterministă, fără deznodăminte: previzualizarea arată efectele și nu pretinde aleatoriu.
+const det=insight({label:'Discurs rece',effects:{boardConf:3,fanSupport:-2}});
+assert(det&&det.random===false&&det.possible.length===0);
+assert.deepEqual(det.base,['Conducere +3','Suporteri -2']);
+assert.equal(insight({label:'Fără efecte'}),null);
+assert.equal(insight(null),null);
+// 3. Toate subiectele reale de conferință din joc: niciun efect aplicat nu lipsește din previzualizare.
+const moStart=html.indexOf('const mo=[');assert(moStart>=0);
+let i=moStart+'const mo='.length,depth=0,str=null,esc=false;
+for(;i<html.length;i++){const c=html[i];if(str){if(esc)esc=false;else if(c==='\\')esc=true;else if(c===str)str=null;continue}if(c==="'"||c==='"'||c==='`'){str=c;continue}if(c==='['||c==='{')depth++;else if(c===']'||c==='}'){depth--;if(depth===0){i++;break}}}
+const topics=new Function(html.slice(moStart,i)+';return mo')();
+assert(topics.length>0);
+let options=0,outcomes=0;
+for(const topic of topics)for(const option of topic.options||[]){options++;
+ const info=insight(option,'Jucător Test');
+ assert(info,`${topic.id}: opțiunea fără previzualizare`);
+ const preview=[...info.base,...(info.possible||[])].join(' • ');
+ assert.equal(info.random,Array.isArray(option.outcomes)&&option.outcomes.length>0);
+ for(const outcome of option.outcomes||[]){outcomes++;
+  for(const key of Object.keys(outcome.effects||{})){assert(effectLabels[key],`${topic.id}: efect fără etichetă în previzualizare: ${key}`);assert(preview.includes(effectLabels[key]),`${topic.id}: efectul ${key} lipsește din previzualizare`)}
+  for(const key of Object.keys(outcome.playerMutation||{})){assert(mutLabels[key],`${topic.id}: mutație fără etichetă în previzualizare: ${key}`);assert(preview.includes(mutLabels[key]),`${topic.id}: mutația ${key} lipsește din previzualizare`)}}
+ if(option.playerMutation)for(const key of Object.keys(option.playerMutation)){assert(mutLabels[key],`${topic.id}: mutație de opțiune fără etichetă: ${key}`);if((option.outcomes||[]).some(o=>!o.playerMutation))assert(preview.includes(mutLabels[key]),`${topic.id}: mutația de opțiune ${key} lipsește din previzualizare`)}
+ // Rezolvarea reală (cu aleatoriu scanat) nu poate produce un efect absent din previzualizare.
+ const seen=new Set();
+ try{for(let step=0;step<200;step++){Math.random=()=>step/200;const out=resolve(option,career);if(seen.has(out.outcomeTitle))continue;seen.add(out.outcomeTitle);
+  for(const key of Object.keys(out.mergedEffects))assert(preview.includes(effectLabels[key]),`${topic.id}: efectul rezolvat ${key} lipsește din previzualizare`);
+  if(out.playerMutation)for(const key of Object.keys(out.playerMutation))if(key!=='note')assert(preview.includes(mutLabels[key]),`${topic.id}: mutația rezolvată ${key} lipsește din previzualizare`);}}finally{Math.random=realRandom}
+ assert.equal(seen.size,(option.outcomes||[]).length,`${topic.id}: nu toate deznodămintele sunt accesibile`);}
+console.log(`  ✓ previzualizarea conferinței listează toate efectele posibile (${topics.length} subiecte, ${options} opțiuni, ${outcomes} deznodăminte)`);
