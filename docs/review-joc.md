@@ -161,3 +161,8 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 - Golurile sunt păstrate în salvare odată cu contextul etapei (`lastMatchContext.story`), deci ecoul rămâne și după ce închizi jocul.
 - Marcajele și rândurile de gol apar în cascadă, ca o reluare scurtă; cu „mișcare redusă" pornit, animația dispare.
 - Simularea nu înregistrează decât goluri — nu inventăm șuturi, posesie sau xG. Ecoul arată exact ce știe motorul.
+
+## Actualizare v10.55.291
+
+- Rezultatul unui meci live se înregistrează acum la fluierul final, nu abia la apăsarea „Continuă în Carieră”: hubul (bilanț, golgheter, puncte) se actualizează imediat, iar butonul Continuă doar închide ecranul de final. Aplicarea se face o singură dată, și pentru meciurile de cupă/Europa/națională.
+- Previzualizarea unei opțiuni din conferința de presă (și din celelalte scene cu alegeri) listează acum toate efectele posibile ale deznodămintelor, cu intervale min–max, și mutațiile de jucător cu numele celui vizat; efectele sigure rămân separat, ca „Efect de bază”.

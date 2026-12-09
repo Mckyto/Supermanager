@@ -628,6 +628,48 @@ check('header: bara de butoane se împachetează în loc să iasă din ecran',
 const htmlBytes = Buffer.byteLength(html, 'utf8');
 check('bundle-ul rămâne sub 7,5 MB', htmlBytes < 7.5 * 1024 * 1024, `${(htmlBytes / 1048576).toFixed(2)} MB`);
 
+// 15. Hubul după meci și previzualizarea conferinței (punctele 5–6 din playtest)
+// Rezultatul meciului era comis abia la apăsarea „Continuă în Carieră",
+// deci hubul din spatele ecranului de final arăta bilanț și golgheter
+// învechite. Acum rezultatul se comite o singură dată, la fluierul final
+// (onMatchResult), iar Continuă doar închide ecranul de meci.
+check(
+  'meciul live primește callback de rezultat separat de închidere',
+  html.includes('onMatchComplete:S,onMatchResult:_smOnMatchResult}){')
+);
+check(
+  'rezultatul se comite la FULLTIME, o singură dată',
+  html.includes('if(se?.phase==="FULLTIME"&&!_smResultCommitted.current&&_smOnMatchResult){_smResultCommitted.current=!0;_smOnMatchResult(_smBuildResult())}')
+);
+check(
+  'Continuă în Carieră doar închide meciul de campionat (nu mai aplică rezultatul)',
+  html.includes('onMatchComplete:()=>{V(null)}}')
+);
+check(
+  'Continuă în Carieră doar închide meciul special (cupǎ/Europa/națională)',
+  html.includes('onMatchComplete:()=>{g(null)}}')
+);
+check(
+  'rezultatul de campionat se aplică prin onMatchResult',
+  html.includes('onMatchResult:({homeGoals:N,awayGoals:L,userPlayersReport:J,opponentPlayersReport:_opponentReport,usedScenarios:H,stats:me,possession:fe,zones:Ee,flanks:Fe,goalLedger:_goalLedger})=>{ot(N,L,J,H||[]')
+);
+// Previzualizarea unei opțiuni arăta doar efectele de bază; deznodământul
+// aleatoriu adăuga efecte și mutații de jucător neanunțate. Acum
+// previzualizarea listează toate efectele posibile din deznodăminte,
+// cu intervale min–max, iar mutațiile arată jucătorul vizat.
+check(
+  'previzualizarea primește numele jucătorului vizat de mutații',
+  html.includes('function _smVNChoiceInsight(choice,playerName){')
+);
+check(
+  'previzualizarea listează efectele posibile ale deznodământului variabil',
+  html.includes('Deznodământ variabil (posibil): ')
+);
+check(
+  'previzualizarea și rezolvarea alegerii sunt expuse pentru teste',
+  html.includes('vnInsight:(a,e)=>_smVNChoiceInsight(a,e),resolveChoice:Rx,')
+);
+
 const ok = results.filter((r) => r.ok).length;
 console.log(`${ok}/${results.length} verificări de date OK`);
 process.exit(ok === results.length ? 0 : 1);
