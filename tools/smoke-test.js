@@ -286,7 +286,10 @@ async function scenarioClubCoaches() {
   await app.sleep(800);
   const league = app.document.querySelector('[data-sm-standings="league"]');
   const rows = league ? [...league.querySelectorAll('tbody tr')] : [];
-  const hasCoachTitle = !!league && !!league.querySelector('[title="Antrenor: Laurențiu Reghecampf"]');
+  const coachTitles = league ? [...league.querySelectorAll('tbody tr span[title^="Antrenor: "]')].map(el => el.getAttribute('title')) : [];
+  // Clubul utilizatorului (FCSB aici) arată numele antrenorului-jucător, nu numele real din catalog.
+  const hasCoachTitle = !!league && !!league.querySelector('[title="Antrenor: Mister"]') &&
+    coachTitles.length >= 8 && coachTitles.filter(title => title !== 'Antrenor: Mister').length >= 7;
   check('clasamentul oficial are echipe fără fotografii de antrenor',
     rows.length >= 8 && !league.querySelector('img[alt^="Antrenor "]'));
   check('numele cluburilor, stemele și punctele rămân vizibile',
@@ -711,10 +714,22 @@ async function scenarioMatch() {
   const DECIZII = /Corecții Tactice pe Tablă|Dialog 1-la-1|Analiza Secundului|Pericol de Eliminare|Ultimele 15 Minute|Gestionare Efort|Protejarea Avantajului/;
   let decizieInMeci = null;
   let halftimeText = null;
-  for (let i = 0; i < 20 && !halftimeText; i += 1) {
-    await app.sleep(1000);
+  // Așteptăm după timp real, nu după numărul de încercări: rulerele lente pot întârzia prima repriză.
+  // Citim tot documentul doar din când în când, ca buclele să nu încetinească meciul.
+  const halfDeadline = Date.now() + 90000;
+  let halfTicks = 0;
+  while (!halftimeText && Date.now() < halfDeadline) {
+    await app.sleep(250);
+    if (engine && engine.phase === 'HALFTIME') { halftimeText = app.text(); break; }
+    if (halfTicks % 4 === 0) {
+      const t = app.text();
+      if (!decizieInMeci && DECIZII.test(t)) decizieInMeci = (t.match(DECIZII) || [])[0];
+      if (/Vestiar la Pauză/.test(t)) halftimeText = t;
+    }
+    halfTicks += 1;
+  }
+  if (!halftimeText) {
     const t = app.text();
-    if (!decizieInMeci && DECIZII.test(t)) decizieInMeci = (t.match(DECIZII) || [])[0];
     if (/Vestiar la Pauză/.test(t)) halftimeText = t;
   }
   check('pauza de la 45\' apare', !!halftimeText);
