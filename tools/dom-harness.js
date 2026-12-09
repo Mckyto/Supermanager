@@ -221,6 +221,16 @@ async function launch({ bootTimeout = 20000, seed = null } = {}) {
     await sleep(100);
   }
 
+  // Așteaptă ca interfața să fie randată, nu doar montată: testele dau click pe
+  // butoane imediat după launch(), iar #root poate avea copii (schelet/încărcare)
+  // înainte să apară butonul de start — de aici picările intermitente în jsdom
+  // (ex. academy-style-test, transfer-clause-settlement-test). Mărginit de
+  // bootTimeout; dacă nu apare niciun buton, launch() întoarce oricum controlul.
+  const buttonDeadline = Date.now() + bootTimeout;
+  while (Date.now() < buttonDeadline && buttons().length === 0 && errors.length === 0) {
+    await sleep(50);
+  }
+
   // Așteaptă un selector în DOM (runnerii lenți pot întârzia randarea).
   const waitForSelector = async (selector, timeout = 8000) => {
     const limit = Date.now() + timeout;
