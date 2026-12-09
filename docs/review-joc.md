@@ -40,6 +40,11 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 
 - Nivelul este unic și adaptiv. Performanța este măsurată prin punctele obținute în grupe succesive de cinci meciuri de campionat; participarea este aproximată prin numărul meciurilor conduse live, nu prin timpul petrecut în joc sau numărul de clickuri.
 - La cel puțin 10 puncte, bonusul adversarului crește cu 0,10, respectiv cu 0,15 pentru minimum trei meciuri live; plafonul este 2,80 față de baza 1,40. Bonusul nu scade. Efectul se aplică în meciurile jucate și simulate, inclusiv competiții speciale, dar numai campionatul contribuie la evaluare.
+- Bonusul adaptiv scade acum și el: la cel mult 4 puncte în 5 meciuri, scade cu 0,10 (2 pași), până la baza 1,40 — ca o serie slabă să nu te blocheze cu adversari tot mai tari.
+- Pregătirea din hub (conferință, decizii, analist) folosește acum următorul meci care se joacă efectiv: în etapa 1 vorbește despre Supercupa cu CFR, nu despre Csíkszereda. Posesia pornește de la 30–30 tick-uri (nu 1–1, care dădea 99%–1% în minutul 1), iar pasele scurte sunt permise și sub presiune ușoară (prag 1,6 în loc de 2,4).
+- În clasament, tooltipul „Antrenor” arată acum numele managerului ales de jucător (ex. „Mister”) pentru clubul lui, nu antrenorul real din hartă (ex. Reghecampf); celelalte cluburi arată în continuare numele real.
+- Rezultatul unui meci live se înregistrează acum la fluierul final, nu abia la apăsarea „Continuă în Carieră”: hubul (bilanț, golgheter, puncte) se actualizează imediat, iar butonul Continuă doar închide ecranul de final. Aplicarea se face o singură dată, și pentru meciurile de cupă/Europa/națională.
+- Previzualizarea unei opțiuni din conferința de presă (și din celelalte scene cu alegeri) listează acum toate efectele posibile ale deznodămintelor, cu intervale min–max, și mutațiile de jucător cu numele celui vizat; efectele sigure rămân separat, ca „Efect de bază”.
 - Salvările vechi pornesc adaptarea de la bază și își păstrează parametrii economici anteriori, pentru a evita schimbări ale bugetelor și obligațiilor.
 
 ## Actualizare v10.55.268
@@ -161,3 +166,12 @@ Testele dedicate verifică dispariția elementelor redundante și accesul rămas
 - Golurile sunt păstrate în salvare odată cu contextul etapei (`lastMatchContext.story`), deci ecoul rămâne și după ce închizi jocul.
 - Marcajele și rândurile de gol apar în cascadă, ca o reluare scurtă; cu „mișcare redusă" pornit, animația dispare.
 - Simularea nu înregistrează decât goluri — nu inventăm șuturi, posesie sau xG. Ecoul arată exact ce știe motorul.
+
+## Actualizare v10.55.291
+
+- Meciul live are acum „🪶 3D Lite", lângă 2D / 3D Live / Radio. În Lite: fără bloom, fără umbre, fără mediu PMREM și fără urme de ghete; pixel ratio maxim 1; ceață puțin mai densă; publicul e înjumătățit (~800 din ~1.600) și se animă la 600 ms în loc de 160–300 ms. Comutarea reface scena 3D (remount), motorul meciului nu se atinge.
+- Lite pornește automat pe device slab: DPR ≥ 2,5 sau ≤ 4 nuclee (ca înainte), sau memorie ≤ 4 GB, sau GPU integrat/software (Intel, Mali, Adreno, PowerVR, SwiftShader/llvmpipe). Alegerea se păstrează în `localStorage` (`sm2627_3d_lite_v1`) și bate detectia; salvările de carieră nu se schimbă. Vederea implicită rămâne 2D (era deja).
+- Sondă FPS la pornirea meciului: după a doua fereastră de 24 de cadre, dacă media trece de 30 ms/cadru și utilizatorul nu a ales explicit, Lite se activează singur și scena se reface. Prima fereastră e ignorată (compilarea shaderelor la pornire).
+- Umbrele în modul complet: harta scade de la 2048 la 1024 px, iar `shadowMap.autoUpdate` e oprit — harta se reface doar în fazele cu mișcare (LIVE, faze fixe, sărbătoare gol, penalty-uri), nu la pauză sau la final. În Lite umbrele rămân oprite.
+- Viteza 8x e acum reală și la FPS mic: plafonul de timp simulat pe cadru crește de la 0,128s la 0,5s (`_SM_SIM_MAX_PER_FRAME`), cu subtick-uri tot de max 0,008s. La 60 fps 8x înseamnă ~7,6 minute de joc pe secundă reală (~12s un meci), iar la 20 fps tot ~7,6 (înainte ~2,4). La 1x nu se schimbă nimic (~95s un meci). Plafonul de 0,5s rămâne ca anti-spirală: la FPS foarte mic motorul nu încearcă să recupereze tot timpul pierdut.
+- Teste noi: `tools/3d-lite-test.js` (detecție, preferință persistată, buget de simulare și ritmul ceasului la 60/20/10 fps, umbre pe faze, cablarea în UI); `tools/3d-performance-test.js` și `tools/data-check.js` actualizate la noul comportament (184/184 verificări de date). Verificarea vizuală în browser real (cum arată Lite, cât de fluid e pe device slab) rămâne de făcut.

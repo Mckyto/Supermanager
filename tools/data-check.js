@@ -246,16 +246,33 @@ check(
 
 // 18. Fluidență: simulare cu pas fix + calitate adaptivă în 3D
 check(
-  'simularea are pas fix de 8 ms și plafon de timp simulat pe cadru',
-  html.includes('const _sSim=Math.min(this.phase==="GOAL_CELEBRATION"&&this._replay?n:s,.128),f=Math.max(1,Math.ceil(_sSim/.008)),m=_sSim/f;')
+  'simularea are pas fix de 8 ms și plafon de timp simulat pe cadru (0.5s, ca 8x să fie real și la FPS mic)',
+  html.includes('const _sSim=this.phase==="GOAL_CELEBRATION"&&this._replay?n:_smSimBudget(n,t),f=_smSimSubticks(_sSim),m=_sSim/f;') &&
+    html.includes('const _SM_SIM_MAX_PER_FRAME=.5;') &&
+    html.includes('function _smSimBudget(n,t){return Math.min(Math.max(0,n)*(t||1),_SM_SIM_MAX_PER_FRAME)}')
 );
 check('nu mai există bucla de 36 de substeps (spirala de lag)', !html.includes('Math.min(36,Math.ceil(s/.008))'));
 check(
   'randarea 3D are guvernator de calitate (pixel ratio adaptiv)',
-  html.includes('Q.__qTier') && html.includes('Q.setPixelRatio(_sm3DPixelRatio(_nx,window.devicePixelRatio))')
+  html.includes('Q.__qTier') && html.includes('Q.setPixelRatio(_sm3DPixelRatio(_nx,window.devicePixelRatio,_lite))')
 );
 check('randarea se oprește când tabul e ascuns', html.includes('document.hidden){ln._s=0;ln._c=0;_fastSamples=0;return}'));
 check('publicul se animă mai rar pe treptele slabe de calitate', html.includes('Q.__qTier>=2?300:160'));
+check(
+  '3D Lite: buton vizibil lângă 2D/3D/Radio și preferință persistată',
+  html.includes('🪶 3D Lite') && html.includes('sm2627_3d_lite_v1') && html.includes('lite:_smLite')
+);
+check(
+  '3D Lite: fără bloom și umbre, public înjumătățit',
+  html.includes('if(!_lite&&!_SM_SLOW') && html.includes('Q.shadowMap.enabled=!_lite') &&
+    html.includes('x.filter((_,_i)=>_i%2===0)')
+);
+check(
+  '3D Lite: sonda FPS pornește Lite automat la începutul meciului',
+  html.includes('_probeW>=2&&_avg>30') && html.includes('onLiteAuto')
+);
+
+
 
 // 19. Texturi de jucător adaptate dispozitivului
 check(
@@ -467,9 +484,10 @@ check('mișcarea redusă e respectată', html.includes('prefers-reduced-motion:r
 // --- 3D: umbre reale (v10.49) -------------------------------------------
 check('3D: harta de umbre folosește PCFShadowMap (soft a fost scos din three)',
   html.includes('Q.shadowMap.type=1') && !html.includes('shadowMap.type=2'));
-check('3D: lumina principală proiectează umbră pe gazon',
-  html.includes('oe.castShadow=!0') && html.includes('oe.shadow.mapSize.set(2048,2048)') &&
-    html.includes('oe.shadow.normalBias=.022'));
+check('3D: lumina principală proiectează umbră pe gazon (hartă 1024, nu 2048)',
+  html.includes('oe.castShadow=!0') && html.includes('oe.shadow.mapSize.set(1024,1024)') &&
+    html.includes('oe.shadow.normalBias=.022') && html.includes('Q.shadowMap.autoUpdate=!1') &&
+    html.includes('Q.shadowMap.needsUpdate=_smShadowLive(ht.phase)'));
 check('3D: umbra luminii acoperă tot terenul (115×76)',
   html.includes('oe.shadow.camera.left=-78,oe.shadow.camera.right=78') &&
     html.includes('oe.shadow.camera.top=58,oe.shadow.camera.bottom=-58'));
@@ -480,11 +498,11 @@ check('3D: blob-ul de contact apare doar când umbrele reale sunt oprite',
   html.includes('_t.groundShadow&&(_t.groundShadow.visible=!Q.shadowMap.enabled)'));
 check('3D: doar jucătorii aruncă umbră, nu tribunele (fără bandă neagră pe gazon)',
   html.includes('l.traverse(_ss=>{_ss.isMesh&&(_ss.castShadow=!1)})'));
-check('3D: umbrele se aprind doar când GPU-ul are rezervă (histerezis pe guvernator)',
-  html.includes('const _shOn=Q.shadowMap.enabled?_avg<19.5:') && html.includes('_avg<14.5&&_nx===0') &&
+check('3D: umbrele se aprind doar când GPU-ul are rezervă (histerezis pe guvernator, niciodată în Lite)',
+  html.includes('const _shOn=_lite?false:Q.shadowMap.enabled?_avg<19.5:') && html.includes('_avg<14.5&&_nx===0') &&
     html.includes('_smm.needsUpdate=!0'));
-check('3D: umbrele pornesc oprite pe dispozitivele slabe (același _SM_SLOW)',
-  html.includes('Q.shadowMap.enabled=!(_SM_SLOW||(navigator.hardwareConcurrency||8)<6)'));
+check('3D: umbrele pornesc oprite pe dispozitivele slabe și în 3D Lite',
+  html.includes('Q.shadowMap.enabled=!_lite&&!(_SM_SLOW||(navigator.hardwareConcurrency||8)<6)'));
 check('3D: portarul nu mai referențiează o variabilă inexistentă la tacticalOffset',
   !html.includes('D=side==="home"?xe(D+(p.tacticalOffsetX') &&
     html.includes('D=p.side==="home"?xe(D+(p.tacticalOffsetX'));
@@ -579,8 +597,8 @@ check('bloom: bright-pass + blur separabil 5 taps, la sfert de rezoluție',
 check('bloom: compunerea reface exact ACES + sRGB, deci culorile nu se schimbă',
   html.includes('vec3 _smRRT(vec3 v)') && html.includes('c*=uExposure/0.6;') &&
     html.includes('pow(c,vec3(0.41666))*1.055-0.055'));
-check('bloom: se oprește pe dispozitivele slabe, cu randare directă ca plasă de siguranță',
-  html.includes('if(!_SM_SLOW&&!(typeof window!=="undefined"&&window.__SM_BLOOM===!1))') &&
+check('bloom: se oprește pe dispozitivele slabe și în 3D Lite, cu randare directă ca plasă de siguranță',
+  html.includes('if(!_lite&&!_SM_SLOW&&!(typeof window!=="undefined"&&window.__SM_BLOOM===!1))') &&
     html.includes('ae?.composer?(ae.lensPass?.uniforms?.uTime&&') &&
     html.includes('try{ae?.composer?.dispose?.()}catch{}'));
 
@@ -627,6 +645,69 @@ check('header: bara de butoane se împachetează în loc să iasă din ecran',
 
 const htmlBytes = Buffer.byteLength(html, 'utf8');
 check('bundle-ul rămâne sub 7,5 MB', htmlBytes < 7.5 * 1024 * 1024, `${(htmlBytes / 1048576).toFixed(2)} MB`);
+
+// 14. Pregătirea etapei 1 și statisticile de meci (raport de playtest FCSB)
+// Pregătirea (conferință, decizii, analist) trebuie să vorbească despre
+// următorul meci care se joacă efectiv — Supercupa cu CFR în etapa 1 — nu
+// despre meciul de campionat, cât timp există un meci programat.
+check(
+  'pregătirea folosește meciul programat (Supercupă/cupă/Europa), nu doar cel de campionat',
+  html.includes('const _pnd=_smPendingCalendarMatch(d);if(_pnd&&_pnd.fixture)return _pnd.fixture;const k=d.calendar.find')
+);
+// Posesia e numărată pe cadre și pornea de la 1–1, deci în minutul 1 arăta
+// 99%–1%. Pornirea neutră de la 30–30 ține procentul plauzibil la început.
+check(
+  'posesia pornește de la un eșantion neutru (30–30 tick-uri)',
+  html.includes('homePossTicks:30,awayPossTicks:30')
+);
+// Pasele scurte sub presiune ușoară erau blocate de pragul de 2,4 unități;
+// pragul coborât la 1,6 pentru pase scurte crește volumul de pase.
+check(
+  'pasele scurte sunt permise și sub presiune ușoară (prag 1,6, nu 2,4)',
+  html.includes('_>(t.passing==="short"?1.6:2.4)&&(e.pas||68)>=62')
+);
+
+// 15. Hubul după meci și previzualizarea conferinței (punctele 5–6 din playtest)
+// Rezultatul meciului era comis abia la apăsarea „Continuă în Carieră",
+// deci hubul din spatele ecranului de final arăta bilanț și golgheter
+// învechite. Acum rezultatul se comite o singură dată, la fluierul final
+// (onMatchResult), iar Continuă doar închide ecranul de meci.
+check(
+  'meciul live primește callback de rezultat separat de închidere',
+  html.includes('onMatchComplete:S,onMatchResult:_smOnMatchResult}){')
+);
+check(
+  'rezultatul se comite la FULLTIME, o singură dată',
+  html.includes('if(se?.phase==="FULLTIME"&&!_smResultCommitted.current&&_smOnMatchResult){_smResultCommitted.current=!0;_smOnMatchResult(_smBuildResult())}')
+);
+check(
+  'Continuă în Carieră doar închide meciul de campionat (nu mai aplică rezultatul)',
+  html.includes('onMatchComplete:()=>{V(null)}}')
+);
+check(
+  'Continuă în Carieră doar închide meciul special (cupǎ/Europa/națională)',
+  html.includes('onMatchComplete:()=>{g(null)}}')
+);
+check(
+  'rezultatul de campionat se aplică prin onMatchResult',
+  html.includes('onMatchResult:({homeGoals:N,awayGoals:L,userPlayersReport:J,opponentPlayersReport:_opponentReport,usedScenarios:H,stats:me,possession:fe,zones:Ee,flanks:Fe,goalLedger:_goalLedger})=>{ot(N,L,J,H||[]')
+);
+// Previzualizarea unei opțiuni arăta doar efectele de bază; deznodământul
+// aleatoriu adăuga efecte și mutații de jucător neanunțate. Acum
+// previzualizarea listează toate efectele posibile din deznodăminte,
+// cu intervale min–max, iar mutațiile arată jucătorul vizat.
+check(
+  'previzualizarea primește numele jucătorului vizat de mutații',
+  html.includes('function _smVNChoiceInsight(choice,playerName){')
+);
+check(
+  'previzualizarea listează efectele posibile ale deznodământului variabil',
+  html.includes('Deznodământ variabil (posibil): ')
+);
+check(
+  'previzualizarea și rezolvarea alegerii sunt expuse pentru teste',
+  html.includes('vnInsight:(a,e)=>_smVNChoiceInsight(a,e),resolveChoice:Rx,')
+);
 
 const ok = results.filter((r) => r.ok).length;
 console.log(`${ok}/${results.length} verificări de date OK`);
