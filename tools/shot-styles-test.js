@@ -31,6 +31,14 @@ for (const frag of [
   'const _byc=!ge&&O>=.9',
 ]) assert(html.includes(frag), 'lipseste: ' + frag);
 
+// Vremea meciului live se extrage cu Math.random la crearea motorului (~20% ploaie)
+// si intra in simulare prin `weather`. Ploaia schimba frecatia, vantul si consumul de
+// conditie, ceea ce rastoarna pragurile statistice de mai jos (la rularile cu ploaie:
+// 8/103 suturi la margine, 7,8%). Fixam varianta Senin folosita de baseline-ul v10.55.292,
+// ca cele 12 meciuri seedate sa fie identice la fiecare rulare, independent de lotul
+// extras la intrarea in meci.
+const WEATHER_BASELINE = { id: 'clear', label: '☀️ Senin • Gazon Impecabil', temp: 24, friction: 0.976, windX: 0, staminaDrain: 1.06 };
+
 function mulberry32(a) {
   return function () {
     a |= 0; a = (a + 0x6d2b79f5) | 0;
@@ -56,7 +64,7 @@ function mulberry32(a) {
       awayStarters: source.awayPlayers.map((p) => ({ ...p })),
       homeBench: source.homeBench.map((p) => ({ ...p })),
       awayBench: source.awayBench.map((p) => ({ ...p })),
-      weather: source.weather, homeFormation: source.homeFormation,
+      weather: { ...WEATHER_BASELINE }, homeFormation: source.homeFormation,
       awayFormation: source.awayFormation,
       homeTactics: { ...source.homeTactics }, awayTactics: { ...source.awayTactics },
     });
