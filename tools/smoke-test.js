@@ -40,6 +40,23 @@ function liveMinute() {
   return match ? Number(match[1]) : null;
 }
 
+/**
+ * Penalty-ul interactiv oprește motorul în așteptarea alegerii jucătorului
+ * (`setPiece.awaitingUser`): ceasul stă pe loc până când jucătorul alege
+ * colțul, iar meciul nu mai ajunge singur la fluierul final. Testele aleg
+ * varianta Auto din dialogul `data-sm-interactive-penalty`, ca meciul să
+ * curgă mai departe — fără ea, așteptarea se termină la deadline cu faza
+ * încă SET_PIECE.
+ */
+function resolvePenaltyDialog() {
+  const dlg = app.document.querySelector('[data-sm-interactive-penalty]');
+  if (!dlg) return false;
+  const auto = [...dlg.querySelectorAll('button')].find((b) => /Auto/i.test(b.textContent || ''));
+  if (!auto) return false;
+  auto.click();
+  return true;
+}
+
 async function scenarioBoot() {
   console.log('\n1. Boot');
   const { root, text, errors } = app;
@@ -455,6 +472,7 @@ async function scenarioMatch() {
   let laterMinute = startMinute;
   for (let i=0; i<12 && (laterMinute === null || laterMinute <= startMinute); i++) {
     await app.sleep(500);
+    resolvePenaltyDialog();
     laterMinute = liveMinute();
   }
   check(
@@ -720,6 +738,7 @@ async function scenarioMatch() {
   let halfTicks = 0;
   while (!halftimeText && Date.now() < halfDeadline) {
     await app.sleep(250);
+    resolvePenaltyDialog();
     if (engine && engine.phase === 'HALFTIME') { halftimeText = app.text(); break; }
     if (halfTicks % 4 === 0) {
       const t = app.text();
@@ -780,6 +799,7 @@ async function scenarioMatch() {
       const deadline = Date.now() + 150000;
       for (let i = 0; finalText === null && Date.now() < deadline; i += 1) {
         await app.sleep(300);
+        resolvePenaltyDialog();
         const phase = engine.phase;
         if (phase === 'FULLTIME' || app.document.querySelector('.sm-fulltime-card')) {
           finalText = app.text();
