@@ -52,8 +52,21 @@ const KEY = 'sm2627_career_slot_1';
     assert(app.click(/Apasă adversarul/)); await app.sleep(100);
     const advice=board.querySelector('[data-sm-sub-advice]'); assert(advice&&advice.textContent.includes(out.name));
     assert(team.includes(out),'recomandarea nu face schimbarea automat');
-    advice.querySelector('button').click(); await app.sleep(100);
-    assert(!team.includes(out)&&team.some(p=>p.id===reserve.id));
+    // Recomandarea afișată rămâne fixată până la aplicare: dacă alt jucător devine mai riscant
+    // între afișare și clic, se aplică exact perechea văzută, nu una recalculată.
+    const other=team.find(p=>p!==out&&p!==reserve&&!p.redCard&&p.pos!=='GK'&&!p.isU21);
+    assert(other,'există un al treilea jucător apt');
+    out.injuredInMatch=false; out.stamina=90; other.injuredInMatch=true;
+    assert(app.click(/Urcă în atac/)); await app.sleep(120);
+    const frozenBox=board.querySelector('[data-sm-sub-advice]');
+    assert(frozenBox&&frozenBox.textContent.includes(out.name),'recomandarea rămâne cea afișată: '+(frozenBox?frozenBox.textContent:'lipsă'));
+    assert(!frozenBox.textContent.includes(other.name),'nu se înlocuiește cu alt jucător');
+    frozenBox.querySelector('button').click(); await app.sleep(100);
+    assert(!team.includes(out)&&team.some(p=>p.id===reserve.id),'perechea exactă afișată: iese '+out.name+', intră '+reserve.name);
+    assert(team.includes(other),'celălalt jucător rămâne pe teren');
+    get(valid).click(); await app.sleep(100);
+    assert(app.click(/Apasă adversarul/)); await app.sleep(100);
+    assert.equal(valid.matchInstruction,'press','instrucțiunea revine la starea inițială a testului');
     assert.equal(engine.subsUsed.away,engine.maxSubs);
     assert(app.click(/Începe Repriza a Doua/)); await app.sleep(300);
     assert.equal(engine.half,2); assert.equal(valid.matchInstruction,'press'); assert(!app.document.querySelector('[data-sm-halftime-board]'));

@@ -10,7 +10,8 @@ const path = require('node:path');
 const { JSDOM, VirtualConsole } = require('jsdom');
 
 const HTML_FILE = path.join(__dirname, '..', 'public', 'index.html');
-const NOISE = /Not implemented|Could not parse CSS|Error: Not implemented/i;
+// jsdom nu poate crea un context WebGL (jocul are fallback 2D) — nu e o eroare de produs.
+const NOISE = /Not implemented|Could not parse CSS|Error: Not implemented|THREE\.WebGLRenderer: Error creating WebGL context/i;
 
 /** AudioParam / nod WebAudio „acceptă orice metodă, ține minte orice valoare". */
 function audioParam() {

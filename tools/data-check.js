@@ -254,7 +254,7 @@ check(
 check('nu mai există bucla de 36 de substeps (spirala de lag)', !html.includes('Math.min(36,Math.ceil(s/.008))'));
 check(
   'randarea 3D are guvernator de calitate (pixel ratio adaptiv)',
-  html.includes('Q.__qTier') && html.includes('Q.setPixelRatio(_sm3DPixelRatio(_nx,window.devicePixelRatio,_lite&&!_up))')
+  html.includes('Q.__qTier') && html.includes('_smQUp=1') && html.includes('Q.setPixelRatio(_sm3DPixelRatio(Q.__qTier||0,window.devicePixelRatio,_lite&&!_up))')
 );
 check('randarea se oprește când tabul e ascuns', html.includes('document.hidden){ln._s=0;ln._c=0;_fastSamples=0;return}'));
 check('publicul se animă mai rar pe treptele slabe de calitate', html.includes('Q.__qTier>=2?300:160'));
@@ -268,8 +268,8 @@ check(
     html.includes('x.filter((_,_i)=>_i%2===0)')
 );
 check(
-  '3D unic: urcare la umbre doar după FPS bun susținut (3 ferestre rapide)',
-  html.includes('_fastW>=3') && html.includes('_allowUp=_pref!==true')
+  '3D unic: urcare la umbre doar după FPS bun susținut (~5 s), apoi doar în faze moarte',
+  html.includes('_fastT>=5') && html.includes('_allowUp=_pref!==true')
 );
 
 
@@ -499,7 +499,7 @@ check('3D: blob-ul de contact apare doar când umbrele reale sunt oprite',
 check('3D: doar jucătorii aruncă umbră, nu tribunele (fără bandă neagră pe gazon)',
   html.includes('l.traverse(_ss=>{_ss.isMesh&&(_ss.castShadow=!1)})'));
 check('3D: umbrele se aprind doar după urcarea la calitate superioară (FPS bun susținut, niciodată la bază)',
-  html.includes('const _shOn=_up?_avg<19.5:false') && html.includes('if(!_up&&_allowUp&&_fastW>=3){_up=true;try{Q.shadowMap.enabled=true') &&
+  html.includes('_shWant=_up?_avg<19.5:false') && html.includes('if(!_up&&_allowUp&&_fastT>=5){_up=true;_smQUp=1,_shWant=true') &&
     html.includes('_smm.needsUpdate=!0'));
 check('3D: umbrele pornesc oprite pe dispozitivele slabe și în modul 3D unic',
   html.includes('Q.shadowMap.enabled=!_lite&&!(_SM_SLOW||(navigator.hardwareConcurrency||8)<6)'));
@@ -674,7 +674,7 @@ check(
 // (onMatchResult), iar Continuă doar închide ecranul de meci.
 check(
   'meciul live primește callback de rezultat separat de închidere',
-  html.includes('onMatchComplete:S,onMatchResult:_smOnMatchResult}){')
+  html.includes('onMatchComplete:S,onMatchResult:_smOnMatchResult,initialView}){')
 );
 check(
   'rezultatul se comite la FULLTIME, o singură dată',
@@ -758,7 +758,7 @@ check(
 );
 check(
   'modul 3D unic urca la umbre doar dupa FPS bun sustinut',
-  html.includes('if(!_up&&_allowUp&&_fastW>=3){_up=true;try{Q.shadowMap.enabled=true')
+  html.includes('if(!_up&&_allowUp&&_fastT>=5){_up=true;_smQUp=1,_shWant=true')
 );
 check(
   'butonul separat 3D Lite a disparut',
