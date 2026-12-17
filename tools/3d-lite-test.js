@@ -52,6 +52,6 @@ for(const frag of['sm2627_3d_lite_v1','Q.shadowMap.autoUpdate=!1','mapSize.set(1
 for(const gone of['🪶 3D Lite','🎥 3D Live','[_smLite,_smSetLite]=Xe.useState(()=>_sm3DLiteOn())','lite:_smLite','"3d-lite"','onLiteAuto','_probeW','_liteProbed','lite:liteProp','_smLite'])assert(!html.includes(gone),'ar fi trebuit sa dispara: '+gone);
 assert(!html.includes(',s,.128)'),'plafonul vechi .128 a disparut din motor');
 assert(!html.includes('mapSize.set(2048,2048)'),'harta de umbre 2048 a disparut');
-assert(html.includes('const[Le,te]=Xe.useState("2d")'),'2D ramane vederea implicita (deja era)');
+assert(html.includes('const[Le,te]=Xe.useState(initialView==="3d"?"3d":"2d")'),'2D ramane vederea implicita; 3D doar cand meciul e cerut explicit (initialView)');
 for(const btn of['"📐 2D Tactic"','"🎥 3D"','"📻 Radio Live"'])assert(html.includes(btn),'lipseste butonul de vedere: '+btn);
 console.log('  ✓ 3D unic: un singur buton 3D cu setari Lite ca baza, urcare la umbre doar dupa FPS bun sustinut, preferinta veche migrata');

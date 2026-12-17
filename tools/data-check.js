@@ -674,7 +674,7 @@ check(
 // (onMatchResult), iar Continuă doar închide ecranul de meci.
 check(
   'meciul live primește callback de rezultat separat de închidere',
-  html.includes('onMatchComplete:S,onMatchResult:_smOnMatchResult}){')
+  html.includes('onMatchComplete:S,onMatchResult:_smOnMatchResult,initialView}){')
 );
 check(
   'rezultatul se comite la FULLTIME, o singură dată',
