@@ -812,7 +812,7 @@ check('salvările vechi dedupează U21 și piața la încărcare',
   html.includes('_smDedupeByName(career.marketPool.map(apply))') &&
   html.includes('_smDedupeByName(career.u21Squad.map(apply))'));
 check('generatorul U21 rotește numele până la unicitate',
-  html.includes('while(_seen.has(l.name)&&_tries++<14)l=Lf(_reg,e)'));
+  html.includes('while((_seen.has(_k())||_forbid&&_forbid.has(_k()))&&_tries++<40)l=Lf(_reg,e)')&&html.includes('function H1(a,e=1,t="2026/2027",_forbid=null)'));
 check('lumea nouă exclude din piață jucătorii deja la cluburi',
   html.includes('if(k&&(_clubNames.has(k)||_seen.has(k)))return;'));
 check('transferurile marchează clubul de origine (originClubId)',

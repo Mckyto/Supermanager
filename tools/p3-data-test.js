@@ -51,7 +51,7 @@ const src = (name, needle) => assert.ok(html.includes(needle), `${name}: lipsă 
 
   // ---------- sursă: 16. date + verificare la build ----------
   src('16', 'function _smDedupeByName(list)');
-  src('16', 'while(_seen.has(l.name)&&_tries++<14)');
+  src('16', 'while((_seen.has(_k())||_forbid&&_forbid.has(_k()))&&_tries++<40)');
   src('16', 'if(k&&(_clubNames.has(k)||_seen.has(k)))return;');
   src('16', '"Ángel Di María":38');
   src('16', 'const _SM_HR_NATS={paok:"GRE"');
