@@ -769,6 +769,56 @@ check(
   html.includes('children:"🎥 3D"') && html.includes('"📐 2D Tactic"') && html.includes('"📻 Radio Live"')
 );
 
+// --- Un jucător = un singur record (v10.55.297) --------------------------
+// Generatorul de loturi hr() depinde de nume/vârste/naționalități, deci îl
+// reconstituim aici ca să putem evalua array-urile care îl folosesc (yh).
+const hrAges = eval('(' + /const _SM_HR_AGES=(\{[^}]*\});/.exec(html)[1] + ')'); // eslint-disable-line no-eval
+const hrNats = eval('(' + /const _SM_HR_NATS=(\{[^}]*\});/.exec(html)[1] + ')'); // eslint-disable-line no-eval
+function hr(teamId, _teamName, _base, names) {
+  return names.map((name, i) => ({
+    name,
+    age: hrAges[name] ?? (name === 'David de Gea' ? 35 : name === 'Marc-André ter Stegen' ? 34 : 20 + (i * 3) % 12),
+    nat: hrNats[teamId] || 'ROU',
+  }));
+}
+const uefaClubs = arrayAfter('const yh=[{id:"eu_paok"');
+check('6 cluburi europene extra (yh)', uefaClubs.length === 6, `${uefaClubs.length}`);
+const uefaSquads = uefaClubs.flatMap((club) => (club.players || []).map((p) => ({ name: p.name, club: club.shortName })));
+const poolU2 = arrayAfter('U2=[');
+check('piața externă U2 are jucători', poolU2.length >= 40, `${poolU2.length}`);
+// 1) cluburi de carieră + adversari UEFA: niciun nume în două loturi
+const clubPoolNames = new Set([...squads.map((p) => p.name), ...uefaSquads.map((p) => p.name)]);
+const clubPoolDups = [...new Set(
+  [...squads, ...uefaSquads].map((p) => p.name).filter((n, i, a) => a.indexOf(n) !== i)
+)];
+check('niciun jucător în două loturi (carieră + UEFA)', clubPoolDups.length === 0, clubPoolDups.join(', '));
+// 2) piața (U2) nu vinde jucători care apar deja în vreun lot
+const poolClashi = poolU2.map((p) => p.name).filter((n) => clubPoolNames.has(n));
+check('piața U2 nu conține jucători din loturi', poolClashi.length === 0, poolClashi.join(', '));
+// 3) convocările de națională (hc/If) sunt un model separat — nu le scanăm aici.
+check('piața U2 nu are duplicate interne',
+  new Set(poolU2.map((p) => p.name)).size === poolU2.length);
+// 4) naționalitatea „EUR" (cod invalid) a fost eliminată din generator
+check('generatorul de loturi nu mai scrie nat EUR', !html.includes('nat:"EUR",nationality:"EUR"'));
+check('fiecare echipă externă are naționalitate proprie', html.includes('const _SM_HR_NATS={paok:"GRE"'));
+check('vârstele starurilor sunt cele reale (Di María 38 ani)', html.includes('"Ángel Di María":38'));
+check('Drăgușin nu mai e și în piață, și în lot (Fiorentina)',
+  !poolU2.some((p) => p.name === 'Radu Drăgușin'));
+check('Godts e doar la Ajax, Adeyemi doar la Dortmund (în yh)',
+  !squads.some((p) => p.name === 'Mika Godts') && !squads.some((p) => p.name === 'Karim Adeyemi'));
+// 5) salvările vechi și lumile noi se curăță la încărcare/construcție
+check('salvările vechi dedupează U21 și piața la încărcare',
+  html.includes('_smDedupeByName(a.u21Squad)') &&
+  html.includes('_smDedupeByName(career.marketPool.map(apply))') &&
+  html.includes('_smDedupeByName(career.u21Squad.map(apply))'));
+check('generatorul U21 rotește numele până la unicitate',
+  html.includes('while(_seen.has(l.name)&&_tries++<14)l=Lf(_reg,e)'));
+check('lumea nouă exclude din piață jucătorii deja la cluburi',
+  html.includes('if(k&&(_clubNames.has(k)||_seen.has(k)))return;'));
+check('transferurile marchează clubul de origine (originClubId)',
+  html.includes('originClubId:currentClub.id') &&
+  html.includes('let id=player?.originClubId;'));
+
 const ok = results.filter((r) => r.ok).length;
 console.log(`${ok}/${results.length} verificări de date OK`);
 process.exit(ok === results.length ? 0 : 1);
