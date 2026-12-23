@@ -61,6 +61,7 @@ const resolveSupercup = require('./resolve-supercup-fixture');
     assert(src.includes('u<=32?.87:.8'), 'viteza de sut nu scade cu distanta');
     assert(src.includes('(this.stats.homePossTicks+50)/e*100'), 'blend-ul de posesie lipseste');
     assert(src.includes('kind==="skill"'), 'comanda skill lipseste');
+    assert(src.includes('kind:"SKILL_MOVE",timer:.5,maxTimer:.5'), 'skill-ul nu are animatie vizibila');
     assert.deepEqual(app.errors, []);
     console.log('  ✓ comenzi joc: taste+gamepad, posesie realista la start, sprint/tackle/skill, Tab');
   } finally {

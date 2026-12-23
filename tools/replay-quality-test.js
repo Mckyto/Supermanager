@@ -53,7 +53,9 @@ const resolveSupercup = require('./resolve-supercup-fixture');
     assert(src.includes('Unghi de reluare'), 'butonul de unghi lipseste');
     assert(src.includes('"3d-"+_smQKey'), 'remount-ul scenei3D la schimbarea calitatii lipseste');
     assert(src.includes('_q3d==="ultra"?0:_q3d==="high"'), 'tier-ul nu urmeaza preferinta');
-    assert(src.includes('_cel[_ci].aerialAnim={timer:.8+(_ci%5)*.12'), 'sariturile la gol lipsesc');
+    assert(src.includes('_cel[_ci].aerialAnim={timer:_ci===0?1.15:.8+(_ci%5)*.12'), 'sariturile la gol lipsesc');
+    assert(src.includes('_smReplayNRef.current%3'), 'unghiul nu avanseaza automat per reluare');
+    assert(src.includes('timer:_ci===0?1.15'), 'marcatorul nu are bucurie proprie');
     assert(src.includes('la.set($i+yn*4.5'), 'Pro Cam pastrat');
 
     // 5) Preferinta Low reduce modul lite (PC slab).
