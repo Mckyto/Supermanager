@@ -264,7 +264,7 @@ check(
 );
 check(
   '3D unic: fără bloom și umbre la bază, public înjumătățit',
-  html.includes('if(!_lite&&!_SM_SLOW') && html.includes('Q.shadowMap.enabled=!_lite') &&
+  html.includes('if(!_lite&&!_SM_SLOW') && html.includes('Q.shadowMap.enabled=(_q3d==="high"||_q3d==="ultra")&&!(_SM_SLOW') &&
     html.includes('x.filter((_,_i)=>_i%2===0)')
 );
 check(
@@ -502,7 +502,7 @@ check('3D: umbrele se aprind doar după urcarea la calitate superioară (FPS bun
   html.includes('_shWant=_up?_avg<19.5:false') && html.includes('if(!_up&&_allowUp&&_fastT>=5){_up=true;_smQUp=1,_shWant=true') &&
     html.includes('_smm.needsUpdate=!0'));
 check('3D: umbrele pornesc oprite pe dispozitivele slabe și în modul 3D unic',
-  html.includes('Q.shadowMap.enabled=!_lite&&!(_SM_SLOW||(navigator.hardwareConcurrency||8)<6)'));
+  html.includes('Q.shadowMap.enabled=(_q3d==="high"||_q3d==="ultra")&&!(_SM_SLOW||(navigator.hardwareConcurrency||8)<6)'));
 check('3D: portarul nu mai referențiează o variabilă inexistentă la tacticalOffset',
   !html.includes('D=side==="home"?xe(D+(p.tacticalOffsetX') &&
     html.includes('D=p.side==="home"?xe(D+(p.tacticalOffsetX'));
@@ -754,7 +754,7 @@ check(
 // sunt baza modului 3D unic, cu urcare la umbre doar dupa FPS bun sustinut.
 check(
   'modul 3D unic porneste cu setarile Lite ca baza',
-  html.includes('const _lite=true')
+  html.includes('_lite=_q3d==="low"||_q3d==="medium"')
 );
 check(
   'modul 3D unic urca la umbre doar dupa FPS bun sustinut',
