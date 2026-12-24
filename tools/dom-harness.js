@@ -10,7 +10,8 @@ const path = require('node:path');
 const { JSDOM, VirtualConsole } = require('jsdom');
 
 const HTML_FILE = path.join(__dirname, '..', 'public', 'index.html');
-const NOISE = /Not implemented|Could not parse CSS|Error: Not implemented/i;
+// jsdom nu poate crea un context WebGL (jocul are fallback 2D) — nu e o eroare de produs.
+const NOISE = /Not implemented|Could not parse CSS|Error: Not implemented|THREE\.WebGLRenderer: Error creating WebGL context/i;
 
 /** AudioParam / nod WebAudio „acceptă orice metodă, ține minte orice valoare". */
 function audioParam() {
@@ -182,6 +183,27 @@ async function launch({ bootTimeout = 20000, seed = null } = {}) {
 
   const { window } = dom;
   const { document } = window;
+
+  // Ecranul pre-meci cere confirmare umană în joc; în teste pornim meciul automat
+  // (SM_NO_AUTOSTART=1 oprește comportamentul pentru testul de confirmare).
+  if (process.env.SM_NO_AUTOSTART !== '1') {
+    let prematchStarted = false;
+    const tryStartPreMatch = () => {
+      if (prematchStarted) return;
+      const btn = document.querySelector('[data-sm-prematch-start]');
+      if (!btn) return;
+      prematchStarted = true;
+      btn.dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true }));
+      // Viteza implicita a testelor ramane 2x (ca inainte de ecranul pre-meci).
+      window.dispatchEvent(new window.KeyboardEvent('keydown', { key: '2', bubbles: true }));
+    };
+    tryStartPreMatch();
+    // Doar MutationObserver (fara timer): un interval ar tine procesul in viata
+    // si ar bloca testele care se termina prin exit natural.
+    if (window.MutationObserver) {
+      new window.MutationObserver(tryStartPreMatch).observe(document.body, { childList: true, subtree: true });
+    }
+  }
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
   // Textul chiar randat: fără sursa <script>, fără CSS-ul inline.

@@ -254,7 +254,7 @@ check(
 check('nu mai există bucla de 36 de substeps (spirala de lag)', !html.includes('Math.min(36,Math.ceil(s/.008))'));
 check(
   'randarea 3D are guvernator de calitate (pixel ratio adaptiv)',
-  html.includes('Q.__qTier') && html.includes('Q.setPixelRatio(_sm3DPixelRatio(_nx,window.devicePixelRatio,_lite&&!_up))')
+  html.includes('Q.__qTier') && html.includes('_smQUp=1') && html.includes('Q.setPixelRatio(_sm3DPixelRatio(Q.__qTier||0,window.devicePixelRatio,_lite&&!_up))')
 );
 check('randarea se oprește când tabul e ascuns', html.includes('document.hidden){ln._s=0;ln._c=0;_fastSamples=0;return}'));
 check('publicul se animă mai rar pe treptele slabe de calitate', html.includes('Q.__qTier>=2?300:160'));
@@ -264,12 +264,12 @@ check(
 );
 check(
   '3D unic: fără bloom și umbre la bază, public înjumătățit',
-  html.includes('if(!_lite&&!_SM_SLOW') && html.includes('Q.shadowMap.enabled=!_lite') &&
+  html.includes('if(!_lite&&!_SM_SLOW') && html.includes('Q.shadowMap.enabled=(_q3d==="high"||_q3d==="ultra")&&!(_SM_SLOW') &&
     html.includes('x.filter((_,_i)=>_i%2===0)')
 );
 check(
-  '3D unic: urcare la umbre doar după FPS bun susținut (3 ferestre rapide)',
-  html.includes('_fastW>=3') && html.includes('_allowUp=_pref!==true')
+  '3D unic: urcare la umbre doar după FPS bun susținut (~5 s), apoi doar în faze moarte',
+  html.includes('_fastT>=5') && html.includes('_allowUp=_pref!==true')
 );
 
 
@@ -499,10 +499,10 @@ check('3D: blob-ul de contact apare doar când umbrele reale sunt oprite',
 check('3D: doar jucătorii aruncă umbră, nu tribunele (fără bandă neagră pe gazon)',
   html.includes('l.traverse(_ss=>{_ss.isMesh&&(_ss.castShadow=!1)})'));
 check('3D: umbrele se aprind doar după urcarea la calitate superioară (FPS bun susținut, niciodată la bază)',
-  html.includes('const _shOn=_up?_avg<19.5:false') && html.includes('if(!_up&&_allowUp&&_fastW>=3){_up=true;try{Q.shadowMap.enabled=true') &&
+  html.includes('_shWant=_up?_avg<19.5:false') && html.includes('if(!_up&&_allowUp&&_fastT>=5){_up=true;_smQUp=1,_shWant=true') &&
     html.includes('_smm.needsUpdate=!0'));
 check('3D: umbrele pornesc oprite pe dispozitivele slabe și în modul 3D unic',
-  html.includes('Q.shadowMap.enabled=!_lite&&!(_SM_SLOW||(navigator.hardwareConcurrency||8)<6)'));
+  html.includes('Q.shadowMap.enabled=(_q3d==="high"||_q3d==="ultra")&&!(_SM_SLOW||(navigator.hardwareConcurrency||8)<6)'));
 check('3D: portarul nu mai referențiează o variabilă inexistentă la tacticalOffset',
   !html.includes('D=side==="home"?xe(D+(p.tacticalOffsetX') &&
     html.includes('D=p.side==="home"?xe(D+(p.tacticalOffsetX'));
@@ -674,7 +674,7 @@ check(
 // (onMatchResult), iar Continuă doar închide ecranul de meci.
 check(
   'meciul live primește callback de rezultat separat de închidere',
-  html.includes('onMatchComplete:S,onMatchResult:_smOnMatchResult}){')
+  html.includes('onMatchComplete:S,onMatchResult:_smOnMatchResult,initialView}){')
 );
 check(
   'rezultatul se comite la FULLTIME, o singură dată',
@@ -754,11 +754,11 @@ check(
 // sunt baza modului 3D unic, cu urcare la umbre doar dupa FPS bun sustinut.
 check(
   'modul 3D unic porneste cu setarile Lite ca baza',
-  html.includes('const _lite=true')
+  html.includes('_lite=_q3d==="low"||_q3d==="medium"')
 );
 check(
   'modul 3D unic urca la umbre doar dupa FPS bun sustinut',
-  html.includes('if(!_up&&_allowUp&&_fastW>=3){_up=true;try{Q.shadowMap.enabled=true')
+  html.includes('if(!_up&&_allowUp&&_fastT>=5){_up=true;_smQUp=1,_shWant=true')
 );
 check(
   'butonul separat 3D Lite a disparut',
@@ -768,6 +768,56 @@ check(
   'ramane un singur buton 3D, langa 2D si Radio',
   html.includes('children:"🎥 3D"') && html.includes('"📐 2D Tactic"') && html.includes('"📻 Radio Live"')
 );
+
+// --- Un jucător = un singur record (v10.55.297) --------------------------
+// Generatorul de loturi hr() depinde de nume/vârste/naționalități, deci îl
+// reconstituim aici ca să putem evalua array-urile care îl folosesc (yh).
+const hrAges = eval('(' + /const _SM_HR_AGES=(\{[^}]*\});/.exec(html)[1] + ')'); // eslint-disable-line no-eval
+const hrNats = eval('(' + /const _SM_HR_NATS=(\{[^}]*\});/.exec(html)[1] + ')'); // eslint-disable-line no-eval
+function hr(teamId, _teamName, _base, names) {
+  return names.map((name, i) => ({
+    name,
+    age: hrAges[name] ?? (name === 'David de Gea' ? 35 : name === 'Marc-André ter Stegen' ? 34 : 20 + (i * 3) % 12),
+    nat: hrNats[teamId] || 'ROU',
+  }));
+}
+const uefaClubs = arrayAfter('const yh=[{id:"eu_paok"');
+check('6 cluburi europene extra (yh)', uefaClubs.length === 6, `${uefaClubs.length}`);
+const uefaSquads = uefaClubs.flatMap((club) => (club.players || []).map((p) => ({ name: p.name, club: club.shortName })));
+const poolU2 = arrayAfter('U2=[');
+check('piața externă U2 are jucători', poolU2.length >= 40, `${poolU2.length}`);
+// 1) cluburi de carieră + adversari UEFA: niciun nume în două loturi
+const clubPoolNames = new Set([...squads.map((p) => p.name), ...uefaSquads.map((p) => p.name)]);
+const clubPoolDups = [...new Set(
+  [...squads, ...uefaSquads].map((p) => p.name).filter((n, i, a) => a.indexOf(n) !== i)
+)];
+check('niciun jucător în două loturi (carieră + UEFA)', clubPoolDups.length === 0, clubPoolDups.join(', '));
+// 2) piața (U2) nu vinde jucători care apar deja în vreun lot
+const poolClashi = poolU2.map((p) => p.name).filter((n) => clubPoolNames.has(n));
+check('piața U2 nu conține jucători din loturi', poolClashi.length === 0, poolClashi.join(', '));
+// 3) convocările de națională (hc/If) sunt un model separat — nu le scanăm aici.
+check('piața U2 nu are duplicate interne',
+  new Set(poolU2.map((p) => p.name)).size === poolU2.length);
+// 4) naționalitatea „EUR" (cod invalid) a fost eliminată din generator
+check('generatorul de loturi nu mai scrie nat EUR', !html.includes('nat:"EUR",nationality:"EUR"'));
+check('fiecare echipă externă are naționalitate proprie', html.includes('const _SM_HR_NATS={paok:"GRE"'));
+check('vârstele starurilor sunt cele reale (Di María 38 ani)', html.includes('"Ángel Di María":38'));
+check('Drăgușin nu mai e și în piață, și în lot (Fiorentina)',
+  !poolU2.some((p) => p.name === 'Radu Drăgușin'));
+check('Godts e doar la Ajax, Adeyemi doar la Dortmund (în yh)',
+  !squads.some((p) => p.name === 'Mika Godts') && !squads.some((p) => p.name === 'Karim Adeyemi'));
+// 5) salvările vechi și lumile noi se curăță la încărcare/construcție
+check('salvările vechi dedupează U21 și piața la încărcare',
+  html.includes('_smDedupeByName(a.u21Squad)') &&
+  html.includes('_smDedupeByName(career.marketPool.map(apply))') &&
+  html.includes('_smDedupeByName(career.u21Squad.map(apply))'));
+check('generatorul U21 rotește numele până la unicitate',
+  html.includes('while((_seen.has(_k())||_forbid&&_forbid.has(_k()))&&_tries++<40)l=Lf(_reg,e)')&&html.includes('function H1(a,e=1,t="2026/2027",_forbid=null)'));
+check('lumea nouă exclude din piață jucătorii deja la cluburi',
+  html.includes('if(k&&(_clubNames.has(k)||_seen.has(k)))return;'));
+check('transferurile marchează clubul de origine (originClubId)',
+  html.includes('originClubId:currentClub.id') &&
+  html.includes('let id=player?.originClubId;'));
 
 const ok = results.filter((r) => r.ok).length;
 console.log(`${ok}/${results.length} verificări de date OK`);
