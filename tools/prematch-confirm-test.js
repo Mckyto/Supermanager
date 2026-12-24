@@ -36,6 +36,8 @@ process.env.SM_NO_AUTOSTART = '1';
     startBtn.dispatchEvent(new app.window.MouseEvent('click', { bubbles: true, cancelable: true }));
     for (let i = 0; i < 60 && engine.phase === 'KICKOFF'; i++) await app.sleep(50);
     assert.notEqual(engine.phase, 'KICKOFF', 'meciul nu a pornit după confirmare');
+    // Overlay-ul trebuie să dispară după confirmare (nu rămâne blocat peste meci).
+    assert.equal(app.document.querySelector('[data-sm-prematch]'), null, 'ecranul pre-meci nu s-a ascuns după Start');
 
     // 4) HUD jucător: nume + bară de stare prezentă.
     const hud = app.document.querySelector('[data-sm-player-hud]');
