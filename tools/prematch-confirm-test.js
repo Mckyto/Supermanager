@@ -39,6 +39,34 @@ process.env.SM_NO_AUTOSTART = '1';
     // Overlay-ul trebuie să dispară după confirmare (nu rămâne blocat peste meci).
     assert.equal(app.document.querySelector('[data-sm-prematch]'), null, 'ecranul pre-meci nu s-a ascuns după Start');
 
+    // 3b) Scenariul complet din browser: gol → reluare → pauză → viteze → cameră.
+    // Overlay-ul NU mai revine, meciul pornește de la minutul0, scorul și comentariul sunt sincronizate.
+    assert.equal(Math.floor(engine.minute), 0, 'meciul nu pornește de la minutul0');
+    const noOverlay = (when) => assert.equal(app.document.querySelector('[data-sm-prematch]'), null, 'overlay-ul a revenit: ' + when);
+    engine.ball.x = 70; engine.ball.y = 34;
+    engine.homePlayers.slice(0, 6).forEach((p, i) => { p.x = 66 + i; p.y = 30 + i; p.redCard = false; p.aerialAnim = null; });
+    engine._registerGoal('home');
+    await app.sleep(400);
+    noOverlay('după gol/reluare');
+    assert.equal(engine.score.home, 1, 'scorul nu s-a actualizat după gol');
+    assert(engine.events.some((ev) => ev.type === 'goal'), 'comentariul golului lipsește (scor/comentariu nesincronizate)');
+    const kd = (key, code) => app.window.dispatchEvent(new app.window.KeyboardEvent('keydown', { key, code, bubbles: true }));
+    kd(' ', 'Space');
+    await app.sleep(200);
+    noOverlay('după pauză');
+    kd(' ', 'Space');
+    kd('1', 'Digit1'); kd('4', 'Digit4');
+    await app.sleep(200);
+    noOverlay('după viteze');
+    kd('Tab', 'Tab');
+    await app.sleep(200);
+    noOverlay('după schimbarea camerei');
+    for (let i = 0; i < 200 && engine.phase !== 'LIVE'; i++) await app.sleep(50);
+    const m0 = engine.minute;
+    for (let i = 0; i < 120 && engine.minute <= m0; i++) await app.sleep(50);
+    assert(engine.minute > m0, 'meciul nu avansează după reluare');
+    noOverlay('după revenirea în joc');
+
     // 4) HUD jucător: nume + bară de stare prezentă.
     const hud = app.document.querySelector('[data-sm-player-hud]');
     assert(hud, 'HUD-ul jucătorului lipsește');
