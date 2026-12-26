@@ -61,7 +61,8 @@ const extract=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i);assert(i>=0&&j
 // ── 14) statistici plauzibile pe90' (pase + xG coerent cu scorul) ──
 {
   const cal=new Function(extract('function _smCalibrateMatchStats(','function _smQuickMatch(')+';return _smCalibrateMatchStats')();
-  const out=cal({homePossTicks:300,awayPossTicks:200,homePasses:7,homePassesCompleted:5,awayPasses:21,awayPassesCompleted:14,
+  // v10.55.305: pasele se estimează din timpul de posesie (nu dintr-un prag fix); 90' ≈ 2100 tick-uri
+  const out=cal({homePossTicks:2100,awayPossTicks:1900,homePasses:7,homePassesCompleted:5,awayPasses:21,awayPassesCompleted:14,
     homeShots:2,awayShots:1,homeXG:.21,awayXG:.05},{home:2,away:0});
   assert(out.homePasses>=230&&out.homePasses<=700,`pase home ${out.homePasses} în afara plauzibilului`);
   assert(out.awayPasses>=230&&out.awayPasses<=700,`pase away ${out.awayPasses}`);
@@ -104,7 +105,7 @@ const extract=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i);assert(i>=0&&j
     ['Primul 11 ajustat automat:','anunț lineup la intrarea în meci'],
     ['data-sm-manager-bonus','defalcation bonus în UI'],
     ['(plafon 8; peste 6: randament în scădere)','text plafon în UI'],
-    ['stats:_smCalibrateMatchStats(this.stats,this.score)','calibrare în getSnapshot'],
+    ['stats:_smHighWater(this,_smCalibrateMatchStats(this.stats,this.score))','calibrare în getSnapshot'],
     ['Math.pow(Math.max(1,c-52),3.55)*230','formulă valori recalibrată'],
     ['(oe.reputation||75)<=(Z.reputation||74)+6','oferte inițiale doar în bandă'],
     ['ms<3','pv: porți pe meciuri jucate'],
