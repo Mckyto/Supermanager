@@ -132,7 +132,7 @@ check(
   'autosalvarea nu mai scrie în dublu în localStorage',
   !html.includes('setItem("supermanager_26_27_pro2d_v2",s)') && html.includes('setItem(`sm2627_career_slot_${e}`,s)')
 );
-check('carierele vechi sunt migrate la pornire', html.includes('sm2627_career_slot_";let _raw=localStorage.getItem(gv)'));
+check('carierele vechi sunt migrate la pornire', html.includes('const lg=localStorage.getItem(gv);') && html.includes('localStorage.setItem(P+n,lg);_smWriteActiveSlot(n);localStorage.removeItem(gv)'));
 
 // 9. Accesibilitate
 check(
