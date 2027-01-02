@@ -1,0 +1,11 @@
+// Copii ale funcțiilor din v10.55.310 (înainte de Valul 4), folosite ca referință de echivalență în tools/perf-equivalence-test.js.
+// NU se modifică: reprezintă comportamentul vechi.
+function _smAssignPositions(players,slots,requiredId=null,clubId=null,formation=null){
+ const n=slots.length,m=Math.max(n,players.length),u=Array(n+1).fill(0),v=Array(m+1).fill(0),p=Array(m+1).fill(0),way=Array(m+1).fill(0);
+ const score=(i,j)=>j>=players.length?-1e9:_smPositionScore(players[j],slots[i])+_smReferenceBonus(players[j],slots[i],i,clubId,formation,players)+(Number(players[j].ovr)||0)+((players[j].fitness??90)-80)*.16+((players[j].morale??75)-75)*.06+(players[j].id===requiredId?1e9:0);
+ for(let i=1;i<=n;i++){p[0]=i;let j0=0;const minv=Array(m+1).fill(Infinity),used=Array(m+1).fill(false);do{used[j0]=true;const i0=p[j0];let delta=Infinity,j1=0;for(let j=1;j<=m;j++)if(!used[j]){const cur=-score(i0-1,j-1)-u[i0]-v[j];if(cur<minv[j])minv[j]=cur,way[j]=j0;if(minv[j]<delta)delta=minv[j],j1=j}for(let j=0;j<=m;j++)used[j]?(u[p[j]]+=delta,v[j]-=delta):minv[j]-=delta;j0=j1}while(p[j0]!==0);do{const j1=way[j0];p[j0]=p[j1];j0=j1}while(j0)}
+ const result=Array(n).fill(null);for(let j=1;j<=m;j++)if(p[j]&&j<=players.length)result[p[j]-1]=players[j-1];
+ return result;
+}
+function _smScoutSort(players,key,direction,known,season,level){const field=["age","value","ovr"].includes(key)?key:"ovr",sign=direction==="asc"?1:-1,score=p=>{if(field==="age")return Number.isFinite(p?.age)?p.age:null;if(field==="value"&&p?.originType==="free")return 0;if(known(p)){const value=p?.[field];return Number.isFinite(value)&&value>=0?value:null}return field==="ovr"?_smScoutEstimate(p,"ovr",season,level)?.estimate??null:_smScoutValueEstimate(p,season)};return [...(Array.isArray(players)?players:[])].sort((a,b)=>{const x=score(a),y=score(b);if(x===null||y===null){if(x!==y)return x===null?1:-1}else if(x!==y)return (x-y)*sign;return String(a?.name||"").localeCompare(String(b?.name||""),"ro")||String(a?.id||"").localeCompare(String(b?.id||""))})}
+function _smFoldSearch(v){return String(v==null?"":v).normalize("NFD").toLowerCase().replace(/[\u0300-\u036f]/g,"").replace(/[ıİ]/g,"i").replace(/ø/g,"o").replace(/ł/g,"l").replace(/đ|ð/g,"d").replace(/ß/g,"ss").replace(/æ/g,"ae").replace(/œ/g,"oe").replace(/þ/g,"th").normalize("NFC")}
