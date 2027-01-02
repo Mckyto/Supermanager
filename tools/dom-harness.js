@@ -154,7 +154,7 @@ function installBrowserStubs(window) {
  * Pornește aplicația într-un DOM și întoarce unelte pentru scenarii.
  * @returns {Promise<{window, document, errors, text(), buttons(), click(), labels(), sleep(), close()}>}
  */
-async function launch({ bootTimeout = 20000, seed = null } = {}) {
+async function launch({ bootTimeout = 20000, seed = null, autoPreMatch = true } = {}) {
   const html = fs.readFileSync(HTML_FILE, 'utf8');
   const errors = [];
   const virtualConsole = new VirtualConsole();
@@ -197,11 +197,14 @@ async function launch({ bootTimeout = 20000, seed = null } = {}) {
       // Viteza implicita a testelor ramane 2x (ca inainte de ecranul pre-meci).
       window.dispatchEvent(new window.KeyboardEvent('keydown', { key: '2', bubbles: true }));
     };
-    tryStartPreMatch();
-    // Doar MutationObserver (fara timer): un interval ar tine procesul in viata
-    // si ar bloca testele care se termina prin exit natural.
-    if (window.MutationObserver) {
-      new window.MutationObserver(tryStartPreMatch).observe(document.body, { childList: true, subtree: true });
+    // autoPreMatch=false: testul ține singur ecranul START MECI (Înapoi/Escape).
+    if (autoPreMatch) {
+      tryStartPreMatch();
+      // Doar MutationObserver (fara timer): un interval ar tine procesul in viata
+      // si ar bloca testele care se termina prin exit natural.
+      if (window.MutationObserver) {
+        new window.MutationObserver(tryStartPreMatch).observe(document.body, { childList: true, subtree: true });
+      }
     }
   }
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
