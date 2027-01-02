@@ -154,7 +154,7 @@ function installBrowserStubs(window) {
  * Pornește aplicația într-un DOM și întoarce unelte pentru scenarii.
  * @returns {Promise<{window, document, errors, text(), buttons(), click(), labels(), sleep(), close()}>}
  */
-async function launch({ bootTimeout = 20000, seed = null, autoPreMatch = true } = {}) {
+async function launch({ bootTimeout = 20000, seed = null, autoPreMatch = true, setup = null } = {}) {
   const html = fs.readFileSync(HTML_FILE, 'utf8');
   const errors = [];
   const virtualConsole = new VirtualConsole();
@@ -178,6 +178,8 @@ async function launch({ bootTimeout = 20000, seed = null, autoPreMatch = true } 
       window.confirm = () => true;
       // Seed util pentru testele de storage: pornim aplicația cu o salvare deja existentă.
       if (seed) for (const [key, value] of Object.entries(seed)) window.localStorage.setItem(key, value);
+      // setup(window): înainte de scripturile paginii (ex. IndexedDB fake în teste).
+      if (setup) setup(window);
     },
   });
 
