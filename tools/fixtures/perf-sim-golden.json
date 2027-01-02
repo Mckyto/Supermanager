@@ -1,0 +1,27 @@
+{
+ "note": "generat pe codul v10.55.310 (înainte de Valul 4), cu tools/perf-sim-equivalence-test.js",
+ "round": 2,
+ "digest": "c759838af1bf8761430ad1cb8943b9432d1a7956e9a3372009d3bf06a854ec2d",
+ "summary": {
+  "round": 2,
+  "clubs": 24,
+  "standingsSample": [
+   [
+    "fcsb",
+    null,
+    null
+   ],
+   [
+    "craiova",
+    null,
+    null
+   ],
+   [
+    "dinamo",
+    null,
+    null
+   ]
+  ],
+  "ovrSum": 40902
+ }
+}

@@ -9,7 +9,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { JSDOM, VirtualConsole } = require('jsdom');
 
-const HTML_FILE = path.join(__dirname, '..', 'public', 'index.html');
+// SM_HTML_FILE: doar pentru teste de echivalență (ex. cod vechi vs nou); implicit, index.html-ul proiectului.
+const HTML_FILE = process.env.SM_HTML_FILE || path.join(__dirname, '..', 'public', 'index.html');
 // jsdom nu poate crea un context WebGL (jocul are fallback 2D) — nu e o eroare de produs.
 const NOISE = /Not implemented|Could not parse CSS|Error: Not implemented|THREE\.WebGLRenderer: Error creating WebGL context/i;
 
